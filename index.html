@@ -1004,7 +1004,7 @@
    CẤU HÌNH API GOOGLE SHEETS (BẠN DÁN LINK WEB APP /exec VÀO ĐÂY)
    Hoặc bấm nút ⚙️ Cài đặt trên giao diện web để dán trực tiếp!
 ========================================================================= */
-const APP_VERSION = "2026.12.18.3";
+const APP_VERSION = "2026.12.18.5";
 const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwZaDXAWWLQj9WnjE2UnYB_8OaHXOn15gJkFefwVok534DhH-KNenxI-A-z47I4BzFj/exec"; // Ví dụ: "https://script.google.com/macros/s/AKfycb.../exec"
 
 const STORAGE_KEYS = {
@@ -1020,75 +1020,210 @@ const STORAGE_KEYS = {
 ========================================================================= */
 const DEFAULT_DATA = {
   symbols: [
-    // Pressure
     { code: "PE", english: "Pressure Element", vietnamese: "Phần tử đo áp suất", type: "Pressure", function: "Cảm nhận trực tiếp áp suất của môi chất." },
     { code: "PG", english: "Pressure Gauge", vietnamese: "Đồng hồ áp suất", type: "Pressure", function: "Hiển thị áp suất tại chỗ." },
     { code: "PI", english: "Pressure Indicator", vietnamese: "Bộ chỉ thị áp suất", type: "Pressure", function: "Hiển thị giá trị áp suất." },
     { code: "PT", english: "Pressure Transmitter", vietnamese: "Bộ truyền tín hiệu áp suất", type: "Pressure", function: "Đo áp suất và truyền tín hiệu về hệ thống điều khiển." },
     { code: "PIT", english: "Pressure Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu áp suất có chỉ thị", type: "Pressure", function: "Đo, hiển thị và truyền tín hiệu áp suất." },
-    { code: "PDI", english: "Pressure Difference Indicator", vietnamese: "Bộ chỉ thị chênh áp", type: "Pressure", function: "Hiển thị giá trị chênh áp giữa hai điểm." },
+    { code: "PDE", english: "Pressure Difference Element", vietnamese: "Phần tử đo chênh áp", type: "Pressure", function: "Cảm nhận chênh lệch áp suất giữa hai điểm." },
+    { code: "PDG", english: "Pressure Difference Gauge", vietnamese: "Đồng hồ chênh áp", type: "Pressure", function: "Hiển thị chênh lệch áp suất giữa hai điểm tại chỗ." },
+    { code: "PDI", english: "Pressure Difference Indicator", vietnamese: "Bộ chỉ thị chênh áp", type: "Pressure", function: "Hiển thị giá trị chênh áp." },
     { code: "PDT", english: "Pressure Difference Transmitter", vietnamese: "Bộ truyền tín hiệu chênh áp", type: "Pressure", function: "Đo chênh áp và truyền tín hiệu về hệ thống điều khiển." },
     { code: "PDIT", english: "Pressure Difference Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu chênh áp có chỉ thị", type: "Pressure", function: "Đo, hiển thị và truyền tín hiệu chênh áp." },
-    { code: "PDISA+-", english: "Pressure Difference Indicating Switch Alarm High/Low", vietnamese: "Chỉ thị, đóng cắt và báo động chênh áp cao/thấp", type: "Pressure", function: "Theo dõi chênh áp, chỉ thị và phát tín hiệu switch/alarm tại giới hạn cao hoặc thấp." },
     { code: "PS", english: "Pressure Switch", vietnamese: "Công tắc áp suất", type: "Pressure", function: "Phát tín hiệu đóng/cắt khi áp suất đạt ngưỡng cài đặt." },
     { code: "PSL", english: "Pressure Switch Low", vietnamese: "Công tắc áp suất thấp", type: "Pressure", function: "Tác động khi áp suất giảm xuống ngưỡng thấp." },
     { code: "PSH", english: "Pressure Switch High", vietnamese: "Công tắc áp suất cao", type: "Pressure", function: "Tác động khi áp suất tăng đến ngưỡng cao." },
     { code: "PSLL", english: "Pressure Switch Low Low", vietnamese: "Công tắc áp suất rất thấp", type: "Pressure", function: "Tác động ở ngưỡng áp suất rất thấp, thường phục vụ bảo vệ hoặc trip." },
     { code: "PSHH", english: "Pressure Switch High High", vietnamese: "Công tắc áp suất rất cao", type: "Pressure", function: "Tác động ở ngưỡng áp suất rất cao, thường phục vụ bảo vệ hoặc trip." },
+    { code: "PA", english: "Pressure Alarm", vietnamese: "Báo động áp suất", type: "Pressure", function: "Phát cảnh báo khi áp suất đạt điều kiện báo động." },
+    { code: "PA-", english: "Pressure Alarm Low", vietnamese: "Báo động áp suất thấp", type: "Pressure", function: "Cảnh báo khi áp suất xuống dưới giới hạn thấp." },
+    { code: "PA+", english: "Pressure Alarm High", vietnamese: "Báo động áp suất cao", type: "Pressure", function: "Cảnh báo khi áp suất vượt giới hạn cao." },
+    { code: "PA--", english: "Pressure Alarm Low Low", vietnamese: "Báo động áp suất rất thấp", type: "Pressure", function: "Cảnh báo khi áp suất xuống giới hạn rất thấp." },
+    { code: "PA++", english: "Pressure Alarm High High", vietnamese: "Báo động áp suất rất cao", type: "Pressure", function: "Cảnh báo khi áp suất vượt giới hạn rất cao." },
+    { code: "PDA+", english: "Pressure Difference Alarm High", vietnamese: "Báo động chênh áp cao", type: "Pressure", function: "Cảnh báo khi chênh áp vượt giới hạn cao." },
+    { code: "PDIA+", english: "Pressure Difference Indicating Alarm High", vietnamese: "Chỉ thị và báo động chênh áp cao", type: "Pressure", function: "Hiển thị chênh áp và phát báo động khi chênh áp cao." },
+    { code: "PDISA+-", english: "Pressure Difference Indicating Switch Alarm High/Low", vietnamese: "Chỉ thị, đóng cắt và báo động chênh áp cao/thấp", type: "Pressure", function: "Theo dõi chênh áp, chỉ thị và phát tín hiệu switch/alarm tại giới hạn cao hoặc thấp." },
     { code: "PIC", english: "Pressure Indicating Controller", vietnamese: "Bộ điều khiển áp suất có chỉ thị", type: "Pressure", function: "Hiển thị và điều khiển áp suất theo giá trị đặt." },
-    // Temperature
-    { code: "TE", english: "Temperature Element", vietnamese: "Phần tử đo nhiệt độ", type: "Temperature", function: "Cảm biến trực tiếp nhận biết nhiệt độ (RTD / Thermocouple)." },
+    { code: "PICA-", english: "Pressure Indicating Controller Alarm Low", vietnamese: "Bộ điều khiển áp suất có chỉ thị và báo động thấp", type: "Pressure", function: "Điều khiển, hiển thị áp suất và phát báo động khi áp suất thấp." },
+    { code: "PDIC", english: "Pressure Difference Indicating Controller", vietnamese: "Bộ điều khiển chênh áp có chỉ thị", type: "Pressure", function: "Hiển thị và điều khiển chênh áp theo giá trị đặt." },
+    { code: "PIA+", english: "Pressure Indicating Alarm High", vietnamese: "Chỉ thị và báo động áp suất cao", type: "Pressure", function: "Hiển thị áp suất và phát báo động áp suất cao." },
+    { code: "PIA-", english: "Pressure Indicating Alarm Low", vietnamese: "Chỉ thị và báo động áp suất thấp", type: "Pressure", function: "Hiển thị áp suất và phát báo động áp suất thấp." },
+    { code: "PISA", english: "Pressure Indicating Switch Alarm", vietnamese: "Chỉ thị, đóng cắt và báo động áp suất", type: "Pressure", function: "Kết hợp chức năng chỉ thị, switch và alarm áp suất." },
+    { code: "PISA-", english: "Pressure Indicating Switch Alarm Low", vietnamese: "Chỉ thị, đóng cắt và báo động áp suất thấp", type: "Pressure", function: "Chỉ thị áp suất và phát tín hiệu switch/alarm tại giới hạn thấp." },
+    { code: "PISA+-", english: "Pressure Indicating Switch Alarm High/Low", vietnamese: "Chỉ thị, đóng cắt và báo động áp suất cao/thấp", type: "Pressure", function: "Chỉ thị áp suất và thực hiện switch/alarm tại cả giới hạn cao và thấp." },
+    { code: "PSE", english: "Pressure Safety Element", vietnamese: "Phần tử an toàn áp suất", type: "Pressure", function: "Phần tử áp suất phục vụ chức năng bảo vệ an toàn." },
+    { code: "PP", english: "Pressure Test-Point Connection", vietnamese: "Điểm thử / kết nối đo áp suất", type: "Pressure", function: "Điểm kết nối dùng để kiểm tra hoặc đo áp suất." },
+    { code: "PY", english: "Pressure Relay / Computing Device", vietnamese: "Rơ-le / khối xử lý tín hiệu áp suất", type: "Pressure", function: "Thực hiện chức năng chuyển đổi, relay hoặc xử lý tín hiệu liên quan đến áp suất." },
+    { code: "TE", english: "Temperature Element", vietnamese: "Phần tử đo nhiệt độ", type: "Temperature", function: "Cảm biến trực tiếp nhận biết nhiệt độ." },
     { code: "TG", english: "Temperature Gauge", vietnamese: "Đồng hồ nhiệt độ", type: "Temperature", function: "Hiển thị nhiệt độ tại chỗ." },
     { code: "TI", english: "Temperature Indicator", vietnamese: "Bộ chỉ thị nhiệt độ", type: "Temperature", function: "Hiển thị giá trị nhiệt độ." },
     { code: "TT", english: "Temperature Transmitter", vietnamese: "Bộ truyền tín hiệu nhiệt độ", type: "Temperature", function: "Đo nhiệt độ và truyền tín hiệu về hệ thống điều khiển." },
     { code: "TIT", english: "Temperature Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu nhiệt độ có chỉ thị", type: "Temperature", function: "Đo, hiển thị và truyền tín hiệu nhiệt độ." },
+    { code: "TS", english: "Temperature Switch", vietnamese: "Công tắc nhiệt độ", type: "Temperature", function: "Phát tín hiệu đóng/cắt khi nhiệt độ đạt ngưỡng cài đặt." },
+    { code: "TSL", english: "Temperature Switch Low", vietnamese: "Công tắc nhiệt độ thấp", type: "Temperature", function: "Tác động khi nhiệt độ xuống ngưỡng thấp." },
     { code: "TSH", english: "Temperature Switch High", vietnamese: "Công tắc nhiệt độ cao", type: "Temperature", function: "Tác động khi nhiệt độ đạt ngưỡng cao." },
+    { code: "TSLL", english: "Temperature Switch Low Low", vietnamese: "Công tắc nhiệt độ rất thấp", type: "Temperature", function: "Tác động khi nhiệt độ xuống ngưỡng rất thấp." },
+    { code: "TSHH", english: "Temperature Switch High High", vietnamese: "Công tắc nhiệt độ rất cao", type: "Temperature", function: "Tác động khi nhiệt độ đạt ngưỡng rất cao." },
+    { code: "TA", english: "Temperature Alarm", vietnamese: "Báo động nhiệt độ", type: "Temperature", function: "Phát cảnh báo nhiệt độ." },
+    { code: "TA-", english: "Temperature Alarm Low", vietnamese: "Báo động nhiệt độ thấp", type: "Temperature", function: "Cảnh báo khi nhiệt độ xuống thấp." },
+    { code: "TA+", english: "Temperature Alarm High", vietnamese: "Báo động nhiệt độ cao", type: "Temperature", function: "Cảnh báo khi nhiệt độ lên cao." },
+    { code: "TA--", english: "Temperature Alarm Low Low", vietnamese: "Báo động nhiệt độ rất thấp", type: "Temperature", function: "Cảnh báo khi nhiệt độ xuống giới hạn rất thấp." },
+    { code: "TA++", english: "Temperature Alarm High High", vietnamese: "Báo động nhiệt độ rất cao", type: "Temperature", function: "Cảnh báo khi nhiệt độ vượt giới hạn rất cao." },
+    { code: "TIA+", english: "Temperature Indicating Alarm High", vietnamese: "Chỉ thị và báo động nhiệt độ cao", type: "Temperature", function: "Hiển thị nhiệt độ và phát báo động khi nhiệt độ cao." },
     { code: "TIC", english: "Temperature Indicating Controller", vietnamese: "Bộ điều khiển nhiệt độ có chỉ thị", type: "Temperature", function: "Hiển thị và điều khiển nhiệt độ theo giá trị đặt." },
+    { code: "TIC-", english: "Temperature Indicating Controller - Low Limit", vietnamese: "Bộ điều khiển nhiệt độ có chỉ thị - giới hạn thấp", type: "Temperature", function: "Điều khiển và chỉ thị nhiệt độ với chức năng liên quan giới hạn thấp." },
+    { code: "TICA+", english: "Temperature Indicating Controller Alarm High", vietnamese: "Bộ điều khiển nhiệt độ có chỉ thị và báo động cao", type: "Temperature", function: "Điều khiển, hiển thị và phát báo động khi nhiệt độ cao." },
     { code: "TICAZ", english: "Temperature Indicating Controller Alarm Safety/Trip", vietnamese: "Điều khiển, chỉ thị, báo động và bảo vệ/trip nhiệt độ", type: "Temperature", function: "Tổ hợp chức năng điều khiển, chỉ thị, báo động và tác động an toàn/trip theo nhiệt độ." },
-    // Level
+    { code: "TISA+", english: "Temperature Indicating Switch Alarm High", vietnamese: "Chỉ thị, đóng cắt và báo động nhiệt độ cao", type: "Temperature", function: "Hiển thị nhiệt độ và thực hiện switch/alarm khi nhiệt độ cao." },
+    { code: "TP", english: "Temperature Test-Point Connection", vietnamese: "Điểm thử / kết nối đo nhiệt độ", type: "Temperature", function: "Điểm kết nối dùng để kiểm tra hoặc đo nhiệt độ." },
     { code: "LG", english: "Level Gauge", vietnamese: "Kính / đồng hồ mức", type: "Level", function: "Cho phép quan sát trực tiếp mức chất lỏng tại thiết bị." },
     { code: "LI", english: "Level Indicator", vietnamese: "Bộ chỉ thị mức", type: "Level", function: "Hiển thị giá trị mức." },
     { code: "LT", english: "Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức", type: "Level", function: "Đo mức và truyền tín hiệu về hệ thống điều khiển." },
+    { code: "LT (DP)", english: "Differential Pressure Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu chênh áp", type: "Level", function: "Xác định mức chất lỏng dựa trên chênh lệch áp suất." },
+    { code: "LT (Radar)", english: "Radar Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu radar", type: "Level", function: "Đo mức không tiếp xúc bằng sóng radar." },
+    { code: "LT (Ultrasonic)", english: "Ultrasonic Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu siêu âm", type: "Level", function: "Đo mức không tiếp xúc bằng sóng siêu âm." },
+    { code: "LT (Float)", english: "Float Type Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu phao", type: "Level", function: "Đo mức dựa trên chuyển động của phao." },
     { code: "LIT", english: "Level Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu mức có chỉ thị", type: "Level", function: "Đo, hiển thị và truyền tín hiệu mức." },
+    { code: "LS", english: "Level Switch", vietnamese: "Công tắc mức", type: "Level", function: "Phát tín hiệu đóng/cắt khi mức đạt ngưỡng cài đặt." },
     { code: "LSL", english: "Level Switch Low", vietnamese: "Công tắc mức thấp", type: "Level", function: "Tác động khi mức xuống ngưỡng thấp." },
     { code: "LSH", english: "Level Switch High", vietnamese: "Công tắc mức cao", type: "Level", function: "Tác động khi mức lên ngưỡng cao." },
+    { code: "LSLL", english: "Level Switch Low Low", vietnamese: "Công tắc mức rất thấp", type: "Level", function: "Tác động ở mức rất thấp, thường dùng cho bảo vệ hoặc trip." },
+    { code: "LSHH", english: "Level Switch High High", vietnamese: "Công tắc mức rất cao", type: "Level", function: "Tác động ở mức rất cao, thường dùng cho bảo vệ hoặc trip." },
+    { code: "LA", english: "Level Alarm", vietnamese: "Báo động mức", type: "Level", function: "Phát cảnh báo khi mức đạt điều kiện báo động." },
+    { code: "LA-", english: "Level Alarm Low", vietnamese: "Báo động mức thấp", type: "Level", function: "Cảnh báo khi mức xuống dưới giới hạn thấp." },
+    { code: "LA+", english: "Level Alarm High", vietnamese: "Báo động mức cao", type: "Level", function: "Cảnh báo khi mức vượt giới hạn cao." },
+    { code: "LA--", english: "Level Alarm Low Low", vietnamese: "Báo động mức rất thấp", type: "Level", function: "Cảnh báo khi mức xuống giới hạn rất thấp." },
+    { code: "LA++", english: "Level Alarm High High", vietnamese: "Báo động mức rất cao", type: "Level", function: "Cảnh báo khi mức vượt giới hạn rất cao." },
+    { code: "LSA-", english: "Level Switch Alarm Low", vietnamese: "Công tắc và báo động mức thấp", type: "Level", function: "Phát tín hiệu switch và alarm khi mức xuống giới hạn thấp." },
+    { code: "LSA+", english: "Level Switch Alarm High", vietnamese: "Công tắc và báo động mức cao", type: "Level", function: "Phát tín hiệu switch và alarm khi mức đạt giới hạn cao." },
     { code: "LIC", english: "Level Indicating Controller", vietnamese: "Bộ điều khiển mức có chỉ thị", type: "Level", function: "Hiển thị và điều khiển mức theo giá trị đặt." },
-    // Flow
+    { code: "LISA", english: "Level Indicating Switch Alarm", vietnamese: "Chỉ thị, đóng cắt và báo động mức", type: "Level", function: "Kết hợp chức năng chỉ thị mức, switch và alarm." },
+    { code: "LISA+-", english: "Level Indicating Switch Alarm High/Low", vietnamese: "Chỉ thị, đóng cắt và báo động mức cao/thấp", type: "Level", function: "Chỉ thị mức và thực hiện switch/alarm tại giới hạn cao và thấp." },
+    { code: "LDISA", english: "Level Difference Indicating Switch Alarm", vietnamese: "Chỉ thị, đóng cắt và báo động chênh lệch mức", type: "Level", function: "Theo dõi chênh lệch mức và thực hiện chức năng chỉ thị, switch và alarm." },
+    { code: "LDISA+", english: "Level Difference Indicating Switch Alarm High", vietnamese: "Chỉ thị, đóng cắt và báo động chênh lệch mức cao", type: "Level", function: "Theo dõi chênh lệch mức và phát tín hiệu khi chênh lệch mức đạt giới hạn cao." },
     { code: "FE", english: "Flow Element", vietnamese: "Phần tử đo lưu lượng", type: "Flow", function: "Phần tử cảm biến trực tiếp dùng để xác định lưu lượng." },
+    { code: "FG", english: "Flow Gauge", vietnamese: "Đồng hồ lưu lượng", type: "Flow", function: "Hiển thị lưu lượng tại chỗ." },
     { code: "FI", english: "Flow Indicator", vietnamese: "Bộ chỉ thị lưu lượng", type: "Flow", function: "Hiển thị giá trị lưu lượng." },
     { code: "FT", english: "Flow Transmitter", vietnamese: "Bộ truyền tín hiệu lưu lượng", type: "Flow", function: "Đo lưu lượng và truyền tín hiệu về hệ thống điều khiển." },
     { code: "FIT", english: "Flow Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu lưu lượng có chỉ thị", type: "Flow", function: "Đo, hiển thị và truyền tín hiệu lưu lượng." },
+    { code: "FS", english: "Flow Switch", vietnamese: "Công tắc lưu lượng", type: "Flow", function: "Phát tín hiệu đóng/cắt khi lưu lượng đạt ngưỡng cài đặt." },
+    { code: "FSL", english: "Flow Switch Low", vietnamese: "Công tắc lưu lượng thấp", type: "Flow", function: "Tác động khi lưu lượng xuống ngưỡng thấp." },
+    { code: "FSH", english: "Flow Switch High", vietnamese: "Công tắc lưu lượng cao", type: "Flow", function: "Tác động khi lưu lượng đạt ngưỡng cao." },
+    { code: "FA", english: "Flow Alarm", vietnamese: "Báo động lưu lượng", type: "Flow", function: "Phát cảnh báo khi lưu lượng đạt điều kiện báo động." },
+    { code: "FA-", english: "Flow Alarm Low", vietnamese: "Báo động lưu lượng thấp", type: "Flow", function: "Cảnh báo khi lưu lượng xuống dưới giới hạn thấp." },
+    { code: "FA+", english: "Flow Alarm High", vietnamese: "Báo động lưu lượng cao", type: "Flow", function: "Cảnh báo khi lưu lượng vượt giới hạn cao." },
+    { code: "FIA", english: "Flow Indicating Alarm", vietnamese: "Chỉ thị và báo động lưu lượng", type: "Flow", function: "Hiển thị lưu lượng và phát báo động khi đạt điều kiện cài đặt." },
     { code: "FIC", english: "Flow Indicating Controller", vietnamese: "Bộ điều khiển lưu lượng có chỉ thị", type: "Flow", function: "Hiển thị và điều khiển lưu lượng theo giá trị đặt." },
-    { code: "FQI", english: "Flow Quantity Indicator", vietnamese: "Bộ chỉ thị tổng lượng", type: "Flow", function: "Tích phân lưu lượng theo thời gian và hiển thị tổng lượng môi chất." },
-    // Analysis, Vibration, Speed, Electrical, Position
-    { code: "AIT", english: "Analysis Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu phân tích có chỉ thị", type: "Analysis", function: "Đo, hiển thị và truyền tín hiệu đại lượng phân tích (pH, độ dẫn, Clo dư...)." },
-    { code: "VIT", english: "Vibration Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu rung có chỉ thị", type: "Vibration", function: "Đo, hiển thị và truyền tín hiệu rung của thiết bị quay." },
+    { code: "FQI", english: "Flow Quantity Indicator", vietnamese: "Bộ chỉ thị tổng lượng", type: "Flow", function: "Tích phân lưu lượng theo thời gian và hiển thị tổng lượng môi chất đã đi qua." },
+    { code: "FQIT", english: "Flow Quantity Indicating Transmitter", vietnamese: "Bộ chỉ thị và truyền tín hiệu tổng lượng", type: "Flow", function: "Tổng hóa lưu lượng, hiển thị tổng lượng và truyền tín hiệu về hệ thống." },
+    { code: "FZ-", english: "Flow Safety / Trip Low", vietnamese: "Bảo vệ / trip do lưu lượng thấp", type: "Flow", function: "Tác động chức năng bảo vệ hoặc trip khi lưu lượng xuống giới hạn thấp." },
+    { code: "AE", english: "Analysis Element", vietnamese: "Phần tử đo / phân tích", type: "Analysis", function: "Cảm biến trực tiếp đo đại lượng chất lượng hoặc thành phần của môi chất." },
+    { code: "AI", english: "Analysis Indicator", vietnamese: "Bộ chỉ thị đại lượng phân tích", type: "Analysis", function: "Hiển thị giá trị đại lượng phân tích." },
+    { code: "AT", english: "Analysis Transmitter", vietnamese: "Bộ truyền tín hiệu phân tích", type: "Analysis", function: "Đo và truyền tín hiệu đại lượng phân tích về hệ thống điều khiển." },
+    { code: "AIT", english: "Analysis Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu phân tích có chỉ thị", type: "Analysis", function: "Đo, hiển thị và truyền tín hiệu đại lượng phân tích." },
+    { code: "AS", english: "Analysis Switch", vietnamese: "Công tắc đại lượng phân tích", type: "Analysis", function: "Phát tín hiệu đóng/cắt khi đại lượng phân tích đạt ngưỡng cài đặt." },
+    { code: "AA-", english: "Analysis Alarm Low", vietnamese: "Báo động đại lượng phân tích thấp", type: "Analysis", function: "Cảnh báo khi đại lượng phân tích xuống giới hạn thấp." },
+    { code: "AA+", english: "Analysis Alarm High", vietnamese: "Báo động đại lượng phân tích cao", type: "Analysis", function: "Cảnh báo khi đại lượng phân tích vượt giới hạn cao." },
+    { code: "AIA", english: "Analysis Indicating Alarm", vietnamese: "Chỉ thị và báo động đại lượng phân tích", type: "Analysis", function: "Hiển thị đại lượng phân tích và phát báo động theo điều kiện cài đặt." },
+    { code: "AIA+", english: "Analysis Indicating Alarm High", vietnamese: "Chỉ thị và báo động đại lượng phân tích cao", type: "Analysis", function: "Hiển thị và phát báo động khi đại lượng phân tích vượt giới hạn cao." },
+    { code: "AIAZ+", english: "Analysis Indicating Alarm Safety/Trip High", vietnamese: "Chỉ thị, báo động và bảo vệ/trip đại lượng phân tích cao", type: "Analysis", function: "Hiển thị, báo động và thực hiện chức năng an toàn/trip khi đại lượng phân tích đạt giới hạn cao." },
+    { code: "AIC", english: "Analysis Indicating Controller", vietnamese: "Bộ điều khiển đại lượng phân tích có chỉ thị", type: "Analysis", function: "Hiển thị và điều khiển theo giá trị đại lượng phân tích." },
+    { code: "VE", english: "Vibration Element", vietnamese: "Phần tử đo rung", type: "Vibration", function: "Cảm nhận rung động hoặc đại lượng cơ học liên quan." },
+    { code: "VI", english: "Vibration Indicator", vietnamese: "Bộ chỉ thị rung", type: "Vibration", function: "Hiển thị giá trị rung của thiết bị." },
+    { code: "VT", english: "Vibration Transmitter", vietnamese: "Bộ truyền tín hiệu rung", type: "Vibration", function: "Đo rung và truyền tín hiệu về hệ thống giám sát hoặc điều khiển." },
+    { code: "VIT", english: "Vibration Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu rung có chỉ thị", type: "Vibration", function: "Đo, hiển thị và truyền tín hiệu rung." },
     { code: "VS", english: "Vibration Switch", vietnamese: "Công tắc rung", type: "Vibration", function: "Phát tín hiệu đóng/cắt khi độ rung đạt ngưỡng cài đặt." },
-    { code: "SIT", english: "Speed Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu tốc độ có chỉ thị", type: "Speed", function: "Đo, hiển thị và truyền tín hiệu tốc độ quay." },
-    { code: "EIT", english: "Electrical Variable Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu đại lượng điện có chỉ thị", type: "Electrical", function: "Đo, hiển thị và truyền tín hiệu dòng điện, điện áp, công suất." },
-    { code: "ZIT", english: "Position Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu vị trí có chỉ thị", type: "Position / Status", function: "Hiển thị và truyền tín hiệu vị trí hoặc hành trình van/damper." },
-    { code: "GS+", english: "Position Switch Open", vietnamese: "Công tắc xác nhận vị trí mở", type: "Position / Status", function: "Xác nhận van hoặc cơ cấu đã đạt vị trí mở hoàn toàn." },
-    { code: "GS-", english: "Position Switch Closed", vietnamese: "Công tắc xác nhận vị trí đóng", type: "Position / Status", function: "Xác nhận van hoặc cơ cấu đã đạt vị trí đóng hoàn toàn." },
-    // Control Valve & Actuator & Status
-    { code: "FCV", english: "Flow Control Valve", vietnamese: "Van điều khiển lưu lượng", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu điều khiển để duy trì lưu lượng." },
-    { code: "LCV", english: "Level Control Valve", vietnamese: "Van điều khiển mức", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu mức để duy trì mức chất lỏng." },
+    { code: "VA+", english: "Vibration Alarm High", vietnamese: "Báo động rung cao", type: "Vibration", function: "Cảnh báo khi độ rung vượt giới hạn cao." },
+    { code: "SE", english: "Speed Element", vietnamese: "Phần tử đo tốc độ", type: "Speed", function: "Cảm nhận tốc độ quay hoặc đại lượng tần số liên quan." },
+    { code: "SI", english: "Speed Indicator", vietnamese: "Bộ chỉ thị tốc độ", type: "Speed", function: "Hiển thị tốc độ quay hoặc tần số." },
+    { code: "ST", english: "Speed Transmitter", vietnamese: "Bộ truyền tín hiệu tốc độ", type: "Speed", function: "Đo tốc độ và truyền tín hiệu về hệ thống điều khiển." },
+    { code: "SIT", english: "Speed Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu tốc độ có chỉ thị", type: "Speed", function: "Đo, hiển thị và truyền tín hiệu tốc độ." },
+    { code: "SS", english: "Speed Switch", vietnamese: "Công tắc tốc độ", type: "Speed", function: "Phát tín hiệu đóng/cắt khi tốc độ đạt ngưỡng cài đặt." },
+    { code: "SA-", english: "Speed Alarm Low", vietnamese: "Báo động tốc độ thấp", type: "Speed", function: "Cảnh báo khi tốc độ xuống dưới giới hạn thấp." },
+    { code: "SA+", english: "Speed Alarm High", vietnamese: "Báo động tốc độ cao", type: "Speed", function: "Cảnh báo khi tốc độ vượt giới hạn cao." },
+    { code: "SZA", english: "Speed Safety/Trip Alarm", vietnamese: "Bảo vệ/trip và báo động tốc độ", type: "Speed", function: "Thực hiện chức năng bảo vệ/trip và báo động theo điều kiện tốc độ." },
+    { code: "SZCIA", english: "Speed Safety/Trip Control Indication Alarm", vietnamese: "Bảo vệ/trip, điều khiển, chỉ thị và báo động tốc độ", type: "Speed", function: "Tổ hợp chức năng bảo vệ/trip, điều khiển, chỉ thị và báo động liên quan đến tốc độ." },
+    { code: "EE", english: "Electrical Variable Element", vietnamese: "Phần tử đo đại lượng điện", type: "Electrical", function: "Cảm nhận đại lượng điện của thiết bị hoặc hệ thống." },
+    { code: "EI", english: "Electrical Variable Indicator", vietnamese: "Bộ chỉ thị đại lượng điện", type: "Electrical", function: "Hiển thị đại lượng điện như dòng điện, điện áp, công suất hoặc đại lượng điện liên quan." },
+    { code: "ET", english: "Electrical Variable Transmitter", vietnamese: "Bộ truyền tín hiệu đại lượng điện", type: "Electrical", function: "Đo và truyền tín hiệu đại lượng điện." },
+    { code: "EIT", english: "Electrical Variable Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu đại lượng điện có chỉ thị", type: "Electrical", function: "Đo, hiển thị và truyền tín hiệu đại lượng điện." },
+    { code: "ES", english: "Electrical Variable Switch", vietnamese: "Công tắc đại lượng điện", type: "Electrical", function: "Phát tín hiệu đóng/cắt khi đại lượng điện đạt ngưỡng." },
+    { code: "EA-", english: "Electrical Variable Alarm Low", vietnamese: "Báo động đại lượng điện thấp", type: "Electrical", function: "Cảnh báo khi đại lượng điện xuống giới hạn thấp." },
+    { code: "EA+", english: "Electrical Variable Alarm High", vietnamese: "Báo động đại lượng điện cao", type: "Electrical", function: "Cảnh báo khi đại lượng điện vượt giới hạn cao." },
+    { code: "GI", english: "Position Indicator", vietnamese: "Bộ chỉ thị vị trí", type: "Position / Status", function: "Hiển thị trạng thái hoặc vị trí của van, damper hoặc cơ cấu." },
+    { code: "GT", english: "Position Transmitter", vietnamese: "Bộ truyền tín hiệu vị trí", type: "Position / Status", function: "Đo và truyền tín hiệu vị trí của cơ cấu về hệ thống điều khiển." },
+    { code: "GCI", english: "Position Control / Indication", vietnamese: "Điều khiển và chỉ thị vị trí", type: "Position / Status", function: "Thực hiện chức năng điều khiển và chỉ thị vị trí của cơ cấu." },
+    { code: "GS", english: "Position Switch", vietnamese: "Công tắc vị trí", type: "Position / Status", function: "Phản hồi trạng thái hoặc vị trí của van và cơ cấu." },
+    { code: "GS+", english: "Position Switch Open", vietnamese: "Công tắc xác nhận vị trí mở", type: "Position / Status", function: "Xác nhận van hoặc cơ cấu đã đạt vị trí mở." },
+    { code: "GS-", english: "Position Switch Closed", vietnamese: "Công tắc xác nhận vị trí đóng", type: "Position / Status", function: "Xác nhận van hoặc cơ cấu đã đạt vị trí đóng." },
+    { code: "GSA", english: "Position Switch Alarm", vietnamese: "Công tắc vị trí kèm báo động", type: "Position / Status", function: "Phản hồi vị trí và phát báo động theo trạng thái của cơ cấu." },
+    { code: "ZI", english: "Position Indicator", vietnamese: "Bộ chỉ thị vị trí", type: "Position / Status", function: "Hiển thị vị trí hoặc hành trình của thiết bị." },
+    { code: "ZT", english: "Position Transmitter", vietnamese: "Bộ truyền tín hiệu vị trí", type: "Position / Status", function: "Truyền tín hiệu vị trí hoặc hành trình về hệ thống điều khiển." },
+    { code: "ZIT", english: "Position Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu vị trí có chỉ thị", type: "Position / Status", function: "Hiển thị và truyền tín hiệu vị trí hoặc hành trình." },
+    { code: "ZS", english: "Position Switch", vietnamese: "Công tắc vị trí", type: "Position / Status", function: "Phát tín hiệu khi cơ cấu đạt vị trí hoặc giới hạn hành trình xác định." },
+    { code: "ZSH", english: "Position Switch High", vietnamese: "Công tắc giới hạn vị trí cao", type: "Position / Status", function: "Tác động khi cơ cấu đạt giới hạn vị trí cao." },
+    { code: "ZSL", english: "Position Switch Low", vietnamese: "Công tắc giới hạn vị trí thấp", type: "Position / Status", function: "Tác động khi cơ cấu đạt giới hạn vị trí thấp." },
+    { code: "HS", english: "Hand Switch", vietnamese: "Công tắc thao tác bằng tay", type: "Position / Status", function: "Cho phép người vận hành phát lệnh hoặc lựa chọn trạng thái bằng tay." },
+    { code: "FCV", english: "Flow Control Valve", vietnamese: "Van điều khiển lưu lượng", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu điều khiển để duy trì lưu lượng tại giá trị đặt." },
+    { code: "LCV", english: "Level Control Valve", vietnamese: "Van điều khiển mức", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu mức để duy trì mức chất lỏng tại giá trị đặt." },
     { code: "PCV", english: "Pressure Control Valve", vietnamese: "Van điều khiển áp suất", type: "Control Valve", function: "Thay đổi độ mở van để duy trì áp suất tại giá trị đặt." },
-    { code: "TCV", english: "Temperature Control Valve", vietnamese: "Van điều khiển nhiệt độ", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu nhiệt độ." },
-    { code: "PRV", english: "Pressure Reducing Valve", vietnamese: "Van giảm áp / điều áp", type: "Control Valve", function: "Giảm áp suất đầu vào và duy trì áp suất phía sau van." },
-    { code: "PSV", english: "Pressure Safety Valve", vietnamese: "Van an toàn áp suất", type: "Control Valve", function: "Tự động mở xả khi áp suất vượt giá trị cài đặt để bảo vệ hệ thống." },
-    { code: "MOV", english: "Motor Operated Valve", vietnamese: "Van vận hành bằng động cơ điện", type: "Valve / Actuator", function: "Đóng hoặc mở van bằng bộ truyền động điện." },
+    { code: "PDCV", english: "Pressure Difference Control Valve", vietnamese: "Van điều khiển chênh áp", type: "Control Valve", function: "Thay đổi độ mở van để duy trì chênh áp tại giá trị đặt." },
+    { code: "TCV", english: "Temperature Control Valve", vietnamese: "Van điều khiển nhiệt độ", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu nhiệt độ để duy trì nhiệt độ tại giá trị đặt." },
+    { code: "PRV", english: "Pressure Reducing / Regulating Valve", vietnamese: "Van giảm áp / điều áp", type: "Control Valve", function: "Giảm áp suất đầu vào và duy trì áp suất phía sau van theo giá trị yêu cầu." },
+    { code: "PSV", english: "Pressure Safety Valve", vietnamese: "Van an toàn áp suất", type: "Control Valve", function: "Tự động mở xả khi áp suất vượt giá trị cài đặt để bảo vệ thiết bị và đường ống." },
     { code: "XV", english: "On-Off / Isolation Valve", vietnamese: "Van đóng/mở hoặc van cô lập", type: "Valve / Actuator", function: "Thực hiện chức năng đóng hoặc mở dòng môi chất theo tín hiệu điều khiển." },
+    { code: "MOV", english: "Motor Operated Valve", vietnamese: "Van vận hành bằng động cơ điện", type: "Valve / Actuator", function: "Đóng hoặc mở van bằng bộ truyền động điện." },
     { code: "SV", english: "Solenoid Valve", vietnamese: "Van điện từ", type: "Valve / Actuator", function: "Đóng hoặc mở dòng môi chất bằng cơ cấu điện từ." },
     { code: "NRV", english: "Non-Return Valve", vietnamese: "Van một chiều", type: "Valve / Actuator", function: "Cho dòng môi chất đi theo một chiều và ngăn dòng chảy ngược." },
-    { code: "FO", english: "Failed Open", vietnamese: "Sự cố thì van mở", type: "Valve Status", function: "Khi mất nguồn năng lượng điều khiển, van chuyển về vị trí mở." },
-    { code: "FC", english: "Failed Close", vietnamese: "Sự cố thì van đóng", type: "Valve Status", function: "Khi mất nguồn năng lượng điều khiển, van chuyển về vị trí đóng." },
-    { code: "FL", english: "Failed Lock", vietnamese: "Sự cố thì van giữ nguyên vị trí", type: "Valve Status", function: "Khi mất nguồn điều khiển, van giữ nguyên độ mở hiện tại." },
-    { code: "LO", english: "Locked Open", vietnamese: "Khóa mở (Locked Open)", type: "Valve Status", function: "Van được khóa cơ khí ở trạng thái mở." },
-    { code: "LC", english: "Locked Close", vietnamese: "Khóa đóng (Locked Close)", type: "Valve Status", function: "Van được khóa cơ khí ở trạng thái đóng." },
-    { code: "VS (Seal)", english: "Vacuum Seal", vietnamese: "Làm kín chân không", type: "Valve Accessory", function: "Cấu tạo làm kín hạn chế rò lọt không khí tại vùng chân không." },
+    { code: "FO", english: "Failed Open", vietnamese: "Sự cố thì van mở", type: "Valve Status", function: "Khi mất nguồn năng lượng điều khiển hoặc xảy ra điều kiện fail, van chuyển về vị trí mở." },
+    { code: "FC", english: "Failed Close", vietnamese: "Sự cố thì van đóng", type: "Valve Status", function: "Khi mất nguồn năng lượng điều khiển hoặc xảy ra điều kiện fail, van chuyển về vị trí đóng." },
+    { code: "FL", english: "Failed Lock", vietnamese: "Sự cố thì van giữ nguyên vị trí", type: "Valve Status", function: "Khi xảy ra điều kiện fail, van được giữ tại vị trí trước thời điểm sự cố." },
+    { code: "LO", english: "Locked Open", vietnamese: "Van được khóa cơ khí ở vị trí mở", type: "Valve Status", function: "Van được khóa hoặc quản lý để duy trì ở trạng thái mở." },
+    { code: "LC", english: "Locked Close", vietnamese: "Van được khóa cơ khí ở vị trí đóng", type: "Valve Status", function: "Van được khóa hoặc quản lý để duy trì ở trạng thái đóng." },
+    { code: "NO", english: "Normally Open", vietnamese: "Bình thường mở", type: "Valve Status", function: "Van được duy trì ở trạng thái mở trong điều kiện vận hành bình thường." },
+    { code: "NC", english: "Normally Closed", vietnamese: "Bình thường đóng", type: "Valve Status", function: "Van được duy trì ở trạng thái đóng trong điều kiện vận hành bình thường." },
+    { code: "VS (Seal)", english: "Vacuum Seal", vietnamese: "Làm kín chân không", type: "Valve Accessory", function: "Cấu tạo làm kín dùng tại vị trí yêu cầu hạn chế rò lọt không khí hoặc duy trì điều kiện chân không." },
+    { code: "BS", english: "Bellows Seal", vietnamese: "Làm kín bằng ống xếp", type: "Valve Accessory", function: "Sử dụng bellows để hạn chế rò rỉ môi chất qua trục van." },
+    { code: "WS", english: "Water Seal", vietnamese: "Làm kín bằng nước", type: "Valve Accessory", function: "Sử dụng nước làm môi chất làm kín tại vị trí yêu cầu." },
     { code: "FE - Orifice", english: "Orifice Plate Flow Element", vietnamese: "Phần tử đo lưu lượng kiểu tấm lỗ", type: "Flow Element", function: "Tạo chênh áp qua tấm lỗ để xác định lưu lượng." },
+    { code: "FE - Venturi", english: "Venturi Tube Flow Element", vietnamese: "Phần tử đo lưu lượng kiểu Venturi", type: "Flow Element", function: "Tạo chênh áp qua đoạn thu hẹp Venturi để xác định lưu lượng." },
+    { code: "FE - Flow Tube", english: "Flow Tube", vietnamese: "Phần tử đo lưu lượng kiểu ống đo", type: "Flow Element", function: "Xác định lưu lượng dựa trên đặc tính dòng chảy qua ống đo chuyên dụng." },
+    { code: "FE - Pitot", english: "Pitot Tube Flow Element", vietnamese: "Phần tử đo lưu lượng kiểu ống Pitot", type: "Flow Element", function: "Xác định vận tốc dòng chảy từ quan hệ giữa áp suất toàn phần và áp suất tĩnh." },
+    { code: "FE - Averaging Pitot", english: "Averaging Pitot Tube", vietnamese: "Ống Pitot trung bình", type: "Flow Element", function: "Lấy áp tại nhiều vị trí trên tiết diện để xác định vận tốc hoặc lưu lượng trung bình." },
+    { code: "FE - Turbine", english: "Turbine / Propeller Flow Meter", vietnamese: "Lưu lượng kế turbine / cánh quạt", type: "Flow Element", function: "Xác định lưu lượng dựa trên tốc độ quay của turbine hoặc cánh quạt trong dòng chảy." },
+    { code: "FE - Positive Displacement", english: "Positive Displacement Flow Meter", vietnamese: "Lưu lượng kế thể tích dịch chuyển dương", type: "Flow Element", function: "Đo lưu lượng bằng cách chia dòng môi chất thành các thể tích xác định và đếm số chu kỳ dịch chuyển." },
+    { code: "FE - Variable Area", english: "Variable Area Flow Meter", vietnamese: "Lưu lượng kế tiết diện biến đổi", type: "Flow Element", function: "Xác định lưu lượng dựa trên vị trí cân bằng của phao trong ống có tiết diện thay đổi." },
+    { code: "FE - Vortex", english: "Vortex Flow Meter", vietnamese: "Lưu lượng kế xoáy", type: "Flow Element", function: "Xác định lưu lượng dựa trên tần số xoáy hình thành phía sau vật cản." },
+    { code: "FE - Target", english: "Target Flow Meter", vietnamese: "Lưu lượng kế kiểu Target", type: "Flow Element", function: "Xác định lưu lượng dựa trên lực của dòng chảy tác dụng lên phần tử target." },
+    { code: "FE - Magnetic", english: "Magnetic Flow Meter", vietnamese: "Lưu lượng kế điện từ", type: "Flow Element", function: "Đo lưu lượng chất lỏng dẫn điện dựa trên nguyên lý cảm ứng điện từ." },
+    { code: "FE - Ultrasonic", english: "Ultrasonic Flow Meter", vietnamese: "Lưu lượng kế siêu âm", type: "Flow Element", function: "Xác định lưu lượng bằng đặc tính truyền sóng siêu âm qua dòng môi chất." },
     { code: "FE - Coriolis", english: "Coriolis Flow Meter", vietnamese: "Lưu lượng kế Coriolis", type: "Flow Element", function: "Đo trực tiếp lưu lượng khối lượng dựa trên hiệu ứng Coriolis." },
-    { code: "RO", english: "Restriction Orifice", vietnamese: "Lỗ tiết lưu", type: "Other", function: "Tạo tổn thất áp suất có chủ đích để hạn chế lưu lượng hoặc giảm áp." }
+    { code: "FE - V-Cone", english: "V-Cone Flow Meter", vietnamese: "Lưu lượng kế V-Cone", type: "Flow Element", function: "Xác định lưu lượng từ chênh áp tạo ra bởi phần tử hình nón đặt trong dòng chảy." },
+    { code: "FE - Weir", english: "Weir Flow Measurement", vietnamese: "Đo lưu lượng bằng đập tràn", type: "Flow Element", function: "Đo lưu lượng dòng chảy hở dựa trên chiều cao chất lỏng qua đập tràn." },
+    { code: "FE - Flume", english: "Flume Flow Measurement", vietnamese: "Đo lưu lượng bằng máng đo", type: "Flow Element", function: "Đo lưu lượng trong kênh hở dựa trên đặc tính dòng chảy qua máng đo." },
+    { code: "RO", english: "Restriction Orifice", vietnamese: "Lỗ tiết lưu", type: "Other", function: "Tạo tổn thất áp suất có chủ đích để hạn chế lưu lượng hoặc giảm áp trên đường ống." },
+    { code: "Sight Glass", english: "Sight Glass", vietnamese: "Kính quan sát dòng", type: "Other", function: "Cho phép người vận hành quan sát trực tiếp sự hiện diện hoặc trạng thái dòng môi chất." },
+    { code: "Gauge Glass", english: "Gauge Glass", vietnamese: "Kính thủy đo mức", type: "Other", function: "Cho phép quan sát trực tiếp mức chất lỏng trong bình hoặc bồn." },
+    { code: "Pressure Tap", english: "Pressure Tap", vietnamese: "Điểm lấy áp", type: "Other", function: "Điểm kết nối từ đường ống hoặc thiết bị để lấy tín hiệu áp suất." },
+    { code: "Rupture Disk", english: "Rupture Disk", vietnamese: "Đĩa nổ an toàn", type: "Other", function: "Phần tử an toàn phá hủy một lần khi áp suất đạt giá trị thiết kế để giải phóng áp suất." },
+    { code: "E", english: "Electric Heat Tracing", vietnamese: "Sấy điện đường ống", type: "Other", function: "Duy trì nhiệt độ môi chất trên đường ống bằng dây gia nhiệt điện.", note: "Mục 1 - Trang 1 QT I" },
+    { code: "CI", english: "Cathodic Isolation", vietnamese: "Cách ly bảo vệ Catốt", type: "Valve Accessory", function: "Cách ly điện trên đường ống để phục vụ hệ thống bảo vệ chống ăn mòn catốt.", note: "Mục 1 - Trang 1 QT I" },
+    { code: "AAV", english: "Auto Air Vent", vietnamese: "Van xả khí tự động", type: "Valve Accessory", function: "Tự động xả túi khí tích tụ trên đỉnh đường ống trong quá trình vận hành.", note: "Mục 4 - Trang 1 QT I" },
+    { code: "RT", english: "Resin Trap", vietnamese: "Bẫy nhựa trao đổi ion", type: "Other", function: "Giữ lại hạt nhựa trong dòng nước xử lý; thay bằng AT cho Air Trap hoặc DT cho Drain Trap.", note: "Mục 4 - Trang 1 QT I" },
+    { code: "AT", english: "Air Trap", vietnamese: "Bẫy khí", type: "Other", function: "Tách và xả khí khỏi dòng môi chất (dùng thay RT khi áp dụng cho bẫy khí).", note: "Mục 4 - Trang 1 QT I" },
+    { code: "DT", english: "Drain Trap", vietnamese: "Bẫy xả ngưng tụ", type: "Other", function: "Thu gom và xả nước ngưng (dùng thay RT khi áp dụng cho bẫy xả).", note: "Mục 4 - Trang 1 QT I" },
+    { code: "L", english: "Throttle", vietnamese: "Khóa ở vị trí tiết lưu", type: "Valve Status", function: "Van được khóa cố định ở độ mở tiết lưu xác định.", note: "Mục 15 - Trang 2 QT I" },
+    { code: "R", english: "Reserve Installation", vietnamese: "Lắp đặt dự phòng", type: "Valve Status", function: "Thiết bị hoặc van ở trạng thái dự phòng trong sơ đồ.", note: "Mục 15 - Trang 2 QT I" },
+    { code: "P", english: "Priming Valve", vietnamese: "Van mồi", type: "Valve Status", function: "Van phục vụ mồi chất lỏng cho bơm hoặc đường ống.", note: "Mục 15 - Trang 2 QT I" },
+    { code: "O / C", english: "Owner / Contractor", vietnamese: "Ranh giới Chủ đầu tư / Nhà thầu", type: "Other", function: "Phân định phạm vi cung cấp hoặc trách nhiệm giữa Chủ đầu tư và Nhà thầu.", note: "Mục 17 - Trang 3 QT I" },
+    { code: "C / S", english: "Contractor / Supplier", vietnamese: "Ranh giới Nhà thầu / Nhà cung cấp", type: "Other", function: "Phân định phạm vi cung cấp giữa Nhà thầu và Nhà cung cấp thiết bị.", note: "Mục 17 - Trang 3 QT I" },
+    { code: "S1 / S2", english: "Supplier 1 / Supplier 2", vietnamese: "Ranh giới Nhà cung cấp 1 / 2", type: "Other", function: "Phân định phạm vi cung cấp giữa hai nhà cung cấp thiết bị.", note: "Mục 17 - Trang 3 QT I" },
+    { code: "Spec. Break", english: "Specification Break", vietnamese: "Điểm đổi tiêu chuẩn đường ống", type: "Other", function: "Vị trí chuyển tiếp giữa hai cấp vật liệu hoặc tiêu chuẩn ống khác nhau.", note: "Mục 17 - Trang 3 QT I" },
+    { code: "YE", english: "Vibration / Expansion Element", vietnamese: "Phần tử đo rung / giãn nở", type: "Vibration", function: "Cảm biến đo rung động, giãn nở hoặc độ lệch tâm trục theo chuẩn KKS/M&C.", note: "Mục 18 - Trang 3 QT I" },
+    { code: "YI", english: "Vibration / Expansion Indicator", vietnamese: "Bộ chỉ thị rung / giãn nở", type: "Vibration", function: "Hiển thị giá trị rung động, giãn nở hoặc vị trí trục.", note: "Mục 18 - Trang 3 QT I" },
+    { code: "YT", english: "Vibration / Expansion Transmitter", vietnamese: "Bộ truyền tín hiệu rung / giãn nở", type: "Vibration", function: "Truyền tín hiệu rung/giãn nở về hệ thống giám sát hoặc DCS.", note: "Mục 18 - Trang 3 QT I" },
+    { code: "YIT", english: "Vibration / Expansion Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu rung / giãn nở có chỉ thị", type: "Vibration", function: "Hiển thị và truyền tín hiệu rung, giãn nở hoặc vị trí trục.", note: "Mục 18 - Trang 3 QT I" },
+    { code: "YA+", english: "Vibration / Expansion Alarm High", vietnamese: "Báo động rung / giãn nở cao", type: "Vibration", function: "Cảnh báo khi độ rung hoặc giãn nở vượt giới hạn cao.", note: "Mục 18 - Trang 3 QT I" }
   ],
   kksSystems: [
     { kks_3: "PAB", main_group: "P", english: "Circulating Water System", vietnamese: "Hệ thống nước tuần hoàn", description: "Cấp nước làm mát chính cho bình ngưng tua-bin." },
@@ -1183,7 +1318,7 @@ const searchAliases = {
   "nhiet do": ["temperature", "ti", "tt", "tit", "ts", "ta", "tg", "te"],
   "muc": ["level", "li", "lt", "lit", "ls", "la", "lg"],
   "luu luong": ["flow", "fi", "ft", "fit", "fcv", "fe", "fqi"],
-  "rung": ["vibration", "vi", "vt", "vit", "vs"],
+  "rung": ["vibration", "expansion", "vi", "vt", "vit", "vs", "ye", "yi", "yt", "yit", "ya+"],
   "toc do": ["speed", "frequency", "si", "sit"],
   "van mot chieu": ["nrv", "non-return", "check valve"],
   "van giam ap": ["prv", "pressure reducing"],
@@ -1196,7 +1331,10 @@ const searchAliases = {
   "bao dong": ["alarm"],
   "cong tac": ["switch"],
   "bo truyen": ["transmitter"],
-  "clo": ["qfb", "chlorin"]
+  "clo": ["qfb", "chlorin"],
+  "say dien": ["heat tracing", "electric heat"],
+  "xa khi": ["vent", "aav", "air trap"],
+  "bay": ["trap", "resin trap", "drain trap"]
 };
 
 const firstLetters = {
@@ -1817,7 +1955,13 @@ function renderKksReference() {
   const grid = document.getElementById("kksRefGrid");
   grid.innerHTML = `
     <div class="ref-card">
-      <h4>Nhóm chức năng chính</h4>
+      <h4>Cấp 0 — Mã nhà máy (G) &amp; Đảo (F0)</h4>
+      ${Object.entries(plantCodeG).map(([k, v]) => `<div><strong>${k}</strong> – ${esc(v)}</div>`).join("")}
+      <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;">
+      ${Object.entries(islandCodeF0).map(([k, v]) => `<div><strong>${k}</strong> – ${esc(v)}</div>`).join("")}
+    </div>
+    <div class="ref-card">
+      <h4>Nhóm hệ thống chính (F1)</h4>
       ${Object.entries(kksMainGroups).map(([k, v]) => `<div><strong>${k}</strong> – ${esc(v.vi)}</div>`).join("")}
     </div>
     <div class="ref-card">
@@ -1836,13 +1980,37 @@ function renderKksReference() {
     <div class="ref-card">
       <h4>Dải số Van (AA — Chuẩn QT I)</h4>
       <div><strong>001–099</strong>: Van tay ống chính</div>
-      <div><strong>101–150</strong>: Van ĐK (101–130 Khí, 131–140 Điện, 141–150 Thủy lực)</div>
-      <div><strong>151–160</strong>: Van tự điều chỉnh • <strong>161–199</strong>: Điện từ</div>
-      <div><strong>201–299</strong>: Van cô lập (MOV / Khí / Thủy lực)</div>
+      <div><strong>101–130</strong>: Van ĐK khí nén</div>
+      <div><strong>131–140</strong>: Van ĐK động cơ điện</div>
+      <div><strong>141–150</strong>: Van ĐK thủy lực</div>
+      <div><strong>151–160</strong>: Van tự điều chỉnh</div>
+      <div><strong>161–199</strong>: Van điện từ ống chính</div>
+      <div><strong>201–299</strong>: Van cô lập (201–250 Điện, 251–279 Khí, 281–299 Thủy lực)</div>
       <div><strong>301–399</strong>: Van cô lập đo lường</div>
-      <div><strong>401–599</strong>: Van xả đáy (Drain) / Xả khí (Vent)</div>
+      <div><strong>401–599</strong>: Van xả đáy (401–499) / Xả khí (501–599)</div>
       <div><strong>601–699</strong>: Lấy mẫu / Châm hóa chất</div>
-      <div><strong>701–799</strong>: ĐK nội bộ • <strong>801–899</strong>: Damper • <strong>901–999</strong>: An toàn</div>
+      <div><strong>701–799</strong>: Van ĐK nội bộ (điện từ)</div>
+      <div><strong>801–899</strong>: Van gió / Damper</div>
+      <div><strong>901–999</strong>: Van an toàn (PSV)</div>
+    </div>
+    <div class="ref-card">
+      <h4>Dải số Đường ống (BR — Chuẩn QT I)</h4>
+      <div><strong>001–199</strong>: Đường ống chính</div>
+      <div><strong>201–299</strong>: Dự phòng</div>
+      <div><strong>301–399</strong>: Ống lấy áp / đo lường</div>
+      <div><strong>401–499</strong>: Ống xả đáy / súc rửa / giảm áp</div>
+      <div><strong>501–599</strong>: Ống xả khí (Vent)</div>
+      <div><strong>601–699</strong>: Ống lấy mẫu / châm hóa chất</div>
+      <div><strong>701–799</strong>: Ống đo lường nội bộ</div>
+      <div><strong>801–899</strong>: Kênh gió (Duct)</div>
+      <div><strong>901–999</strong>: Ống từ/đến van an toàn</div>
+    </div>
+    <div class="ref-card">
+      <h4>Cấp vật liệu ống &amp; Bảo ôn</h4>
+      ${Object.entries(pipeClassRating).map(([k, v]) => `<div><strong>${k}</strong> – ${esc(v)}</div>`).join("")}
+      <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;">
+      <div><strong>G</strong> – Mạ kẽm • <strong>S</strong> – ASME BEP • <strong>U</strong> – Đi ngầm</div>
+      <div><strong>IH</strong> – Bảo ôn giữ nhiệt • <strong>IP</strong> – Bảo ôn chống bỏng</div>
     </div>
   `;
 }

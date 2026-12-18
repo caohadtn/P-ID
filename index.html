@@ -118,7 +118,7 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
-      font-size: 14px;
+      font-size: 16px;
       outline: none;
     }
     [data-theme="dark"] .universal-search input {
@@ -330,7 +330,7 @@
       border-radius: 10px;
       background: var(--surface);
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 16px;
       font-weight: 600;
       outline: none;
     }
@@ -851,7 +851,6 @@
           <div class="ref-grid" id="kksRefGrid"></div>
         </details>
 
-        <div id="symbolCategoryPills" class="pills-bar"></div>
         <div class="count-line">
           <span id="symbolCount">Đang tải dữ liệu...</span>
           <span id="mobileSyncHint" style="font-size:11.5px;"></span>
@@ -942,7 +941,7 @@
 /* =========================================================================
    CẤU HÌNH PHIÊN BẢN & KẾT NỐI DỮ LIỆU
 ========================================================================= */
-const APP_VERSION = "2026.12.18.6";
+const APP_VERSION = "2026.12.19.1";
 const API_URL = "https://script.google.com/macros/s/AKfycbwZaDXAWWLQj9WnjE2UnYB_8OaHXOn15gJkFefwVok534DhH-KNenxI-A-z47I4BzFj/exec";
 
 const STORAGE_KEYS = {
@@ -958,7 +957,6 @@ const STORAGE_KEYS = {
 let appData = { symbols: [], kksSystems: [], pids: [], sops: [], images: [] };
 let isLoadingInitial = false;
 let activeView = "lookup";
-let activeSymbolCategory = "All";
 let onlyPinnedPids = false;
 let pinnedPids = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PINNED_PIDS) || "[]"));
 
@@ -1606,6 +1604,15 @@ function tryDecodeKks(rawInput) {
   return "";
 }
 
+const INSTRUMENT_TYPES = new Set([
+  "pressure", "temperature", "level", "flow",
+  "analysis", "vibration", "speed", "electrical", "position / status"
+]);
+
+function isInstrumentSymbol(sym) {
+  return Boolean(sym && INSTRUMENT_TYPES.has(norm(sym.type)));
+}
+
 function tryDecodeInstrument(rawInput) {
   // Chỉ kích hoạt giải mã Instrument khi gõ mã không dấu, không khoảng trắng, 2-8 ký tự chữ + hậu tố (+, -, /)
   if (/\s/.test(rawInput)) return "";
@@ -1621,12 +1628,17 @@ function tryDecodeInstrument(rawInput) {
     }
   }
 
+  // Nếu mã đã có trong thư viện nhưng KHÔNG thuộc nhóm đo lường (VD: NRV, MOV, PSV, FCV, AAV, FO, FC...) -> không tách chữ cái
+  const exact = appData.symbols.find(s => (s.code || "").toUpperCase() === raw);
+  if (exact && !isInstrumentSymbol(exact)) return "";
+
+  const baseExact = appData.symbols.find(s => (s.code || "").toUpperCase() === base);
+  if (baseExact && !isInstrumentSymbol(baseExact)) return "";
+
   const f = base.charAt(0);
   if (!firstLetters[f]) return "";
 
   // Kiểm tra các chữ cái sau phải nằm trong bảng chữ cái M&C (tránh kích hoạt nhầm khi gõ từ tiếng Việt như "BOM", "VAN", "MUC")
-  const exact = appData.symbols.find(s => (s.code || "").toUpperCase() === raw);
-  const baseExact = appData.symbols.find(s => (s.code || "").toUpperCase() === base);
   const allValidSucc = [...base.slice(1)].every(ch => Boolean(succeedingLetters[ch]));
   if (!exact && !baseExact && !allValidSucc) return "";
 
@@ -1686,51 +1698,44 @@ function renderLiveDecoder() {
   out.innerHTML = tryDecodeInstrument(raw);
 }
 
-function renderSymbolCategories() {
-  const types = ["All", ...new Set(appData.symbols.map(s => s.type).filter(Boolean))];
-  if (!types.includes(activeSymbolCategory)) activeSymbolCategory = "All";
-  const bar = document.getElementById("symbolCategoryPills");
-  bar.innerHTML = types.map(t => `
-    <button class="pill ${t === activeSymbolCategory ? "active" : ""}" onclick="selectSymbolCategory('${esc(t)}')">
-      ${t === "All" ? "Tất cả" : esc(t)}
-    </button>
-  `).join("");
-}
-
-function selectSymbolCategory(cat) {
-  activeSymbolCategory = cat;
-  renderSymbolCategories();
-  renderSymbols();
-}
-
 function renderSymbols() {
   const rawQ = getQuery();
   const terms = expandTerms(rawQ);
   const grid = document.getElementById("symbolGrid");
+  const countEl = document.getElementById("symbolCount");
+  const hasDecode = document.getElementById("liveDecodeOutput").innerHTML.trim().length > 0;
 
   if (isLoadingInitial && !appData.symbols.length) {
-    document.getElementById("symbolCount").textContent = "Đang tải dữ liệu lần đầu...";
-    grid.innerHTML = `<div class="empty-state">🔄 Đang tải danh sách Symbol từ nguồn dữ liệu...</div>`;
+    countEl.textContent = "Đang tải dữ liệu lần đầu...";
+    grid.innerHTML = `<div class="empty-state">🔄 Đang tải dữ liệu...</div>`;
+    return;
+  }
+
+  if (!appData.symbols.length) {
+    countEl.textContent = "Chưa có dữ liệu ký hiệu";
+    grid.innerHTML = `<div class="empty-state">Chưa có dữ liệu Symbol. Hãy kiểm tra nguồn dữ liệu rồi bấm nút <strong>🔄 Đồng bộ</strong>.</div>`;
+    return;
+  }
+
+  // Khi chưa nhập từ khóa: ẩn danh sách 204 thẻ để màn hình gọn sạch
+  if (!rawQ) {
+    countEl.textContent = `Sẵn sàng tra cứu ${appData.symbols.length} ký hiệu • Nhập mã hoặc từ khóa vào ô tìm kiếm phía trên`;
+    grid.innerHTML = "";
     return;
   }
 
   const list = appData.symbols.filter(item => {
-    if (activeSymbolCategory !== "All" && item.type !== activeSymbolCategory) return false;
-    if (!terms.length) return true;
     const hay = norm(`${item.code} ${item.english} ${item.vietnamese} ${item.type} ${item.function} ${item.note || ""}`);
     return terms.some(t => hay.includes(t));
   });
 
-  document.getElementById("symbolCount").textContent = `Hiển thị ${list.length} / ${appData.symbols.length} ký hiệu`;
-  if (!appData.symbols.length) {
-    grid.innerHTML = `<div class="empty-state">Chưa có dữ liệu Symbol. Hãy kiểm tra nguồn dữ liệu rồi bấm nút <strong>🔄 Đồng bộ</strong>.</div>`;
-    return;
-  }
   if (!list.length) {
-    grid.innerHTML = `<div class="empty-state">Không tìm thấy ký hiệu nào khớp với "<strong>${esc(rawQ)}</strong>".</div>`;
+    countEl.textContent = hasDecode ? "" : `Không có ký hiệu khớp với "${rawQ}"`;
+    grid.innerHTML = hasDecode ? "" : `<div class="empty-state">Không tìm thấy ký hiệu nào khớp với "<strong>${esc(rawQ)}</strong>".</div>`;
     return;
   }
 
+  countEl.textContent = `Tìm thấy ${list.length} / ${appData.symbols.length} ký hiệu`;
   grid.innerHTML = list.map(item => `
     <article class="card">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -2092,7 +2097,6 @@ function updateBadges() {
 function refreshAllViews() {
   updateBadges();
   populateFilters();
-  renderSymbolCategories();
   renderKksReference();
   renderLiveDecoder();
   renderSymbols();

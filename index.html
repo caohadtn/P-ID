@@ -809,11 +809,11 @@
     </div>
 
     <div class="topbar-actions">
-      <button id="syncBtn" class="icon-btn" type="button" title="Đồng bộ dữ liệu mới nhất từ Google Sheets">
+      <button id="syncBtn" class="icon-btn" type="button" title="Đồng bộ dữ liệu mới nhất">
         <span class="spin-icon">🔄</span>
         <span class="btn-label">Đồng bộ</span>
       </button>
-      <button id="settingsBtn" class="icon-btn" type="button" title="Cài đặt link API Google Sheets">
+      <button id="settingsBtn" class="icon-btn" type="button" title="Cài đặt kết nối dữ liệu">
         ⚙️
       </button>
       <button id="themeBtn" class="icon-btn" type="button" title="Chế độ Sáng / Tối">
@@ -848,7 +848,7 @@
 
       <div class="sync-status-box">
         <div><span class="sync-dot" id="syncDot"></span><strong id="syncLabel">Dữ liệu mặc định</strong></div>
-        <div id="syncTime" style="margin-top:4px;">Chưa kết nối Google Sheets</div>
+        <div id="syncTime" style="margin-top:4px;">Chưa kết nối nguồn dữ liệu</div>
       </div>
     </aside>
 
@@ -1004,7 +1004,7 @@
    CẤU HÌNH API GOOGLE SHEETS (BẠN DÁN LINK WEB APP /exec VÀO ĐÂY)
    Hoặc bấm nút ⚙️ Cài đặt trên giao diện web để dán trực tiếp!
 ========================================================================= */
-const APP_VERSION = "2026.12.18.1";
+const APP_VERSION = "2026.12.18.3";
 const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwZaDXAWWLQj9WnjE2UnYB_8OaHXOn15gJkFefwVok534DhH-KNenxI-A-z47I4BzFj/exec"; // Ví dụ: "https://script.google.com/macros/s/AKfycb.../exec"
 
 const STORAGE_KEYS = {
@@ -1200,42 +1200,64 @@ const searchAliases = {
 };
 
 const firstLetters = {
-  P: { en: "Pressure / Vacuum", vi: "Áp suất / Chân không" },
-  L: { en: "Level", vi: "Mức" },
+  A: { en: "Analysis", vi: "Phân tích" },
+  D: { en: "Density", vi: "Tỷ trọng" },
+  E: { en: "All Electrical Variables", vi: "Đại lượng điện" },
   F: { en: "Flow Rate", vi: "Lưu lượng" },
+  G: { en: "Position / Length", vi: "Vị trí / Chiều dài" },
+  H: { en: "Hand (Manual)", vi: "Thao tác bằng tay" },
+  I: { en: "Current", vi: "Dòng điện" },
+  K: { en: "Time / Time Programme", vi: "Thời gian" },
+  L: { en: "Level", vi: "Mức" },
+  M: { en: "Moisture / Humidity / Motor", vi: "Độ ẩm / Động cơ" },
+  N: { en: "Optical Variable", vi: "Đại lượng quang học" },
+  P: { en: "Pressure / Vacuum", vi: "Áp suất / Chân không" },
+  Q: { en: "Quality / Analysis", vi: "Chất lượng / Phân tích" },
+  R: { en: "Radiation Variable", vi: "Bức xạ" },
+  S: { en: "Speed / Velocity / Frequency", vi: "Tốc độ / Tần số" },
   T: { en: "Temperature", vi: "Nhiệt độ" },
-  A: { en: "Analysis / Quality", vi: "Phân tích / Chất lượng" },
-  Q: { en: "Quality / Quantity", vi: "Chất lượng / Tổng lượng" },
-  V: { en: "Vibration / Expansion", vi: "Rung / Giãn nở" },
-  S: { en: "Speed / Frequency", vi: "Tốc độ / Tần số" },
-  E: { en: "Electrical Variables", vi: "Đại lượng điện" },
-  G: { en: "Position / Length", vi: "Vị trí / Trạng thái" },
-  Z: { en: "Position / Safety", vi: "Vị trí / Hành trình" },
-  H: { en: "Hand / Manual", vi: "Thao tác bằng tay" }
+  U: { en: "Multivariable", vi: "Đa biến" },
+  V: { en: "Viscosity", vi: "Độ nhớt" },
+  W: { en: "Weight / Force / Mass", vi: "Khối lượng / Lực" },
+  X: { en: "Unclassified / X-axis", vi: "Đại lượng khác / Trục X" },
+  Y: { en: "Vibration / Expansion / Shaft Pos.", vi: "Rung / Giãn nở / Vị trí trục" },
+  Z: { en: "Z-axis / Position", vi: "Trục Z / Hành trình" }
 };
 
 const succeedingLetters = {
+  A: { en: "Alarm Limit Value", vi: "Báo động (Alarm)" },
+  B: { en: "Display of State (e.g. Motor Running)", vi: "Hiển thị trạng thái (VD: Động cơ chạy)" },
+  C: { en: "Controlling / Closed Loop", vi: "Điều khiển vòng kín" },
   D: { en: "Difference", vi: "Chênh lệch" },
-  E: { en: "Element / Sensor", vi: "Phần tử cảm biến" },
-  G: { en: "Gauge", vi: "Đồng hồ tại chỗ" },
+  E: { en: "Sensing Element", vi: "Phần tử cảm biến" },
+  F: { en: "Ratio", vi: "Tỷ lệ (Modifier)" },
+  G: { en: "Gauging", vi: "Đồng hồ tại chỗ" },
+  H: { en: "High", vi: "Giới hạn cao (High)" },
   I: { en: "Indication", vi: "Chỉ thị" },
+  J: { en: "Scan", vi: "Quét (Modifier)" },
+  L: { en: "Low", vi: "Giới hạn thấp (Low)" },
+  N: { en: "Process Computer", vi: "Máy tính quá trình" },
+  O: { en: "Restriction Orifice / Optical Signal", vi: "Lỗ tiết lưu / Tín hiệu quang" },
+  P: { en: "Test-Point Connection", vi: "Điểm đo thử" },
+  Q: { en: "Integrating / Summating", vi: "Tích phân / Tổng hóa" },
+  R: { en: "Registration / Self-Regulating", vi: "Ghi nhận / Tự điều chỉnh" },
+  S: { en: "Switching / Safety / Open Loop", vi: "Đóng cắt / An toàn" },
   T: { en: "Transmitting", vi: "Truyền tín hiệu" },
-  C: { en: "Controlling", vi: "Điều khiển" },
-  S: { en: "Switching / Safety", vi: "Đóng cắt / An toàn" },
-  A: { en: "Alarm", vi: "Báo động" },
-  Z: { en: "Emergency / Trip", vi: "Bảo vệ / Trip" },
-  Q: { en: "Integrating / Totalizing", vi: "Tích phân / Tổng hóa" },
-  R: { en: "Recording", vi: "Ghi nhận" },
-  Y: { en: "Relay / Computing", vi: "Rơ-le / Xử lý tín hiệu" },
-  V: { en: "Valve", vi: "Van" }
+  U: { en: "Multifunction Unit", vi: "Đơn vị đa chức năng" },
+  V: { en: "Valve / Damper / Actuating Element", vi: "Van / Damper / Cơ cấu chấp hành" },
+  W: { en: "Well (Thermowell)", vi: "Ống bảo vệ nhiệt (Thermowell)" },
+  X: { en: "Unclassified Processing Function", vi: "Chức năng xử lý khác" },
+  Y: { en: "Computing Relay / Arithmetic", vi: "Rơ-le tính toán" },
+  Z: { en: "Emergency / Safety Acting / Trip", vi: "Bảo vệ khẩn cấp / Trip" }
 };
 
 const limitSymbols = {
   "++": { en: "High High", vi: "Rất cao" },
   "--": { en: "Low Low", vi: "Rất thấp" },
   "+-": { en: "High / Low", vi: "Cao và thấp" },
-  "+": { en: "High", vi: "Cao" },
-  "-": { en: "Low", vi: "Thấp" }
+  "+": { en: "Max / Upper Limit", vi: "Giới hạn cao" },
+  "/": { en: "Intermediate Value", vi: "Giá trị trung gian" },
+  "-": { en: "Min / Lower Limit", vi: "Giới hạn thấp" }
 };
 
 const kksMainGroups = {
@@ -1247,44 +1269,70 @@ const kksMainGroups = {
   H: { en: "Conventional Heat Generation", vi: "Hệ thống lò hơi / sinh nhiệt" },
   L: { en: "Steam / Water Cycles", vi: "Chu trình hơi / nước" },
   M: { en: "Main Machine Sets", vi: "Tổ máy chính (Tua-bin / Máy phát)" },
+  N: { en: "Process Energy Supply (External)", vi: "Cấp năng lượng công nghệ cho hộ ngoài" },
   P: { en: "Cooling Water Systems", vi: "Hệ thống nước làm mát" },
   Q: { en: "Auxiliary Systems", vi: "Hệ thống phụ trợ & hóa chất" },
   S: { en: "Ancillary Systems", vi: "Hệ thống phụ" },
   U: { en: "Structures & Buildings", vi: "Công trình và nhà xưởng" },
   X: { en: "Heavy Machinery", vi: "Máy móc hạng nặng" },
+  Y: { en: "Site / Plant Area", vi: "Khuôn viên mặt bằng" },
   Z: { en: "Workshop & Office", vi: "Thiết bị xưởng và văn phòng" }
 };
 
 const componentKeys = {
-  AA: { en: "Valves / Dampers / Actuators", vi: "Van / damper / cơ cấu chấp hành" },
-  AB: { en: "Isolating Elements / Airlocks", vi: "Phần tử cô lập / khóa khí" },
-  AC: { en: "Heat Exchangers", vi: "Thiết bị trao đổi nhiệt" },
-  AE: { en: "Turning / Driving / Lifting Gear", vi: "Thiết bị quay / nâng hạ" },
-  AF: { en: "Conveyors / Feeders", vi: "Băng tải / thiết bị cấp liệu" },
+  AA: { en: "Valves / Dampers / Actuators / Rupture Disk", vi: "Van / Damper / Cơ cấu chấp hành / Đĩa nổ" },
+  AB: { en: "Isolating Elements / Airlocks", vi: "Phần tử cô lập / Khóa khí" },
+  AC: { en: "Heat Exchangers / Heat Transfer Surfaces", vi: "Thiết bị trao đổi nhiệt" },
+  AE: { en: "Turning / Driving / Lifting / Slewing Gear", vi: "Thiết bị quay / truyền động / nâng hạ" },
+  AF: { en: "Continuous Conveyors / Feeders", vi: "Băng tải / Thiết bị cấp liệu liên tục" },
   AG: { en: "Generator Units", vi: "Cụm máy phát điện" },
-  AH: { en: "HVAC Units", vi: "Cụm gia nhiệt / điều hòa" },
-  AM: { en: "Mixers / Agitators", vi: "Máy trộn / máy khuấy" },
-  AN: { en: "Compressors / Fans / Blowers", vi: "Máy nén / quạt / máy thổi" },
+  AH: { en: "HVAC Units", vi: "Cụm gia nhiệt / làm mát / điều hòa" },
+  AJ: { en: "Size Reduction Equipment", vi: "Thiết bị nghiền / giảm kích thước" },
+  AK: { en: "Compacting / Packaging Equipment", vi: "Thiết bị nén / đóng gói" },
+  AL: { en: "Attemperator / Desuperheater", vi: "Bộ giảm ôn (Attemperator / Desuperheater)" },
+  AM: { en: "Mixers / Agitators", vi: "Máy trộn / Máy khuấy" },
+  AN: { en: "Compressors / Fans / Blowers", vi: "Máy nén / Quạt / Máy thổi" },
   AP: { en: "Pump Units", vi: "Cụm bơm" },
-  AT: { en: "Filters / Separators / Dryers", vi: "Thiết bị lọc / phân ly / sấy" },
+  AS: { en: "Adjusting / Tensioning Equipment", vi: "Thiết bị điều chỉnh / căng lực phi điện" },
+  AT: { en: "Cleaning / Drying / Filtering / Separating & Traps", vi: "Thiết bị lọc / tách / sấy / làm sạch / bẫy" },
+  AU: { en: "Braking / Gearbox / Coupling Equipment", vi: "Phanh / Hộp số / Khớp nối" },
   AV: { en: "Combustion Equipment", vi: "Thiết bị đốt" },
-  BB: { en: "Storage Tanks / Vessels", vi: "Bồn / bình chứa" },
-  BN: { en: "Ejectors / Jet Pumps", vi: "Bơm tia / ejector" },
-  BP: { en: "Flow Restrictors / Orifices", vi: "Lỗ tiết lưu / hạn chế lưu lượng" },
-  BR: { en: "Piping / Ductwork", vi: "Đường ống / ống gió" },
-  CD: { en: "Density Instrument", vi: "Thiết bị đo khối lượng riêng" },
-  CE: { en: "Electrical Instrument", vi: "Thiết bị đo đại lượng điện" },
+  AW: { en: "Stationary Tooling / Crane / Hoist", vi: "Cầu trục / Pa-lăng / Dụng cụ cố định" },
+  AX: { en: "Test & Monitoring Equipment", vi: "Thiết bị kiểm tra & giám sát bảo trì" },
+  BB: { en: "Storage Equipment (Tanks)", vi: "Bồn / Bể chứa" },
+  BE: { en: "Shafts", vi: "Trục / Giếng kỹ thuật" },
+  BF: { en: "Foundations", vi: "Móng máy" },
+  BN: { en: "Jet Pumps / Ejectors / Injectors", vi: "Bơm phun tia / Ejector / Injector" },
+  BP: { en: "Flow Restrictors / Limiters / Orifices", vi: "Tấm tiết lưu / Hạn chế lưu lượng" },
+  BQ: { en: "Hangers / Supports / Racks / Penetrations", vi: "Giá treo / Gối đỡ / Xuyên tường" },
+  BR: { en: "Piping / Ductwork / Chutes", vi: "Đường ống / Kênh dẫn / Máng" },
+  BS: { en: "Silencers", vi: "Bộ giảm thanh" },
+  BT: { en: "Flue Gas Catalytic Converter Modules", vi: "Mô-đun xúc tác khói thải (SCR)" },
+  BU: { en: "Insulation / Sheathing", vi: "Bảo ôn / Lớp bọc vỏ" },
+  BY: { en: "Mechanically Operated Controllers", vi: "Bộ điều khiển cơ khí" },
+  BZ: { en: "Special Component", vi: "Phần tử đặc biệt" },
+  CD: { en: "Density Instrument", vi: "Thiết bị đo tỷ trọng" },
+  CE: { en: "Electrical Variables Instrument", vi: "Thiết bị đo đại lượng điện (I, U, P, f)" },
   CF: { en: "Flow Instrument", vi: "Thiết bị đo lưu lượng" },
-  CG: { en: "Position / Distance Instrument", vi: "Thiết bị đo vị trí / hành trình" },
+  CG: { en: "Distance / Length / Position / Rotation", vi: "Thiết bị đo khoảng cách / vị trí / chiều quay" },
+  CH: { en: "Manual Input / Manually Operated Sensor", vi: "Cảm biến tác động tay (VD: Báo cháy)" },
+  CK: { en: "Time", vi: "Thiết bị / Tín hiệu thời gian" },
   CL: { en: "Level Instrument", vi: "Thiết bị đo mức" },
+  CM: { en: "Moisture / Humidity Instrument", vi: "Thiết bị đo độ ẩm" },
   CP: { en: "Pressure Instrument", vi: "Thiết bị đo áp suất" },
-  CQ: { en: "Quality / Analysis Instrument", vi: "Thiết bị đo phân tích / chất lượng" },
-  CS: { en: "Speed / Frequency Instrument", vi: "Thiết bị đo tốc độ / tần số" },
+  CQ: { en: "Quality / Analysis Variables", vi: "Thiết bị đo chất lượng / phân tích" },
+  CS: { en: "Velocity / Speed / Frequency / Acceleration", vi: "Thiết bị đo tốc độ / tần số cơ khí / gia tốc" },
   CT: { en: "Temperature Instrument", vi: "Thiết bị đo nhiệt độ" },
-  CY: { en: "Vibration / Expansion Instrument", vi: "Thiết bị đo rung / giãn nở" }
+  CU: { en: "Combined & Other Variables", vi: "Thiết bị đo đại lượng kết hợp / khác" },
+  CV: { en: "Viscosity Instrument", vi: "Thiết bị đo độ nhớt" },
+  CW: { en: "Weight / Mass Instrument", vi: "Thiết bị đo trọng lượng / khối lượng" },
+  CY: { en: "Vibration & Expansion Instrument", vi: "Thiết bị đo rung & độ giãn nở" }
 };
 
-const pipeClassRating = { A: "Class 4500", B: "Class 2500", C: "Class 1500", D: "Class 900", E: "Class 600", F: "Class 400", G: "Class 300", H: "Class 150 / AWWA", M: "Manufacturer Rating" };
+const pipeClassRating = { A: "CL.4500 (ASME B16.34)", B: "CL.2500 (ASME B16.5)", C: "CL.1500 (ASME B16.5)", D: "CL.900 (ASME B16.5)", E: "CL.600 (ASME B16.5)", F: "CL.400 (ASME B16.5)", G: "CL.300 (ASME B16.5)", H: "CL.150 (ASME B16.5 / AWWA)", J: "CL.125 (ASME B16.1)", M: "Manufacturer's Rating" };
+const pipeSuffixMap = { G: "Ống mạ kẽm (Galvanized)", S: "Vật liệu ASME ngoài lò hơi (BEP)", U: "Ống đi ngầm (Underground)" };
+const plantCodeG = { "0": "Dùng chung toàn nhà máy (TM1 & TM2)", "1": "Tổ máy 1 (Unit 1)", "2": "Tổ máy 2 (Unit 2)" };
+const islandCodeF0 = { "0": "Khu dùng chung (Xử lý nước, Clo, PCCC, Khí nén, Lò hơi phụ...)", "1": "Boiler Island (Lò hơi, ESP, Khói gió, SCR, SWFGD, Tro xỉ)", "2": "Turbine / Generator Island (Tua-bin, Tuần hoàn, Nước cấp, CPP)", "3": "Yard Island (Cấp than, Thải xỉ ướt, Dầu DO/FO)", "4": "Electrical Equipment (Thiết bị điện)", "5": "Instrumentation & Control Equipment (Đo lường & Điều khiển)", "6": "Ship Unloader (Cẩu bốc dỡ than)", "7": "Coal Jetty (Cầu cảng than)" };
 const pipeMaterial = { A: "Alloy Steel (Cr-Mo)", B: "Carbon Steel", C: "Stainless Steel", D: "HDPE", E: "PVC / CPVC / UPVC", F: "GRE / GRP / FRP", G: "Ductile Iron", H: "Cast Iron" };
 
 /* =========================================================================
@@ -1421,7 +1469,7 @@ async function syncFromSheets(forceRefresh = false, silent = false) {
 
   const btn = document.getElementById("syncBtn");
   btn.classList.add("spinning");
-  if (!silent) showToast("Đang đồng bộ dữ liệu từ Google Sheets...");
+  if (!silent) showToast("Đang đồng bộ dữ liệu...");
 
   try {
     const sep = url.includes("?") ? "&" : "?";
@@ -1438,9 +1486,9 @@ async function syncFromSheets(forceRefresh = false, silent = false) {
     localStorage.setItem(STORAGE_KEYS.DATA_CACHE, JSON.stringify(json));
     localStorage.setItem(STORAGE_KEYS.SYNC_TIME, nowIso);
 
-    setSyncStatus("ok", "Đã đồng bộ Sheets", "Cập nhật: " + formatTime(nowIso));
+    setSyncStatus("ok", "Đã đồng bộ dữ liệu", "Cập nhật: " + formatTime(nowIso));
     refreshAllViews();
-    if (!silent) showToast("✅ Đồng bộ thành công từ Google Sheets!");
+    if (!silent) showToast("✅ Đồng bộ dữ liệu thành công!");
   } catch (err) {
     console.error("Sync error:", err);
     setSyncStatus("err", "Lỗi đồng bộ (dùng cache)", "Kiểm tra mạng hoặc quyền Web App");
@@ -1536,7 +1584,7 @@ function decodeInstrumentLive() {
   if (!raw) { out.innerHTML = ""; return; }
 
   let base = raw, limit = "";
-  for (const sym of ["++", "--", "+-", "+", "-"]) {
+  for (const sym of ["++", "--", "+-", "+", "-", "/"]) {
     if (base.endsWith(sym)) {
       limit = sym;
       base = base.slice(0, -sym.length);
@@ -1599,22 +1647,45 @@ function getInstrumentRange(n) {
 
 function getValveRange(n) {
   if (n <= 99) return { en: "Manual Valve in Main Pipe", vi: "Van tay trên đường ống chính" };
-  if (n <= 130) return { en: "Self-Regulating Valve", vi: "Van tự điều chỉnh" };
-  if (n <= 140) return { en: "Pneumatic Control Valve", vi: "Van điều khiển khí nén" };
-  if (n <= 150) return { en: "Motorized Control Valve", vi: "Van điều khiển động cơ điện" };
-  if (n <= 160) return { en: "Hydraulic Control Valve", vi: "Van điều khiển thủy lực" };
-  if (n <= 199) return { en: "Solenoid Valve", vi: "Van điện từ" };
+  if (n <= 130) return { en: "Pneumatic Type Control Valve", vi: "Van điều khiển khí nén" };
+  if (n <= 140) return { en: "Motorized Type Control Valve", vi: "Van điều khiển động cơ điện" };
+  if (n <= 150) return { en: "Hydraulic Type Control Valve", vi: "Van điều khiển thủy lực" };
+  if (n <= 160) return { en: "Self-Regulating Valve", vi: "Van tự điều chỉnh" };
+  if (n <= 199) return { en: "Solenoid Valve in Main Pipe", vi: "Van điện từ trên ống chính" };
   if (n <= 250) return { en: "Motorized Isolating Valve", vi: "Van cô lập động cơ điện (MOV)" };
   if (n <= 279) return { en: "Pneumatic Isolating Valve", vi: "Van cô lập khí nén" };
   if (n <= 299) return { en: "Hydraulic Isolating Valve", vi: "Van cô lập thủy lực" };
-  if (n <= 399) return { en: "Measuring Isolation Valve", vi: "Van cô lập đo lường" };
-  if (n <= 499) return { en: "Drain / Flushing Valve", vi: "Van xả / súc rửa" };
-  if (n <= 599) return { en: "Vent Valve", vi: "Van thông hơi / xả khí" };
-  if (n <= 699) return { en: "Sampling / Dosing Valve", vi: "Van lấy mẫu / châm hóa chất" };
-  if (n <= 799) return { en: "Internal Control Valve", vi: "Van điều khiển nội bộ" };
-  if (n <= 899) return { en: "Damper Valve", vi: "Van gió / Damper" };
+  if (n <= 399) return { en: "Isolating Equipment for Measuring", vi: "Van cô lập thiết bị đo" };
+  if (n <= 499) return { en: "Drain / Flushing Valve", vi: "Van xả đáy / súc rửa" };
+  if (n <= 599) return { en: "Venting Valve", vi: "Van xả khí / thông hơi" };
+  if (n <= 699) return { en: "Sampling / Chemical Dosing Valve", vi: "Van lấy mẫu / châm hóa chất" };
+  if (n <= 799) return { en: "Internal Control (Solenoid Valve)", vi: "Van điều khiển nội bộ (điện từ)" };
+  if (n <= 899) return { en: "Valve for Damper", vi: "Van gió / Damper" };
   if (n <= 999) return { en: "Safety Valve", vi: "Van an toàn (PSV)" };
   return { en: "Valve Serial", vi: "Số thứ tự van" };
+}
+
+function getPipeRange(n) {
+  if (n <= 199) return { en: "Main Pipes", vi: "Đường ống chính" };
+  if (n <= 299) return { en: "Reserve", vi: "Dự phòng" };
+  if (n <= 399) return { en: "Pressure Lines for Measurement", vi: "Đường ống lấy áp / đo lường" };
+  if (n <= 499) return { en: "Drain / Flushing / Suppression Pipes", vi: "Ống xả đáy / súc rửa / giảm áp" };
+  if (n <= 599) return { en: "Vents", vi: "Ống xả khí (Vent)" };
+  if (n <= 699) return { en: "Sampling / Chemical Dosing Pipes", vi: "Ống lấy mẫu / châm hóa chất" };
+  if (n <= 799) return { en: "Internal Instrument Lines", vi: "Đường ống đo lường nội bộ" };
+  if (n <= 899) return { en: "Duct Line", vi: "Đường ống kênh gió (Duct)" };
+  if (n <= 999) return { en: "Line From/To Safety Valves", vi: "Ống từ/đến van an toàn" };
+  return { en: "Pipe Serial", vi: "Số thứ tự đường ống" };
+}
+
+function describeUnitPrefix(unit) {
+  if (!unit) return "";
+  if (unit.length === 2) {
+    const g = plantCodeG[unit[0]] || ("Nhà máy " + unit[0]);
+    const f0 = islandCodeF0[unit[1]] || ("Khu vực " + unit[1]);
+    return `${g} • ${f0}`;
+  }
+  return plantCodeG[unit] || ("Tổ máy / Phân khu " + unit);
 }
 
 function fillKks(val) {
@@ -1648,22 +1719,24 @@ function decodeKksLive() {
   const out = document.getElementById("kksOutput");
   if (!raw) { out.innerHTML = ""; return; }
 
-  // 1. Piping ID: 12LBA50BR001BA01DN100IH50
-  const pipeM = raw.match(/^(\d{1,2})([A-Z]{3})(\d{2})(BR\d{3})([A-Z]{2}\d{2})(DN\d+)(I[HP]\d+)?$/);
+  // 1. Piping ID: 12LBA50BR001BA01(S/G/U)DN100IH50
+  const pipeM = raw.match(/^(\d{1,2})([A-Z]{3})(\d{2})(BR(\d{3}))([A-Z]{2}\d{2}[GSU]?)(DN\d+)(I[HP]\d+)?$/);
   if (pipeM) {
-    const [, unit, kks3, sysNum, pipeCode, matClass, dn, ins] = pipeM;
+    const [, unit, kks3, sysNum, pipeCode, pipeNumStr, matClass, dn, ins] = pipeM;
     const sysInfo = appData.kksSystems.find(s => (s.kks_3 || "").toUpperCase() === kks3);
     const main = kksMainGroups[kks3.charAt(0)];
+    const pipeRange = getPipeRange(parseInt(pipeNumStr, 10));
     const rating = pipeClassRating[matClass.charAt(0)] || "Tra bảng Class";
     const mat = pipeMaterial[matClass.charAt(1)] || "Tra vật liệu";
+    const matSuffix = matClass.length === 5 ? (pipeSuffixMap[matClass.charAt(4)] || matClass.charAt(4)) : "";
     const insText = ins ? (ins.startsWith("IH") ? `Bảo ôn giữ nhiệt ${ins.slice(2)} mm` : `Bảo ôn chống bỏng ${ins.slice(2)} mm`) : "Không có";
 
     out.innerHTML = `
       <div class="decode-parts">
-        <div class="decode-part"><span class="decode-letter">${unit}</span><strong>Tổ máy / Khu vực</strong><div>${unit === "00" || unit === "0" ? "Hệ thống dùng chung" : "Tổ máy / Phân khu " + unit}</div></div>
+        <div class="decode-part"><span class="decode-letter">${unit}</span><strong>Tổ máy &amp; Đảo (G + F0)</strong><div>${esc(describeUnitPrefix(unit))}</div></div>
         <div class="decode-part"><span class="decode-letter">${kks3}${sysNum}</span><strong>${esc(sysInfo ? sysInfo.english : (main?.en || "System"))}</strong><div>${esc(sysInfo ? sysInfo.vietnamese : (main?.vi || "Mã hệ thống"))}</div></div>
-        <div class="decode-part"><span class="decode-letter">${pipeCode}</span><strong>Đường ống</strong><div>Mã số ống nhánh</div></div>
-        <div class="decode-part"><span class="decode-letter">${matClass}</span><strong>Material Class</strong><div>${esc(rating)} • ${esc(mat)}</div></div>
+        <div class="decode-part"><span class="decode-letter">${pipeCode}</span><strong>${esc(pipeRange.en)}</strong><div>${esc(pipeRange.vi)}</div></div>
+        <div class="decode-part"><span class="decode-letter">${matClass}</span><strong>Material Class</strong><div>${esc(rating)} • ${esc(mat)}${matSuffix ? " • " + esc(matSuffix) : ""}</div></div>
         <div class="decode-part"><span class="decode-letter">${dn}</span><strong>Đường kính danh nghĩa</strong><div>${dn.replace("DN", "")} mm</div></div>
         ${ins ? `<div class="decode-part"><span class="decode-letter">${ins}</span><strong>Bảo ôn</strong><div>${esc(insText)}</div></div>` : ""}
       </div>
@@ -1689,16 +1762,19 @@ function decodeKksLive() {
     } else if (comp === "AA") {
       tagType = "Valve Tag";
       serialInfo = getValveRange(serial);
+    } else if (comp === "BR") {
+      tagType = "Piping Tag";
+      serialInfo = getPipeRange(serial);
     }
 
     out.innerHTML = `
       <div style="margin-top:14px;"><span class="badge">${tagType}</span></div>
       <div class="decode-parts">
-        ${unit ? `<div class="decode-part"><span class="decode-letter">${unit}</span><strong>Unit / Plant</strong><div>${unit === "00" || unit === "0" ? "Hệ thống dùng chung" : "Tổ máy / Phân khu " + unit}</div></div>` : ""}
+        ${unit ? `<div class="decode-part"><span class="decode-letter">${unit}</span><strong>Tổ máy &amp; Đảo (G + F0)</strong><div>${esc(describeUnitPrefix(unit))}</div></div>` : ""}
         <div class="decode-part">
           <span class="decode-letter">${kks3}${sysNum}</span>
           <strong>${esc(sysInfo ? sysInfo.english : (main?.en || "System Code"))}</strong>
-          <div>${esc(sysInfo ? sysInfo.vietnamese : (main ? main.vi + " (chưa có mã 3 chữ cái " + kks3 + " trong Sheet)" : "Chưa có trong bảng KKS"))}</div>
+          <div>${esc(sysInfo ? sysInfo.vietnamese : (main ? main.vi + " (chưa có mã 3 chữ cái " + kks3 + " trong dữ liệu)" : "Chưa có trong bảng KKS"))}</div>
         </div>
         <div class="decode-part">
           <span class="decode-letter">${comp}</span>
@@ -1745,7 +1821,7 @@ function renderKksReference() {
       ${Object.entries(kksMainGroups).map(([k, v]) => `<div><strong>${k}</strong> – ${esc(v.vi)}</div>`).join("")}
     </div>
     <div class="ref-card">
-      <h4>Hệ thống KKS nhà máy (từ Sheets)</h4>
+      <h4>Hệ thống KKS nhà máy</h4>
       ${appData.kksSystems.map(s => `<div><strong style="cursor:pointer;color:var(--primary);" onclick="fillKks('${esc(s.kks_3)}')">${esc(s.kks_3)}</strong> – ${esc(s.vietnamese)}</div>`).join("")}
     </div>
     <div class="ref-card">
@@ -1758,14 +1834,15 @@ function renderKksReference() {
       <div><strong>501–599</strong>: Đồng hồ tại chỗ (Gauge)</div>
     </div>
     <div class="ref-card">
-      <h4>Dải số Van (AA)</h4>
+      <h4>Dải số Van (AA — Chuẩn QT I)</h4>
       <div><strong>001–099</strong>: Van tay ống chính</div>
-      <div><strong>131–160</strong>: Van điều khiển (Khí/Điện/Thủy lực)</div>
+      <div><strong>101–150</strong>: Van ĐK (101–130 Khí, 131–140 Điện, 141–150 Thủy lực)</div>
+      <div><strong>151–160</strong>: Van tự điều chỉnh • <strong>161–199</strong>: Điện từ</div>
       <div><strong>201–299</strong>: Van cô lập (MOV / Khí / Thủy lực)</div>
       <div><strong>301–399</strong>: Van cô lập đo lường</div>
-      <div><strong>401–599</strong>: Van xả (Drain) / Thông hơi (Vent)</div>
-      <div><strong>601–699</strong>: Van lấy mẫu / Châm hóa chất</div>
-      <div><strong>901–999</strong>: Van an toàn (Safety Valve)</div>
+      <div><strong>401–599</strong>: Van xả đáy (Drain) / Xả khí (Vent)</div>
+      <div><strong>601–699</strong>: Lấy mẫu / Châm hóa chất</div>
+      <div><strong>701–799</strong>: ĐK nội bộ • <strong>801–899</strong>: Damper • <strong>901–999</strong>: An toàn</div>
     </div>
   `;
 }
@@ -2123,9 +2200,9 @@ function openSettingsModal() {
   const curUrl = getApiUrl();
   const html = `
     <p style="margin-top:0; font-size:13.5px; color:var(--text-muted);">
-      Dán đường dẫn Web App (kết thúc bằng <code>/exec</code>) từ Google Apps Script vào ô bên dưới để kết nối dữ liệu Google Sheets của nhà máy.
+      Dán đường dẫn API (kết thúc bằng <code>/exec</code>) vào ô bên dưới để kết nối nguồn dữ liệu của nhà máy.
     </p>
-    <label style="display:block; font-weight:700; font-size:13px; margin-bottom:6px;">Google Apps Script API URL:</label>
+    <label style="display:block; font-weight:700; font-size:13px; margin-bottom:6px;">Đường dẫn API dữ liệu:</label>
     <input id="apiUrlInput" class="text-input" style="width:100%; font-size:13px;" value="${esc(curUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
       <button class="btn btn-primary" type="button" onclick="saveApiUrl()">💾 Lưu &amp; Đồng bộ ngay</button>
@@ -2135,7 +2212,7 @@ function openSettingsModal() {
       💡 <strong>Mẹo cho nhóm dùng chung:</strong> Khi đẩy lên GitHub Pages, bạn nên dán cố định link API vào biến <code>DEFAULT_API_URL</code> trong file <code>index.html</code> để mọi người mở web lên là có dữ liệu ngay, không cần cài tay.
     </div>
   `;
-  openModal("⚙️ Cài đặt kết nối Google Sheets", html, true);
+  openModal("⚙️ Cài đặt kết nối dữ liệu", html, true);
 }
 
 function saveApiUrl() {
@@ -2144,7 +2221,7 @@ function saveApiUrl() {
   closeModal();
   if (val) syncFromSheets(true, false);
   else {
-    setSyncStatus("warn", "Dữ liệu mặc định", "Chưa kết nối Google Sheets");
+    setSyncStatus("warn", "Dữ liệu mặc định", "Chưa kết nối nguồn dữ liệu");
     showToast("Đã xóa link API.");
   }
 }
@@ -2154,7 +2231,7 @@ function clearLocalCache() {
   localStorage.removeItem(STORAGE_KEYS.SYNC_TIME);
   appData = structuredClone(DEFAULT_DATA);
   refreshAllViews();
-  setSyncStatus("warn", "Đã xóa cache", "Bấm Đồng bộ để tải lại từ Sheets");
+  setSyncStatus("warn", "Đã xóa cache", "Bấm Đồng bộ để tải lại dữ liệu");
   showToast("Đã xóa bộ nhớ đệm cục bộ.");
 }
 

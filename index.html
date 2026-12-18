@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Plant Technical Portal — P&ID & KKS</title>
+  <title>Plant Technical Portal — P&amp;ID &amp; KKS</title>
   <meta name="theme-color" content="#0d47a1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -31,9 +31,9 @@
       --danger: #dc2626;
       --highlight: #fef08a;
       --radius: 14px;
-      --header-h: 64px;
-      --sidebar-w: 240px;
-      --bottom-nav-h: 64px;
+      --header-h: 62px;
+      --sidebar-w: 232px;
+      --bottom-nav-h: 62px;
     }
 
     [data-theme="dark"] {
@@ -71,8 +71,8 @@
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 0 20px;
+      gap: 10px;
+      padding: 0 18px;
       z-index: 1000;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
     }
@@ -86,7 +86,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 17px;
+      font-size: 16px;
       letter-spacing: -0.2px;
       white-space: nowrap;
       cursor: pointer;
@@ -100,23 +100,23 @@
       display: block;
       font-size: 11px;
       font-weight: 500;
-      opacity: 0.8;
+      opacity: 0.82;
       line-height: 1;
     }
 
     .universal-search {
       flex: 1;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       position: relative;
     }
     .universal-search input {
       width: 100%;
       height: 40px;
-      padding: 0 38px 0 38px;
+      padding: 0 36px 0 36px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
       font-size: 14px;
       outline: none;
@@ -127,11 +127,11 @@
       border-color: #334155;
     }
     .universal-search input:focus {
-      box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
     }
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       color: #64748b;
@@ -140,7 +140,7 @@
     }
     .clear-btn {
       position: absolute;
-      right: 6px;
+      right: 5px;
       top: 50%;
       transform: translateY(-50%);
       width: 28px;
@@ -157,52 +157,6 @@
     }
     .clear-btn.show { display: flex; }
 
-    .search-dropdown {
-      position: absolute;
-      top: 46px;
-      left: 0;
-      right: 0;
-      max-height: 70vh;
-      overflow-y: auto;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg);
-      display: none;
-      z-index: 1200;
-      padding: 8px;
-    }
-    .search-dropdown.open { display: block; }
-    .sd-group-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 8px 10px 4px;
-      letter-spacing: 0.5px;
-    }
-    .sd-item {
-      padding: 9px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 14px;
-    }
-    .sd-item:hover { background: var(--surface-alt); }
-    .sd-item-main { min-width: 0; }
-    .sd-item-title { font-weight: 700; color: var(--primary); }
-    .sd-item-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .topbar-actions {
       display: flex;
       align-items: center;
@@ -212,8 +166,8 @@
       height: 38px;
       padding: 0 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
       font-size: 13px;
       font-weight: 600;
@@ -224,7 +178,7 @@
       white-space: nowrap;
       transition: background 0.15s;
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.22); }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
     .icon-btn.spinning .spin-icon {
       display: inline-block;
       animation: spin 0.9s linear infinite;
@@ -310,12 +264,12 @@
     .main-content {
       flex: 1;
       min-width: 0;
-      padding: 22px 26px 40px;
+      padding: 18px 24px 40px;
       max-width: 1440px;
       margin: 0 auto;
     }
 
-    .update-bar {
+    .update-bar, .quick-jump-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -326,16 +280,17 @@
       color: #1e40af;
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 13.5px;
       font-weight: 700;
     }
-    [data-theme="dark"] .update-bar {
+    [data-theme="dark"] .update-bar,
+    [data-theme="dark"] .quick-jump-bar {
       background: rgba(59, 130, 246, 0.16);
       border-color: rgba(59, 130, 246, 0.35);
       color: #93c5fd;
     }
-    .update-bar.show { display: flex; }
+    .update-bar.show, .quick-jump-bar.show { display: flex; }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -345,67 +300,55 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
     .section-header h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
     }
     .section-header p {
-      margin: 4px 0 0;
+      margin: 3px 0 0;
       font-size: 13px;
       color: var(--text-muted);
     }
 
-    /* ================= CARDS & CONTROLS ================= */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .input-row {
+    /* ================= CONTROLS & FILTERS ================= */
+    .filter-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
     }
-    .text-input, .select-input {
-      padding: 11px 14px;
+    .select-input {
+      flex: 1;
+      min-width: 145px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--surface-alt);
+      background: var(--surface);
       color: var(--text);
-      font-size: 15px;
+      font-size: 13.5px;
+      font-weight: 600;
       outline: none;
     }
-    .text-input:focus, .select-input:focus {
-      border-color: var(--primary);
-      background: var(--surface);
-    }
-    .text-input.mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    .select-input:focus { border-color: var(--primary); }
 
     .btn {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
       transition: 0.15s;
     }
     .btn:hover { background: var(--surface-alt); }
@@ -431,7 +374,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       scrollbar-width: thin;
     }
     .pill {
@@ -453,17 +396,29 @@
       border-color: var(--primary);
     }
 
+    .count-line {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= CARDS ================= */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -474,13 +429,13 @@
       box-shadow: var(--shadow-lg);
     }
     .card-code {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.2;
     }
-    .card-en { font-weight: 700; margin-top: 6px; font-size: 15px; }
-    .card-vi { color: var(--text-muted); margin-top: 3px; font-size: 14px; }
+    .card-en { font-weight: 700; margin-top: 6px; font-size: 14.5px; }
+    .card-vi { color: var(--text-muted); margin-top: 3px; font-size: 13.5px; }
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -493,12 +448,12 @@
     .badge-warn { background: #fef3c7; color: #92400e; }
     .badge-danger { background: #fee2e2; color: #991b1b; }
     .badge-ok { background: #dcfce7; color: #166534; }
-    [data-theme="dark"] .badge-warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
-    [data-theme="dark"] .badge-danger { background: rgba(239,68,68,0.2); color: #f87171; }
-    [data-theme="dark"] .badge-ok { background: rgba(34,197,94,0.2); color: #4ade80; }
+    [data-theme="dark"] .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    [data-theme="dark"] .badge-danger { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    [data-theme="dark"] .badge-ok { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
 
     .card-desc {
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
       font-size: 13.5px;
@@ -514,7 +469,7 @@
     }
     .card-footer {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 12px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -542,15 +497,30 @@
       border-radius: 3px;
     }
 
-    /* ================= DECODER PARTS ================= */
+    /* ================= LIVE DECODER BOX ================= */
+    .decode-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .decode-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
     .decode-parts {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 10px;
-      margin-top: 14px;
     }
     .decode-part {
-      padding: 12px;
+      padding: 11px;
       border-radius: 10px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -558,30 +528,30 @@
     }
     .decode-letter {
       display: inline-block;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--primary);
       margin-right: 6px;
       font-family: ui-monospace, SFMono-Regular, monospace;
     }
     .decode-summary {
-      margin-top: 14px;
-      padding: 14px;
+      margin-top: 12px;
+      padding: 12px 14px;
       border-radius: 10px;
       background: var(--primary-soft);
       border-left: 4px solid var(--primary);
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .crosslink-box {
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 12px;
+      padding: 12px;
       border-radius: 10px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
     }
     .crosslink-box h4 {
-      margin: 0 0 10px;
-      font-size: 14px;
+      margin: 0 0 8px;
+      font-size: 13.5px;
       color: var(--primary);
     }
     .crosslink-list {
@@ -589,6 +559,38 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+
+    /* ================= REFERENCE DETAILS ================= */
+    details.ref-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    details.ref-details summary {
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--primary);
+      user-select: none;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .ref-card {
+      background: var(--surface-alt);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      line-height: 1.65;
+    }
+    .ref-card h4 { margin: 0 0 6px; color: var(--primary); font-size: 13.5px; }
 
     /* ================= IMAGES GRID ================= */
     .img-card-thumb {
@@ -626,7 +628,6 @@
       flex-direction: column;
       overflow: hidden;
     }
-    .modal-sm { max-width: 560px; }
     .modal-header {
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
@@ -635,7 +636,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .modal-header h3 { margin: 0; font-size: 16px; }
+    .modal-header h3 { margin: 0; font-size: 15.5px; }
     .modal-body {
       padding: 18px;
       overflow-y: auto;
@@ -655,7 +656,7 @@
       background: var(--surface-alt);
       border-radius: 999px;
       overflow: hidden;
-      margin: 10px 0 16px;
+      margin: 10px 0 14px;
     }
     .progress-bar {
       height: 100%;
@@ -685,14 +686,24 @@
       accent-color: var(--success);
     }
 
-    /* ================= TOAST ================= */
+    /* ================= EMPTY & TOAST ================= */
+    .empty-state {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
       background: #0f172a;
       color: #fff;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 10px;
       font-size: 13.5px;
       font-weight: 600;
@@ -705,7 +716,7 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* ================= MOBILE BOTTOM NAV ================= */
+    /* ================= MOBILE BOTTOM NAV (4 TABS) ================= */
     .bottom-nav {
       display: none;
       position: fixed;
@@ -718,14 +729,14 @@
     }
     .bottom-nav-inner {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       height: 100%;
     }
     .bnav-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -738,43 +749,6 @@
     .bnav-btn span.ic { font-size: 18px; line-height: 1; }
     .bnav-btn.active { color: var(--primary); }
 
-    .empty-state {
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    details.ref-details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-top: 16px;
-    }
-    details.ref-details summary {
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--primary);
-    }
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-      font-size: 13px;
-    }
-    .ref-card {
-      background: var(--surface-alt);
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      line-height: 1.7;
-    }
-    .ref-card h4 { margin: 0 0 8px; color: var(--primary); font-size: 13.5px; }
-
     @media (max-width: 860px) {
       .topbar { padding: 0 12px; gap: 8px; }
       .brand span { display: none; }
@@ -783,9 +757,9 @@
       .sidebar { display: none; }
       .bottom-nav { display: block; }
       .main-content {
-        padding: 16px 14px calc(var(--bottom-nav-h) + 26px);
+        padding: 14px 12px calc(var(--bottom-nav-h) + 24px);
       }
-      .toast { bottom: calc(var(--bottom-nav-h) + 14px); right: 14px; left: 14px; text-align: center; }
+      .toast { bottom: calc(var(--bottom-nav-h) + 12px); right: 12px; left: 12px; text-align: center; }
     }
   </style>
 </head>
@@ -793,7 +767,7 @@
 
   <!-- ================= TOP HEADER ================= -->
   <header class="topbar">
-    <div class="brand" onclick="switchView('symbols')">
+    <div class="brand" onclick="switchView('lookup')">
       <img src="apple-touch-icon.png" alt="Logo" />
       <span>
         Plant Portal
@@ -803,18 +777,14 @@
 
     <div class="universal-search">
       <span class="search-icon">🔍</span>
-      <input id="globalSearch" type="text" placeholder="Tìm nhanh Symbol, KKS, P&ID, SOP, Ảnh..." autocomplete="off" />
+      <input id="globalSearch" type="text" placeholder="Tra Symbol, giải mã KKS / Instrument, tìm P&amp;ID, SOP, Ảnh..." autocomplete="off" />
       <button id="clearGlobalSearch" class="clear-btn" type="button" aria-label="Xóa">×</button>
-      <div id="searchDropdown" class="search-dropdown"></div>
     </div>
 
     <div class="topbar-actions">
       <button id="syncBtn" class="icon-btn" type="button" title="Đồng bộ dữ liệu mới nhất">
         <span class="spin-icon">🔄</span>
         <span class="btn-label">Đồng bộ</span>
-      </button>
-      <button id="settingsBtn" class="icon-btn" type="button" title="Cài đặt kết nối dữ liệu">
-        ⚙️
       </button>
       <button id="themeBtn" class="icon-btn" type="button" title="Chế độ Sáng / Tối">
         🌙
@@ -823,15 +793,11 @@
   </header>
 
   <div class="app-shell">
-    <!-- ================= DESKTOP SIDEBAR ================= -->
+    <!-- ================= DESKTOP SIDEBAR (4 TABS) ================= -->
     <aside class="sidebar">
-      <button class="nav-btn active" data-view="symbols">
-        <span>📘</span> Symbol &amp; Instrument
-        <span class="nav-badge" id="badge-symbols">0</span>
-      </button>
-      <button class="nav-btn" data-view="kks">
-        <span>🏷️</span> Giải mã KKS / Tag
-        <span class="nav-badge" id="badge-kks">0</span>
+      <button class="nav-btn active" data-view="lookup">
+        <span>📘</span> Tra cứu &amp; Giải mã
+        <span class="nav-badge" id="badge-lookup">0</span>
       </button>
       <button class="nav-btn" data-view="pids">
         <span>📐</span> Bản vẽ P&amp;ID
@@ -847,8 +813,8 @@
       </button>
 
       <div class="sync-status-box">
-        <div><span class="sync-dot" id="syncDot"></span><strong id="syncLabel">Dữ liệu mặc định</strong></div>
-        <div id="syncTime" style="margin-top:4px;">Chưa kết nối nguồn dữ liệu</div>
+        <div><span class="sync-dot" id="syncDot"></span><strong id="syncLabel">Đang chuẩn bị...</strong></div>
+        <div id="syncTime" style="margin-top:4px;">Chưa đồng bộ dữ liệu</div>
       </div>
     </aside>
 
@@ -859,81 +825,60 @@
         <button class="btn btn-sm btn-primary" type="button" onclick="location.reload()">Tải lại</button>
       </div>
 
-      <!-- VIEW 1: SYMBOLS & INSTRUMENT DECODER -->
-      <section id="view-symbols" class="view active">
+      <div id="quickJumpBar" class="quick-jump-bar"></div>
+
+      <!-- VIEW 1: TRA CỨU (SYMBOL + GIẢI MÃ INSTRUMENT + KKS) -->
+      <section id="view-lookup" class="view active">
         <div class="section-header">
           <div>
-            <h1>Thư viện Symbol &amp; Giải mã Instrument</h1>
-            <p>Gõ mã thiết bị đo (VD: PIT, PDISA+-, TICAZ) để giải mã ngay, hoặc lọc theo nhóm bên dưới.</p>
+            <h1>Tra cứu Symbol &amp; Giải mã KKS</h1>
+            <p>Gõ vào ô tìm kiếm phía trên để giải mã nhanh Instrument, KKS / đường ống hoặc tìm ký hiệu P&amp;ID.</p>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="input-row">
-            <input id="instDecodeInput" class="text-input mono" style="flex:1; min-width:220px;" placeholder="Giải mã nhanh Instrument: PIT, PDISA+-, TICAZ, FCV..." />
-            <input id="symbolFilterInput" class="text-input" style="flex:1; min-width:220px;" placeholder="Tìm trong thư viện (hỗ trợ tiếng Việt: áp suất, van an toàn, bơm...)" />
+        <div id="liveDecodeOutput"></div>
+
+        <details class="ref-details">
+          <summary>📖 Mở bảng tra nhanh KKS &amp; Ví dụ mẫu (G/F0, Nhóm chính, Dải số Van, Ống, Instrument)</summary>
+          <div style="margin-top:10px; font-size:12.5px; color:var(--text-muted);">
+            Thử giải mã nhanh:
+            <span class="tag-chip" onclick="fillSearch('22PAB10AP001')">22PAB10AP001</span>
+            <span class="tag-chip" onclick="fillSearch('00QFB12AA001')">00QFB12AA001</span>
+            <span class="tag-chip" onclick="fillSearch('12LBA50/BR001/BA01S/DN100/IH50')">12LBA50/BR001/BA01S/DN100/IH50</span>
+            <span class="tag-chip" onclick="fillSearch('PDISA+-')">PDISA+-</span>
+            <span class="tag-chip" onclick="fillSearch('TICAZ')">TICAZ</span>
           </div>
-          <div id="instDecodeOutput"></div>
-        </div>
+          <div class="ref-grid" id="kksRefGrid"></div>
+        </details>
 
         <div id="symbolCategoryPills" class="pills-bar"></div>
-        <div id="symbolCount" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></div>
+        <div class="count-line">
+          <span id="symbolCount">Đang tải dữ liệu...</span>
+          <span id="mobileSyncHint" style="font-size:11.5px;"></span>
+        </div>
         <div id="symbolGrid" class="grid"></div>
       </section>
 
-      <!-- VIEW 2: KKS / TAG DECODER -->
-      <section id="view-kks" class="view">
-        <div class="section-header">
-          <div>
-            <h1>Giải mã KKS / Tag &amp; Đường ống</h1>
-            <p>Tự động phân tích mã thiết bị (1–2 chữ số tổ máy), tra bảng hệ thống 3 chữ cái và liên kết thẳng tới P&amp;ID, SOP, Ảnh hiện trường.</p>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="input-row">
-            <input id="kksInput" class="text-input mono" style="flex:1; min-width:240px;" placeholder="Nhập KKS: 22PAB10AP001, 00QFB12AA001, 12LBA50/BR001/BA01/DN100/IH50..." />
-            <button id="kksClearBtn" class="btn" type="button">Xóa</button>
-          </div>
-          <div style="margin-top:10px; font-size:12.5px; color:var(--text-muted);">
-            Ví dụ nhanh:
-            <span class="tag-chip" onclick="fillKks('22PAB10AP001')">22PAB10AP001</span>
-            <span class="tag-chip" onclick="fillKks('22PAA11CL101')">22PAA11CL101</span>
-            <span class="tag-chip" onclick="fillKks('00QFB12AA001')">00QFB12AA001</span>
-            <span class="tag-chip" onclick="fillKks('12LBA50/BR001/BA01/DN100/IH50')">12LBA50/BR001/BA01/DN100/IH50</span>
-          </div>
-          <div id="kksOutput"></div>
-        </div>
-
-        <details class="ref-details">
-          <summary>📖 Mở bảng tra nhanh KKS (Nhóm chính, Hệ thống, Dải số Van &amp; Instrument)</summary>
-          <div class="ref-grid" id="kksRefGrid"></div>
-        </details>
-      </section>
-
-      <!-- VIEW 3: P&ID DRAWINGS -->
+      <!-- VIEW 2: P&ID DRAWINGS -->
       <section id="view-pids" class="view">
         <div class="section-header">
           <div>
             <h1>Kho sơ đồ P&amp;ID</h1>
-            <p>Lọc theo tổ máy, hệ thống KKS hoặc xem các bản vẽ đã ghim. Bấm vào Tag thiết bị để giải mã KKS ngay.</p>
+            <p>Lọc theo tổ máy, hệ thống KKS hoặc bản vẽ đã ghim. Bấm vào Tag thiết bị để giải mã KKS ngay.</p>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="input-row">
-            <input id="pidSearchInput" class="text-input" style="flex:2; min-width:200px;" placeholder="Tìm số bản vẽ, tên hệ thống, hoặc mã tag (VD: PAB, bơm tuần hoàn)..." />
-            <select id="pidUnitFilter" class="select-input"><option value="ALL">Tất cả tổ máy</option></select>
-            <select id="pidKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống KKS</option></select>
-            <button id="pidPinnedToggle" class="btn" type="button">⭐ Đã ghim</button>
-          </div>
+        <div class="filter-bar">
+          <select id="pidUnitFilter" class="select-input"><option value="ALL">Tất cả tổ máy</option></select>
+          <select id="pidKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống</option></select>
+          <button id="pidPinnedToggle" class="btn" type="button">⭐ Đã ghim</button>
         </div>
 
-        <div id="pidCount" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></div>
+        <div class="count-line"><span id="pidCount"></span></div>
         <div id="pidGrid" class="grid"></div>
       </section>
 
-      <!-- VIEW 4: SOP PROCEDURES -->
+      <!-- VIEW 3: SOP PROCEDURES -->
       <section id="view-sops" class="view">
         <div class="section-header">
           <div>
@@ -942,51 +887,45 @@
           </div>
         </div>
 
-        <div class="panel">
-          <div class="input-row">
-            <input id="sopSearchInput" class="text-input" style="flex:2; min-width:200px;" placeholder="Tìm tên quy trình, mã SOP, hệ thống KKS..." />
-            <select id="sopCatFilter" class="select-input"><option value="ALL">Tất cả phân loại</option></select>
-            <select id="sopKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống KKS</option></select>
-          </div>
+        <div class="filter-bar">
+          <select id="sopCatFilter" class="select-input"><option value="ALL">Tất cả phân loại</option></select>
+          <select id="sopKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống</option></select>
         </div>
 
+        <div class="count-line"><span id="sopCount"></span></div>
         <div id="sopGrid" class="grid"></div>
       </section>
 
-      <!-- VIEW 5: FIELD IMAGES -->
+      <!-- VIEW 4: FIELD IMAGES -->
       <section id="view-images" class="view">
         <div class="section-header">
           <div>
             <h1>Hình ảnh thiết bị hiện trường</h1>
-            <p>Ảnh vị trí van, tủ điện, đồng hồ đo thực tế. Tự động tối ưu hiển thị từ link chia sẻ Google Drive.</p>
+            <p>Ảnh vị trí van, tủ điện, đồng hồ đo thực tế. Bấm vào ảnh để phóng to hoặc bấm Tag để giải mã KKS.</p>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="input-row">
-            <input id="imgSearchInput" class="text-input" style="flex:2; min-width:200px;" placeholder="Tìm mã Tag, vị trí tầng/khu vực, tên thiết bị..." />
-            <select id="imgKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống KKS</option></select>
-          </div>
+        <div class="filter-bar">
+          <select id="imgKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống</option></select>
         </div>
 
+        <div class="count-line"><span id="imgCount"></span></div>
         <div id="imgGrid" class="grid"></div>
       </section>
-
     </main>
   </div>
 
-  <!-- ================= MOBILE BOTTOM NAV ================= -->
+  <!-- ================= MOBILE BOTTOM NAV (4 TABS) ================= -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="bnav-btn active" data-view="symbols"><span class="ic">📘</span>Symbol</button>
-      <button class="bnav-btn" data-view="kks"><span class="ic">🏷️</span>KKS</button>
+      <button class="bnav-btn active" data-view="lookup"><span class="ic">📘</span>Tra cứu</button>
       <button class="bnav-btn" data-view="pids"><span class="ic">📐</span>P&amp;ID</button>
       <button class="bnav-btn" data-view="sops"><span class="ic">📋</span>SOP</button>
       <button class="bnav-btn" data-view="images"><span class="ic">📷</span>Ảnh</button>
     </div>
   </nav>
 
-  <!-- ================= MODAL: PDF / SOP / IMAGE / SETTINGS ================= -->
+  <!-- ================= MODAL: PDF / SOP / IMAGE ================= -->
   <div id="modalBackdrop" class="modal-backdrop">
     <div id="modalBox" class="modal">
       <div class="modal-header">
@@ -1001,317 +940,31 @@
 
 <script>
 /* =========================================================================
-   CẤU HÌNH API GOOGLE SHEETS (BẠN DÁN LINK WEB APP /exec VÀO ĐÂY)
-   Hoặc bấm nút ⚙️ Cài đặt trên giao diện web để dán trực tiếp!
+   CẤU HÌNH PHIÊN BẢN & KẾT NỐI DỮ LIỆU
 ========================================================================= */
-const APP_VERSION = "2026.12.18.5";
-const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwZaDXAWWLQj9WnjE2UnYB_8OaHXOn15gJkFefwVok534DhH-KNenxI-A-z47I4BzFj/exec"; // Ví dụ: "https://script.google.com/macros/s/AKfycb.../exec"
+const APP_VERSION = "2026.12.18.6";
+const API_URL = "https://script.google.com/macros/s/AKfycbwZaDXAWWLQj9WnjE2UnYB_8OaHXOn15gJkFefwVok534DhH-KNenxI-A-z47I4BzFj/exec";
 
 const STORAGE_KEYS = {
-  API_URL: "plant_portal_api_url_v1",
-  DATA_CACHE: "plant_portal_data_cache_v1",
-  SYNC_TIME: "plant_portal_sync_time_v1",
+  DATA_CACHE: "plant_portal_data_cache_v3",
+  SYNC_TIME: "plant_portal_sync_time_v3",
   PINNED_PIDS: "plant_portal_pinned_pids_v1",
   THEME: "plant_portal_theme_v1"
 };
 
 /* =========================================================================
-   DỮ LIỆU MẶC ĐỊNH (DÙNG NGAY KHI CHƯA KẾT NỐI HOẶC SHEET CÒN TRỐNG)
+   STATE (100% LẤY TỪ NGUỒN DỮ LIỆU — KHÔNG NHÚNG DỮ LIỆU MẪU)
 ========================================================================= */
-const DEFAULT_DATA = {
-  symbols: [
-    { code: "PE", english: "Pressure Element", vietnamese: "Phần tử đo áp suất", type: "Pressure", function: "Cảm nhận trực tiếp áp suất của môi chất." },
-    { code: "PG", english: "Pressure Gauge", vietnamese: "Đồng hồ áp suất", type: "Pressure", function: "Hiển thị áp suất tại chỗ." },
-    { code: "PI", english: "Pressure Indicator", vietnamese: "Bộ chỉ thị áp suất", type: "Pressure", function: "Hiển thị giá trị áp suất." },
-    { code: "PT", english: "Pressure Transmitter", vietnamese: "Bộ truyền tín hiệu áp suất", type: "Pressure", function: "Đo áp suất và truyền tín hiệu về hệ thống điều khiển." },
-    { code: "PIT", english: "Pressure Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu áp suất có chỉ thị", type: "Pressure", function: "Đo, hiển thị và truyền tín hiệu áp suất." },
-    { code: "PDE", english: "Pressure Difference Element", vietnamese: "Phần tử đo chênh áp", type: "Pressure", function: "Cảm nhận chênh lệch áp suất giữa hai điểm." },
-    { code: "PDG", english: "Pressure Difference Gauge", vietnamese: "Đồng hồ chênh áp", type: "Pressure", function: "Hiển thị chênh lệch áp suất giữa hai điểm tại chỗ." },
-    { code: "PDI", english: "Pressure Difference Indicator", vietnamese: "Bộ chỉ thị chênh áp", type: "Pressure", function: "Hiển thị giá trị chênh áp." },
-    { code: "PDT", english: "Pressure Difference Transmitter", vietnamese: "Bộ truyền tín hiệu chênh áp", type: "Pressure", function: "Đo chênh áp và truyền tín hiệu về hệ thống điều khiển." },
-    { code: "PDIT", english: "Pressure Difference Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu chênh áp có chỉ thị", type: "Pressure", function: "Đo, hiển thị và truyền tín hiệu chênh áp." },
-    { code: "PS", english: "Pressure Switch", vietnamese: "Công tắc áp suất", type: "Pressure", function: "Phát tín hiệu đóng/cắt khi áp suất đạt ngưỡng cài đặt." },
-    { code: "PSL", english: "Pressure Switch Low", vietnamese: "Công tắc áp suất thấp", type: "Pressure", function: "Tác động khi áp suất giảm xuống ngưỡng thấp." },
-    { code: "PSH", english: "Pressure Switch High", vietnamese: "Công tắc áp suất cao", type: "Pressure", function: "Tác động khi áp suất tăng đến ngưỡng cao." },
-    { code: "PSLL", english: "Pressure Switch Low Low", vietnamese: "Công tắc áp suất rất thấp", type: "Pressure", function: "Tác động ở ngưỡng áp suất rất thấp, thường phục vụ bảo vệ hoặc trip." },
-    { code: "PSHH", english: "Pressure Switch High High", vietnamese: "Công tắc áp suất rất cao", type: "Pressure", function: "Tác động ở ngưỡng áp suất rất cao, thường phục vụ bảo vệ hoặc trip." },
-    { code: "PA", english: "Pressure Alarm", vietnamese: "Báo động áp suất", type: "Pressure", function: "Phát cảnh báo khi áp suất đạt điều kiện báo động." },
-    { code: "PA-", english: "Pressure Alarm Low", vietnamese: "Báo động áp suất thấp", type: "Pressure", function: "Cảnh báo khi áp suất xuống dưới giới hạn thấp." },
-    { code: "PA+", english: "Pressure Alarm High", vietnamese: "Báo động áp suất cao", type: "Pressure", function: "Cảnh báo khi áp suất vượt giới hạn cao." },
-    { code: "PA--", english: "Pressure Alarm Low Low", vietnamese: "Báo động áp suất rất thấp", type: "Pressure", function: "Cảnh báo khi áp suất xuống giới hạn rất thấp." },
-    { code: "PA++", english: "Pressure Alarm High High", vietnamese: "Báo động áp suất rất cao", type: "Pressure", function: "Cảnh báo khi áp suất vượt giới hạn rất cao." },
-    { code: "PDA+", english: "Pressure Difference Alarm High", vietnamese: "Báo động chênh áp cao", type: "Pressure", function: "Cảnh báo khi chênh áp vượt giới hạn cao." },
-    { code: "PDIA+", english: "Pressure Difference Indicating Alarm High", vietnamese: "Chỉ thị và báo động chênh áp cao", type: "Pressure", function: "Hiển thị chênh áp và phát báo động khi chênh áp cao." },
-    { code: "PDISA+-", english: "Pressure Difference Indicating Switch Alarm High/Low", vietnamese: "Chỉ thị, đóng cắt và báo động chênh áp cao/thấp", type: "Pressure", function: "Theo dõi chênh áp, chỉ thị và phát tín hiệu switch/alarm tại giới hạn cao hoặc thấp." },
-    { code: "PIC", english: "Pressure Indicating Controller", vietnamese: "Bộ điều khiển áp suất có chỉ thị", type: "Pressure", function: "Hiển thị và điều khiển áp suất theo giá trị đặt." },
-    { code: "PICA-", english: "Pressure Indicating Controller Alarm Low", vietnamese: "Bộ điều khiển áp suất có chỉ thị và báo động thấp", type: "Pressure", function: "Điều khiển, hiển thị áp suất và phát báo động khi áp suất thấp." },
-    { code: "PDIC", english: "Pressure Difference Indicating Controller", vietnamese: "Bộ điều khiển chênh áp có chỉ thị", type: "Pressure", function: "Hiển thị và điều khiển chênh áp theo giá trị đặt." },
-    { code: "PIA+", english: "Pressure Indicating Alarm High", vietnamese: "Chỉ thị và báo động áp suất cao", type: "Pressure", function: "Hiển thị áp suất và phát báo động áp suất cao." },
-    { code: "PIA-", english: "Pressure Indicating Alarm Low", vietnamese: "Chỉ thị và báo động áp suất thấp", type: "Pressure", function: "Hiển thị áp suất và phát báo động áp suất thấp." },
-    { code: "PISA", english: "Pressure Indicating Switch Alarm", vietnamese: "Chỉ thị, đóng cắt và báo động áp suất", type: "Pressure", function: "Kết hợp chức năng chỉ thị, switch và alarm áp suất." },
-    { code: "PISA-", english: "Pressure Indicating Switch Alarm Low", vietnamese: "Chỉ thị, đóng cắt và báo động áp suất thấp", type: "Pressure", function: "Chỉ thị áp suất và phát tín hiệu switch/alarm tại giới hạn thấp." },
-    { code: "PISA+-", english: "Pressure Indicating Switch Alarm High/Low", vietnamese: "Chỉ thị, đóng cắt và báo động áp suất cao/thấp", type: "Pressure", function: "Chỉ thị áp suất và thực hiện switch/alarm tại cả giới hạn cao và thấp." },
-    { code: "PSE", english: "Pressure Safety Element", vietnamese: "Phần tử an toàn áp suất", type: "Pressure", function: "Phần tử áp suất phục vụ chức năng bảo vệ an toàn." },
-    { code: "PP", english: "Pressure Test-Point Connection", vietnamese: "Điểm thử / kết nối đo áp suất", type: "Pressure", function: "Điểm kết nối dùng để kiểm tra hoặc đo áp suất." },
-    { code: "PY", english: "Pressure Relay / Computing Device", vietnamese: "Rơ-le / khối xử lý tín hiệu áp suất", type: "Pressure", function: "Thực hiện chức năng chuyển đổi, relay hoặc xử lý tín hiệu liên quan đến áp suất." },
-    { code: "TE", english: "Temperature Element", vietnamese: "Phần tử đo nhiệt độ", type: "Temperature", function: "Cảm biến trực tiếp nhận biết nhiệt độ." },
-    { code: "TG", english: "Temperature Gauge", vietnamese: "Đồng hồ nhiệt độ", type: "Temperature", function: "Hiển thị nhiệt độ tại chỗ." },
-    { code: "TI", english: "Temperature Indicator", vietnamese: "Bộ chỉ thị nhiệt độ", type: "Temperature", function: "Hiển thị giá trị nhiệt độ." },
-    { code: "TT", english: "Temperature Transmitter", vietnamese: "Bộ truyền tín hiệu nhiệt độ", type: "Temperature", function: "Đo nhiệt độ và truyền tín hiệu về hệ thống điều khiển." },
-    { code: "TIT", english: "Temperature Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu nhiệt độ có chỉ thị", type: "Temperature", function: "Đo, hiển thị và truyền tín hiệu nhiệt độ." },
-    { code: "TS", english: "Temperature Switch", vietnamese: "Công tắc nhiệt độ", type: "Temperature", function: "Phát tín hiệu đóng/cắt khi nhiệt độ đạt ngưỡng cài đặt." },
-    { code: "TSL", english: "Temperature Switch Low", vietnamese: "Công tắc nhiệt độ thấp", type: "Temperature", function: "Tác động khi nhiệt độ xuống ngưỡng thấp." },
-    { code: "TSH", english: "Temperature Switch High", vietnamese: "Công tắc nhiệt độ cao", type: "Temperature", function: "Tác động khi nhiệt độ đạt ngưỡng cao." },
-    { code: "TSLL", english: "Temperature Switch Low Low", vietnamese: "Công tắc nhiệt độ rất thấp", type: "Temperature", function: "Tác động khi nhiệt độ xuống ngưỡng rất thấp." },
-    { code: "TSHH", english: "Temperature Switch High High", vietnamese: "Công tắc nhiệt độ rất cao", type: "Temperature", function: "Tác động khi nhiệt độ đạt ngưỡng rất cao." },
-    { code: "TA", english: "Temperature Alarm", vietnamese: "Báo động nhiệt độ", type: "Temperature", function: "Phát cảnh báo nhiệt độ." },
-    { code: "TA-", english: "Temperature Alarm Low", vietnamese: "Báo động nhiệt độ thấp", type: "Temperature", function: "Cảnh báo khi nhiệt độ xuống thấp." },
-    { code: "TA+", english: "Temperature Alarm High", vietnamese: "Báo động nhiệt độ cao", type: "Temperature", function: "Cảnh báo khi nhiệt độ lên cao." },
-    { code: "TA--", english: "Temperature Alarm Low Low", vietnamese: "Báo động nhiệt độ rất thấp", type: "Temperature", function: "Cảnh báo khi nhiệt độ xuống giới hạn rất thấp." },
-    { code: "TA++", english: "Temperature Alarm High High", vietnamese: "Báo động nhiệt độ rất cao", type: "Temperature", function: "Cảnh báo khi nhiệt độ vượt giới hạn rất cao." },
-    { code: "TIA+", english: "Temperature Indicating Alarm High", vietnamese: "Chỉ thị và báo động nhiệt độ cao", type: "Temperature", function: "Hiển thị nhiệt độ và phát báo động khi nhiệt độ cao." },
-    { code: "TIC", english: "Temperature Indicating Controller", vietnamese: "Bộ điều khiển nhiệt độ có chỉ thị", type: "Temperature", function: "Hiển thị và điều khiển nhiệt độ theo giá trị đặt." },
-    { code: "TIC-", english: "Temperature Indicating Controller - Low Limit", vietnamese: "Bộ điều khiển nhiệt độ có chỉ thị - giới hạn thấp", type: "Temperature", function: "Điều khiển và chỉ thị nhiệt độ với chức năng liên quan giới hạn thấp." },
-    { code: "TICA+", english: "Temperature Indicating Controller Alarm High", vietnamese: "Bộ điều khiển nhiệt độ có chỉ thị và báo động cao", type: "Temperature", function: "Điều khiển, hiển thị và phát báo động khi nhiệt độ cao." },
-    { code: "TICAZ", english: "Temperature Indicating Controller Alarm Safety/Trip", vietnamese: "Điều khiển, chỉ thị, báo động và bảo vệ/trip nhiệt độ", type: "Temperature", function: "Tổ hợp chức năng điều khiển, chỉ thị, báo động và tác động an toàn/trip theo nhiệt độ." },
-    { code: "TISA+", english: "Temperature Indicating Switch Alarm High", vietnamese: "Chỉ thị, đóng cắt và báo động nhiệt độ cao", type: "Temperature", function: "Hiển thị nhiệt độ và thực hiện switch/alarm khi nhiệt độ cao." },
-    { code: "TP", english: "Temperature Test-Point Connection", vietnamese: "Điểm thử / kết nối đo nhiệt độ", type: "Temperature", function: "Điểm kết nối dùng để kiểm tra hoặc đo nhiệt độ." },
-    { code: "LG", english: "Level Gauge", vietnamese: "Kính / đồng hồ mức", type: "Level", function: "Cho phép quan sát trực tiếp mức chất lỏng tại thiết bị." },
-    { code: "LI", english: "Level Indicator", vietnamese: "Bộ chỉ thị mức", type: "Level", function: "Hiển thị giá trị mức." },
-    { code: "LT", english: "Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức", type: "Level", function: "Đo mức và truyền tín hiệu về hệ thống điều khiển." },
-    { code: "LT (DP)", english: "Differential Pressure Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu chênh áp", type: "Level", function: "Xác định mức chất lỏng dựa trên chênh lệch áp suất." },
-    { code: "LT (Radar)", english: "Radar Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu radar", type: "Level", function: "Đo mức không tiếp xúc bằng sóng radar." },
-    { code: "LT (Ultrasonic)", english: "Ultrasonic Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu siêu âm", type: "Level", function: "Đo mức không tiếp xúc bằng sóng siêu âm." },
-    { code: "LT (Float)", english: "Float Type Level Transmitter", vietnamese: "Bộ truyền tín hiệu mức kiểu phao", type: "Level", function: "Đo mức dựa trên chuyển động của phao." },
-    { code: "LIT", english: "Level Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu mức có chỉ thị", type: "Level", function: "Đo, hiển thị và truyền tín hiệu mức." },
-    { code: "LS", english: "Level Switch", vietnamese: "Công tắc mức", type: "Level", function: "Phát tín hiệu đóng/cắt khi mức đạt ngưỡng cài đặt." },
-    { code: "LSL", english: "Level Switch Low", vietnamese: "Công tắc mức thấp", type: "Level", function: "Tác động khi mức xuống ngưỡng thấp." },
-    { code: "LSH", english: "Level Switch High", vietnamese: "Công tắc mức cao", type: "Level", function: "Tác động khi mức lên ngưỡng cao." },
-    { code: "LSLL", english: "Level Switch Low Low", vietnamese: "Công tắc mức rất thấp", type: "Level", function: "Tác động ở mức rất thấp, thường dùng cho bảo vệ hoặc trip." },
-    { code: "LSHH", english: "Level Switch High High", vietnamese: "Công tắc mức rất cao", type: "Level", function: "Tác động ở mức rất cao, thường dùng cho bảo vệ hoặc trip." },
-    { code: "LA", english: "Level Alarm", vietnamese: "Báo động mức", type: "Level", function: "Phát cảnh báo khi mức đạt điều kiện báo động." },
-    { code: "LA-", english: "Level Alarm Low", vietnamese: "Báo động mức thấp", type: "Level", function: "Cảnh báo khi mức xuống dưới giới hạn thấp." },
-    { code: "LA+", english: "Level Alarm High", vietnamese: "Báo động mức cao", type: "Level", function: "Cảnh báo khi mức vượt giới hạn cao." },
-    { code: "LA--", english: "Level Alarm Low Low", vietnamese: "Báo động mức rất thấp", type: "Level", function: "Cảnh báo khi mức xuống giới hạn rất thấp." },
-    { code: "LA++", english: "Level Alarm High High", vietnamese: "Báo động mức rất cao", type: "Level", function: "Cảnh báo khi mức vượt giới hạn rất cao." },
-    { code: "LSA-", english: "Level Switch Alarm Low", vietnamese: "Công tắc và báo động mức thấp", type: "Level", function: "Phát tín hiệu switch và alarm khi mức xuống giới hạn thấp." },
-    { code: "LSA+", english: "Level Switch Alarm High", vietnamese: "Công tắc và báo động mức cao", type: "Level", function: "Phát tín hiệu switch và alarm khi mức đạt giới hạn cao." },
-    { code: "LIC", english: "Level Indicating Controller", vietnamese: "Bộ điều khiển mức có chỉ thị", type: "Level", function: "Hiển thị và điều khiển mức theo giá trị đặt." },
-    { code: "LISA", english: "Level Indicating Switch Alarm", vietnamese: "Chỉ thị, đóng cắt và báo động mức", type: "Level", function: "Kết hợp chức năng chỉ thị mức, switch và alarm." },
-    { code: "LISA+-", english: "Level Indicating Switch Alarm High/Low", vietnamese: "Chỉ thị, đóng cắt và báo động mức cao/thấp", type: "Level", function: "Chỉ thị mức và thực hiện switch/alarm tại giới hạn cao và thấp." },
-    { code: "LDISA", english: "Level Difference Indicating Switch Alarm", vietnamese: "Chỉ thị, đóng cắt và báo động chênh lệch mức", type: "Level", function: "Theo dõi chênh lệch mức và thực hiện chức năng chỉ thị, switch và alarm." },
-    { code: "LDISA+", english: "Level Difference Indicating Switch Alarm High", vietnamese: "Chỉ thị, đóng cắt và báo động chênh lệch mức cao", type: "Level", function: "Theo dõi chênh lệch mức và phát tín hiệu khi chênh lệch mức đạt giới hạn cao." },
-    { code: "FE", english: "Flow Element", vietnamese: "Phần tử đo lưu lượng", type: "Flow", function: "Phần tử cảm biến trực tiếp dùng để xác định lưu lượng." },
-    { code: "FG", english: "Flow Gauge", vietnamese: "Đồng hồ lưu lượng", type: "Flow", function: "Hiển thị lưu lượng tại chỗ." },
-    { code: "FI", english: "Flow Indicator", vietnamese: "Bộ chỉ thị lưu lượng", type: "Flow", function: "Hiển thị giá trị lưu lượng." },
-    { code: "FT", english: "Flow Transmitter", vietnamese: "Bộ truyền tín hiệu lưu lượng", type: "Flow", function: "Đo lưu lượng và truyền tín hiệu về hệ thống điều khiển." },
-    { code: "FIT", english: "Flow Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu lưu lượng có chỉ thị", type: "Flow", function: "Đo, hiển thị và truyền tín hiệu lưu lượng." },
-    { code: "FS", english: "Flow Switch", vietnamese: "Công tắc lưu lượng", type: "Flow", function: "Phát tín hiệu đóng/cắt khi lưu lượng đạt ngưỡng cài đặt." },
-    { code: "FSL", english: "Flow Switch Low", vietnamese: "Công tắc lưu lượng thấp", type: "Flow", function: "Tác động khi lưu lượng xuống ngưỡng thấp." },
-    { code: "FSH", english: "Flow Switch High", vietnamese: "Công tắc lưu lượng cao", type: "Flow", function: "Tác động khi lưu lượng đạt ngưỡng cao." },
-    { code: "FA", english: "Flow Alarm", vietnamese: "Báo động lưu lượng", type: "Flow", function: "Phát cảnh báo khi lưu lượng đạt điều kiện báo động." },
-    { code: "FA-", english: "Flow Alarm Low", vietnamese: "Báo động lưu lượng thấp", type: "Flow", function: "Cảnh báo khi lưu lượng xuống dưới giới hạn thấp." },
-    { code: "FA+", english: "Flow Alarm High", vietnamese: "Báo động lưu lượng cao", type: "Flow", function: "Cảnh báo khi lưu lượng vượt giới hạn cao." },
-    { code: "FIA", english: "Flow Indicating Alarm", vietnamese: "Chỉ thị và báo động lưu lượng", type: "Flow", function: "Hiển thị lưu lượng và phát báo động khi đạt điều kiện cài đặt." },
-    { code: "FIC", english: "Flow Indicating Controller", vietnamese: "Bộ điều khiển lưu lượng có chỉ thị", type: "Flow", function: "Hiển thị và điều khiển lưu lượng theo giá trị đặt." },
-    { code: "FQI", english: "Flow Quantity Indicator", vietnamese: "Bộ chỉ thị tổng lượng", type: "Flow", function: "Tích phân lưu lượng theo thời gian và hiển thị tổng lượng môi chất đã đi qua." },
-    { code: "FQIT", english: "Flow Quantity Indicating Transmitter", vietnamese: "Bộ chỉ thị và truyền tín hiệu tổng lượng", type: "Flow", function: "Tổng hóa lưu lượng, hiển thị tổng lượng và truyền tín hiệu về hệ thống." },
-    { code: "FZ-", english: "Flow Safety / Trip Low", vietnamese: "Bảo vệ / trip do lưu lượng thấp", type: "Flow", function: "Tác động chức năng bảo vệ hoặc trip khi lưu lượng xuống giới hạn thấp." },
-    { code: "AE", english: "Analysis Element", vietnamese: "Phần tử đo / phân tích", type: "Analysis", function: "Cảm biến trực tiếp đo đại lượng chất lượng hoặc thành phần của môi chất." },
-    { code: "AI", english: "Analysis Indicator", vietnamese: "Bộ chỉ thị đại lượng phân tích", type: "Analysis", function: "Hiển thị giá trị đại lượng phân tích." },
-    { code: "AT", english: "Analysis Transmitter", vietnamese: "Bộ truyền tín hiệu phân tích", type: "Analysis", function: "Đo và truyền tín hiệu đại lượng phân tích về hệ thống điều khiển." },
-    { code: "AIT", english: "Analysis Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu phân tích có chỉ thị", type: "Analysis", function: "Đo, hiển thị và truyền tín hiệu đại lượng phân tích." },
-    { code: "AS", english: "Analysis Switch", vietnamese: "Công tắc đại lượng phân tích", type: "Analysis", function: "Phát tín hiệu đóng/cắt khi đại lượng phân tích đạt ngưỡng cài đặt." },
-    { code: "AA-", english: "Analysis Alarm Low", vietnamese: "Báo động đại lượng phân tích thấp", type: "Analysis", function: "Cảnh báo khi đại lượng phân tích xuống giới hạn thấp." },
-    { code: "AA+", english: "Analysis Alarm High", vietnamese: "Báo động đại lượng phân tích cao", type: "Analysis", function: "Cảnh báo khi đại lượng phân tích vượt giới hạn cao." },
-    { code: "AIA", english: "Analysis Indicating Alarm", vietnamese: "Chỉ thị và báo động đại lượng phân tích", type: "Analysis", function: "Hiển thị đại lượng phân tích và phát báo động theo điều kiện cài đặt." },
-    { code: "AIA+", english: "Analysis Indicating Alarm High", vietnamese: "Chỉ thị và báo động đại lượng phân tích cao", type: "Analysis", function: "Hiển thị và phát báo động khi đại lượng phân tích vượt giới hạn cao." },
-    { code: "AIAZ+", english: "Analysis Indicating Alarm Safety/Trip High", vietnamese: "Chỉ thị, báo động và bảo vệ/trip đại lượng phân tích cao", type: "Analysis", function: "Hiển thị, báo động và thực hiện chức năng an toàn/trip khi đại lượng phân tích đạt giới hạn cao." },
-    { code: "AIC", english: "Analysis Indicating Controller", vietnamese: "Bộ điều khiển đại lượng phân tích có chỉ thị", type: "Analysis", function: "Hiển thị và điều khiển theo giá trị đại lượng phân tích." },
-    { code: "VE", english: "Vibration Element", vietnamese: "Phần tử đo rung", type: "Vibration", function: "Cảm nhận rung động hoặc đại lượng cơ học liên quan." },
-    { code: "VI", english: "Vibration Indicator", vietnamese: "Bộ chỉ thị rung", type: "Vibration", function: "Hiển thị giá trị rung của thiết bị." },
-    { code: "VT", english: "Vibration Transmitter", vietnamese: "Bộ truyền tín hiệu rung", type: "Vibration", function: "Đo rung và truyền tín hiệu về hệ thống giám sát hoặc điều khiển." },
-    { code: "VIT", english: "Vibration Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu rung có chỉ thị", type: "Vibration", function: "Đo, hiển thị và truyền tín hiệu rung." },
-    { code: "VS", english: "Vibration Switch", vietnamese: "Công tắc rung", type: "Vibration", function: "Phát tín hiệu đóng/cắt khi độ rung đạt ngưỡng cài đặt." },
-    { code: "VA+", english: "Vibration Alarm High", vietnamese: "Báo động rung cao", type: "Vibration", function: "Cảnh báo khi độ rung vượt giới hạn cao." },
-    { code: "SE", english: "Speed Element", vietnamese: "Phần tử đo tốc độ", type: "Speed", function: "Cảm nhận tốc độ quay hoặc đại lượng tần số liên quan." },
-    { code: "SI", english: "Speed Indicator", vietnamese: "Bộ chỉ thị tốc độ", type: "Speed", function: "Hiển thị tốc độ quay hoặc tần số." },
-    { code: "ST", english: "Speed Transmitter", vietnamese: "Bộ truyền tín hiệu tốc độ", type: "Speed", function: "Đo tốc độ và truyền tín hiệu về hệ thống điều khiển." },
-    { code: "SIT", english: "Speed Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu tốc độ có chỉ thị", type: "Speed", function: "Đo, hiển thị và truyền tín hiệu tốc độ." },
-    { code: "SS", english: "Speed Switch", vietnamese: "Công tắc tốc độ", type: "Speed", function: "Phát tín hiệu đóng/cắt khi tốc độ đạt ngưỡng cài đặt." },
-    { code: "SA-", english: "Speed Alarm Low", vietnamese: "Báo động tốc độ thấp", type: "Speed", function: "Cảnh báo khi tốc độ xuống dưới giới hạn thấp." },
-    { code: "SA+", english: "Speed Alarm High", vietnamese: "Báo động tốc độ cao", type: "Speed", function: "Cảnh báo khi tốc độ vượt giới hạn cao." },
-    { code: "SZA", english: "Speed Safety/Trip Alarm", vietnamese: "Bảo vệ/trip và báo động tốc độ", type: "Speed", function: "Thực hiện chức năng bảo vệ/trip và báo động theo điều kiện tốc độ." },
-    { code: "SZCIA", english: "Speed Safety/Trip Control Indication Alarm", vietnamese: "Bảo vệ/trip, điều khiển, chỉ thị và báo động tốc độ", type: "Speed", function: "Tổ hợp chức năng bảo vệ/trip, điều khiển, chỉ thị và báo động liên quan đến tốc độ." },
-    { code: "EE", english: "Electrical Variable Element", vietnamese: "Phần tử đo đại lượng điện", type: "Electrical", function: "Cảm nhận đại lượng điện của thiết bị hoặc hệ thống." },
-    { code: "EI", english: "Electrical Variable Indicator", vietnamese: "Bộ chỉ thị đại lượng điện", type: "Electrical", function: "Hiển thị đại lượng điện như dòng điện, điện áp, công suất hoặc đại lượng điện liên quan." },
-    { code: "ET", english: "Electrical Variable Transmitter", vietnamese: "Bộ truyền tín hiệu đại lượng điện", type: "Electrical", function: "Đo và truyền tín hiệu đại lượng điện." },
-    { code: "EIT", english: "Electrical Variable Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu đại lượng điện có chỉ thị", type: "Electrical", function: "Đo, hiển thị và truyền tín hiệu đại lượng điện." },
-    { code: "ES", english: "Electrical Variable Switch", vietnamese: "Công tắc đại lượng điện", type: "Electrical", function: "Phát tín hiệu đóng/cắt khi đại lượng điện đạt ngưỡng." },
-    { code: "EA-", english: "Electrical Variable Alarm Low", vietnamese: "Báo động đại lượng điện thấp", type: "Electrical", function: "Cảnh báo khi đại lượng điện xuống giới hạn thấp." },
-    { code: "EA+", english: "Electrical Variable Alarm High", vietnamese: "Báo động đại lượng điện cao", type: "Electrical", function: "Cảnh báo khi đại lượng điện vượt giới hạn cao." },
-    { code: "GI", english: "Position Indicator", vietnamese: "Bộ chỉ thị vị trí", type: "Position / Status", function: "Hiển thị trạng thái hoặc vị trí của van, damper hoặc cơ cấu." },
-    { code: "GT", english: "Position Transmitter", vietnamese: "Bộ truyền tín hiệu vị trí", type: "Position / Status", function: "Đo và truyền tín hiệu vị trí của cơ cấu về hệ thống điều khiển." },
-    { code: "GCI", english: "Position Control / Indication", vietnamese: "Điều khiển và chỉ thị vị trí", type: "Position / Status", function: "Thực hiện chức năng điều khiển và chỉ thị vị trí của cơ cấu." },
-    { code: "GS", english: "Position Switch", vietnamese: "Công tắc vị trí", type: "Position / Status", function: "Phản hồi trạng thái hoặc vị trí của van và cơ cấu." },
-    { code: "GS+", english: "Position Switch Open", vietnamese: "Công tắc xác nhận vị trí mở", type: "Position / Status", function: "Xác nhận van hoặc cơ cấu đã đạt vị trí mở." },
-    { code: "GS-", english: "Position Switch Closed", vietnamese: "Công tắc xác nhận vị trí đóng", type: "Position / Status", function: "Xác nhận van hoặc cơ cấu đã đạt vị trí đóng." },
-    { code: "GSA", english: "Position Switch Alarm", vietnamese: "Công tắc vị trí kèm báo động", type: "Position / Status", function: "Phản hồi vị trí và phát báo động theo trạng thái của cơ cấu." },
-    { code: "ZI", english: "Position Indicator", vietnamese: "Bộ chỉ thị vị trí", type: "Position / Status", function: "Hiển thị vị trí hoặc hành trình của thiết bị." },
-    { code: "ZT", english: "Position Transmitter", vietnamese: "Bộ truyền tín hiệu vị trí", type: "Position / Status", function: "Truyền tín hiệu vị trí hoặc hành trình về hệ thống điều khiển." },
-    { code: "ZIT", english: "Position Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu vị trí có chỉ thị", type: "Position / Status", function: "Hiển thị và truyền tín hiệu vị trí hoặc hành trình." },
-    { code: "ZS", english: "Position Switch", vietnamese: "Công tắc vị trí", type: "Position / Status", function: "Phát tín hiệu khi cơ cấu đạt vị trí hoặc giới hạn hành trình xác định." },
-    { code: "ZSH", english: "Position Switch High", vietnamese: "Công tắc giới hạn vị trí cao", type: "Position / Status", function: "Tác động khi cơ cấu đạt giới hạn vị trí cao." },
-    { code: "ZSL", english: "Position Switch Low", vietnamese: "Công tắc giới hạn vị trí thấp", type: "Position / Status", function: "Tác động khi cơ cấu đạt giới hạn vị trí thấp." },
-    { code: "HS", english: "Hand Switch", vietnamese: "Công tắc thao tác bằng tay", type: "Position / Status", function: "Cho phép người vận hành phát lệnh hoặc lựa chọn trạng thái bằng tay." },
-    { code: "FCV", english: "Flow Control Valve", vietnamese: "Van điều khiển lưu lượng", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu điều khiển để duy trì lưu lượng tại giá trị đặt." },
-    { code: "LCV", english: "Level Control Valve", vietnamese: "Van điều khiển mức", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu mức để duy trì mức chất lỏng tại giá trị đặt." },
-    { code: "PCV", english: "Pressure Control Valve", vietnamese: "Van điều khiển áp suất", type: "Control Valve", function: "Thay đổi độ mở van để duy trì áp suất tại giá trị đặt." },
-    { code: "PDCV", english: "Pressure Difference Control Valve", vietnamese: "Van điều khiển chênh áp", type: "Control Valve", function: "Thay đổi độ mở van để duy trì chênh áp tại giá trị đặt." },
-    { code: "TCV", english: "Temperature Control Valve", vietnamese: "Van điều khiển nhiệt độ", type: "Control Valve", function: "Thay đổi độ mở van theo tín hiệu nhiệt độ để duy trì nhiệt độ tại giá trị đặt." },
-    { code: "PRV", english: "Pressure Reducing / Regulating Valve", vietnamese: "Van giảm áp / điều áp", type: "Control Valve", function: "Giảm áp suất đầu vào và duy trì áp suất phía sau van theo giá trị yêu cầu." },
-    { code: "PSV", english: "Pressure Safety Valve", vietnamese: "Van an toàn áp suất", type: "Control Valve", function: "Tự động mở xả khi áp suất vượt giá trị cài đặt để bảo vệ thiết bị và đường ống." },
-    { code: "XV", english: "On-Off / Isolation Valve", vietnamese: "Van đóng/mở hoặc van cô lập", type: "Valve / Actuator", function: "Thực hiện chức năng đóng hoặc mở dòng môi chất theo tín hiệu điều khiển." },
-    { code: "MOV", english: "Motor Operated Valve", vietnamese: "Van vận hành bằng động cơ điện", type: "Valve / Actuator", function: "Đóng hoặc mở van bằng bộ truyền động điện." },
-    { code: "SV", english: "Solenoid Valve", vietnamese: "Van điện từ", type: "Valve / Actuator", function: "Đóng hoặc mở dòng môi chất bằng cơ cấu điện từ." },
-    { code: "NRV", english: "Non-Return Valve", vietnamese: "Van một chiều", type: "Valve / Actuator", function: "Cho dòng môi chất đi theo một chiều và ngăn dòng chảy ngược." },
-    { code: "FO", english: "Failed Open", vietnamese: "Sự cố thì van mở", type: "Valve Status", function: "Khi mất nguồn năng lượng điều khiển hoặc xảy ra điều kiện fail, van chuyển về vị trí mở." },
-    { code: "FC", english: "Failed Close", vietnamese: "Sự cố thì van đóng", type: "Valve Status", function: "Khi mất nguồn năng lượng điều khiển hoặc xảy ra điều kiện fail, van chuyển về vị trí đóng." },
-    { code: "FL", english: "Failed Lock", vietnamese: "Sự cố thì van giữ nguyên vị trí", type: "Valve Status", function: "Khi xảy ra điều kiện fail, van được giữ tại vị trí trước thời điểm sự cố." },
-    { code: "LO", english: "Locked Open", vietnamese: "Van được khóa cơ khí ở vị trí mở", type: "Valve Status", function: "Van được khóa hoặc quản lý để duy trì ở trạng thái mở." },
-    { code: "LC", english: "Locked Close", vietnamese: "Van được khóa cơ khí ở vị trí đóng", type: "Valve Status", function: "Van được khóa hoặc quản lý để duy trì ở trạng thái đóng." },
-    { code: "NO", english: "Normally Open", vietnamese: "Bình thường mở", type: "Valve Status", function: "Van được duy trì ở trạng thái mở trong điều kiện vận hành bình thường." },
-    { code: "NC", english: "Normally Closed", vietnamese: "Bình thường đóng", type: "Valve Status", function: "Van được duy trì ở trạng thái đóng trong điều kiện vận hành bình thường." },
-    { code: "VS (Seal)", english: "Vacuum Seal", vietnamese: "Làm kín chân không", type: "Valve Accessory", function: "Cấu tạo làm kín dùng tại vị trí yêu cầu hạn chế rò lọt không khí hoặc duy trì điều kiện chân không." },
-    { code: "BS", english: "Bellows Seal", vietnamese: "Làm kín bằng ống xếp", type: "Valve Accessory", function: "Sử dụng bellows để hạn chế rò rỉ môi chất qua trục van." },
-    { code: "WS", english: "Water Seal", vietnamese: "Làm kín bằng nước", type: "Valve Accessory", function: "Sử dụng nước làm môi chất làm kín tại vị trí yêu cầu." },
-    { code: "FE - Orifice", english: "Orifice Plate Flow Element", vietnamese: "Phần tử đo lưu lượng kiểu tấm lỗ", type: "Flow Element", function: "Tạo chênh áp qua tấm lỗ để xác định lưu lượng." },
-    { code: "FE - Venturi", english: "Venturi Tube Flow Element", vietnamese: "Phần tử đo lưu lượng kiểu Venturi", type: "Flow Element", function: "Tạo chênh áp qua đoạn thu hẹp Venturi để xác định lưu lượng." },
-    { code: "FE - Flow Tube", english: "Flow Tube", vietnamese: "Phần tử đo lưu lượng kiểu ống đo", type: "Flow Element", function: "Xác định lưu lượng dựa trên đặc tính dòng chảy qua ống đo chuyên dụng." },
-    { code: "FE - Pitot", english: "Pitot Tube Flow Element", vietnamese: "Phần tử đo lưu lượng kiểu ống Pitot", type: "Flow Element", function: "Xác định vận tốc dòng chảy từ quan hệ giữa áp suất toàn phần và áp suất tĩnh." },
-    { code: "FE - Averaging Pitot", english: "Averaging Pitot Tube", vietnamese: "Ống Pitot trung bình", type: "Flow Element", function: "Lấy áp tại nhiều vị trí trên tiết diện để xác định vận tốc hoặc lưu lượng trung bình." },
-    { code: "FE - Turbine", english: "Turbine / Propeller Flow Meter", vietnamese: "Lưu lượng kế turbine / cánh quạt", type: "Flow Element", function: "Xác định lưu lượng dựa trên tốc độ quay của turbine hoặc cánh quạt trong dòng chảy." },
-    { code: "FE - Positive Displacement", english: "Positive Displacement Flow Meter", vietnamese: "Lưu lượng kế thể tích dịch chuyển dương", type: "Flow Element", function: "Đo lưu lượng bằng cách chia dòng môi chất thành các thể tích xác định và đếm số chu kỳ dịch chuyển." },
-    { code: "FE - Variable Area", english: "Variable Area Flow Meter", vietnamese: "Lưu lượng kế tiết diện biến đổi", type: "Flow Element", function: "Xác định lưu lượng dựa trên vị trí cân bằng của phao trong ống có tiết diện thay đổi." },
-    { code: "FE - Vortex", english: "Vortex Flow Meter", vietnamese: "Lưu lượng kế xoáy", type: "Flow Element", function: "Xác định lưu lượng dựa trên tần số xoáy hình thành phía sau vật cản." },
-    { code: "FE - Target", english: "Target Flow Meter", vietnamese: "Lưu lượng kế kiểu Target", type: "Flow Element", function: "Xác định lưu lượng dựa trên lực của dòng chảy tác dụng lên phần tử target." },
-    { code: "FE - Magnetic", english: "Magnetic Flow Meter", vietnamese: "Lưu lượng kế điện từ", type: "Flow Element", function: "Đo lưu lượng chất lỏng dẫn điện dựa trên nguyên lý cảm ứng điện từ." },
-    { code: "FE - Ultrasonic", english: "Ultrasonic Flow Meter", vietnamese: "Lưu lượng kế siêu âm", type: "Flow Element", function: "Xác định lưu lượng bằng đặc tính truyền sóng siêu âm qua dòng môi chất." },
-    { code: "FE - Coriolis", english: "Coriolis Flow Meter", vietnamese: "Lưu lượng kế Coriolis", type: "Flow Element", function: "Đo trực tiếp lưu lượng khối lượng dựa trên hiệu ứng Coriolis." },
-    { code: "FE - V-Cone", english: "V-Cone Flow Meter", vietnamese: "Lưu lượng kế V-Cone", type: "Flow Element", function: "Xác định lưu lượng từ chênh áp tạo ra bởi phần tử hình nón đặt trong dòng chảy." },
-    { code: "FE - Weir", english: "Weir Flow Measurement", vietnamese: "Đo lưu lượng bằng đập tràn", type: "Flow Element", function: "Đo lưu lượng dòng chảy hở dựa trên chiều cao chất lỏng qua đập tràn." },
-    { code: "FE - Flume", english: "Flume Flow Measurement", vietnamese: "Đo lưu lượng bằng máng đo", type: "Flow Element", function: "Đo lưu lượng trong kênh hở dựa trên đặc tính dòng chảy qua máng đo." },
-    { code: "RO", english: "Restriction Orifice", vietnamese: "Lỗ tiết lưu", type: "Other", function: "Tạo tổn thất áp suất có chủ đích để hạn chế lưu lượng hoặc giảm áp trên đường ống." },
-    { code: "Sight Glass", english: "Sight Glass", vietnamese: "Kính quan sát dòng", type: "Other", function: "Cho phép người vận hành quan sát trực tiếp sự hiện diện hoặc trạng thái dòng môi chất." },
-    { code: "Gauge Glass", english: "Gauge Glass", vietnamese: "Kính thủy đo mức", type: "Other", function: "Cho phép quan sát trực tiếp mức chất lỏng trong bình hoặc bồn." },
-    { code: "Pressure Tap", english: "Pressure Tap", vietnamese: "Điểm lấy áp", type: "Other", function: "Điểm kết nối từ đường ống hoặc thiết bị để lấy tín hiệu áp suất." },
-    { code: "Rupture Disk", english: "Rupture Disk", vietnamese: "Đĩa nổ an toàn", type: "Other", function: "Phần tử an toàn phá hủy một lần khi áp suất đạt giá trị thiết kế để giải phóng áp suất." },
-    { code: "E", english: "Electric Heat Tracing", vietnamese: "Sấy điện đường ống", type: "Other", function: "Duy trì nhiệt độ môi chất trên đường ống bằng dây gia nhiệt điện.", note: "Mục 1 - Trang 1 QT I" },
-    { code: "CI", english: "Cathodic Isolation", vietnamese: "Cách ly bảo vệ Catốt", type: "Valve Accessory", function: "Cách ly điện trên đường ống để phục vụ hệ thống bảo vệ chống ăn mòn catốt.", note: "Mục 1 - Trang 1 QT I" },
-    { code: "AAV", english: "Auto Air Vent", vietnamese: "Van xả khí tự động", type: "Valve Accessory", function: "Tự động xả túi khí tích tụ trên đỉnh đường ống trong quá trình vận hành.", note: "Mục 4 - Trang 1 QT I" },
-    { code: "RT", english: "Resin Trap", vietnamese: "Bẫy nhựa trao đổi ion", type: "Other", function: "Giữ lại hạt nhựa trong dòng nước xử lý; thay bằng AT cho Air Trap hoặc DT cho Drain Trap.", note: "Mục 4 - Trang 1 QT I" },
-    { code: "AT", english: "Air Trap", vietnamese: "Bẫy khí", type: "Other", function: "Tách và xả khí khỏi dòng môi chất (dùng thay RT khi áp dụng cho bẫy khí).", note: "Mục 4 - Trang 1 QT I" },
-    { code: "DT", english: "Drain Trap", vietnamese: "Bẫy xả ngưng tụ", type: "Other", function: "Thu gom và xả nước ngưng (dùng thay RT khi áp dụng cho bẫy xả).", note: "Mục 4 - Trang 1 QT I" },
-    { code: "L", english: "Throttle", vietnamese: "Khóa ở vị trí tiết lưu", type: "Valve Status", function: "Van được khóa cố định ở độ mở tiết lưu xác định.", note: "Mục 15 - Trang 2 QT I" },
-    { code: "R", english: "Reserve Installation", vietnamese: "Lắp đặt dự phòng", type: "Valve Status", function: "Thiết bị hoặc van ở trạng thái dự phòng trong sơ đồ.", note: "Mục 15 - Trang 2 QT I" },
-    { code: "P", english: "Priming Valve", vietnamese: "Van mồi", type: "Valve Status", function: "Van phục vụ mồi chất lỏng cho bơm hoặc đường ống.", note: "Mục 15 - Trang 2 QT I" },
-    { code: "O / C", english: "Owner / Contractor", vietnamese: "Ranh giới Chủ đầu tư / Nhà thầu", type: "Other", function: "Phân định phạm vi cung cấp hoặc trách nhiệm giữa Chủ đầu tư và Nhà thầu.", note: "Mục 17 - Trang 3 QT I" },
-    { code: "C / S", english: "Contractor / Supplier", vietnamese: "Ranh giới Nhà thầu / Nhà cung cấp", type: "Other", function: "Phân định phạm vi cung cấp giữa Nhà thầu và Nhà cung cấp thiết bị.", note: "Mục 17 - Trang 3 QT I" },
-    { code: "S1 / S2", english: "Supplier 1 / Supplier 2", vietnamese: "Ranh giới Nhà cung cấp 1 / 2", type: "Other", function: "Phân định phạm vi cung cấp giữa hai nhà cung cấp thiết bị.", note: "Mục 17 - Trang 3 QT I" },
-    { code: "Spec. Break", english: "Specification Break", vietnamese: "Điểm đổi tiêu chuẩn đường ống", type: "Other", function: "Vị trí chuyển tiếp giữa hai cấp vật liệu hoặc tiêu chuẩn ống khác nhau.", note: "Mục 17 - Trang 3 QT I" },
-    { code: "YE", english: "Vibration / Expansion Element", vietnamese: "Phần tử đo rung / giãn nở", type: "Vibration", function: "Cảm biến đo rung động, giãn nở hoặc độ lệch tâm trục theo chuẩn KKS/M&C.", note: "Mục 18 - Trang 3 QT I" },
-    { code: "YI", english: "Vibration / Expansion Indicator", vietnamese: "Bộ chỉ thị rung / giãn nở", type: "Vibration", function: "Hiển thị giá trị rung động, giãn nở hoặc vị trí trục.", note: "Mục 18 - Trang 3 QT I" },
-    { code: "YT", english: "Vibration / Expansion Transmitter", vietnamese: "Bộ truyền tín hiệu rung / giãn nở", type: "Vibration", function: "Truyền tín hiệu rung/giãn nở về hệ thống giám sát hoặc DCS.", note: "Mục 18 - Trang 3 QT I" },
-    { code: "YIT", english: "Vibration / Expansion Indicating Transmitter", vietnamese: "Bộ truyền tín hiệu rung / giãn nở có chỉ thị", type: "Vibration", function: "Hiển thị và truyền tín hiệu rung, giãn nở hoặc vị trí trục.", note: "Mục 18 - Trang 3 QT I" },
-    { code: "YA+", english: "Vibration / Expansion Alarm High", vietnamese: "Báo động rung / giãn nở cao", type: "Vibration", function: "Cảnh báo khi độ rung hoặc giãn nở vượt giới hạn cao.", note: "Mục 18 - Trang 3 QT I" }
-  ],
-  kksSystems: [
-    { kks_3: "PAB", main_group: "P", english: "Circulating Water System", vietnamese: "Hệ thống nước tuần hoàn", description: "Cấp nước làm mát chính cho bình ngưng tua-bin." },
-    { kks_3: "PAA", main_group: "P", english: "Cooling Water Intake & Screening", vietnamese: "Hệ thống cửa nhận nước & lưới chắn rác", description: "Lọc rác thô, rác tinh và buồng hút bơm tuần hoàn." },
-    { kks_3: "LBA", main_group: "L", english: "Main Steam System", vietnamese: "Hệ thống hơi chính", description: "Dẫn hơi quá nhiệt từ lò hơi sang tua-bin cao áp." },
-    { kks_3: "LAB", main_group: "L", english: "Feedwater System", vietnamese: "Hệ thống nước cấp lò hơi", description: "Bơm nước cấp và tuyến gia nhiệt cao áp vào lò hơi." },
-    { kks_3: "QFB", main_group: "Q", english: "Chlorination / Chemical Dosing System", vietnamese: "Hệ thống châm Clo & hóa chất", description: "Châm Clo chống hà sinh vật nước làm mát, trung hòa NaOH và chỉnh pH HCl." }
-  ],
-  pids: [
-    {
-      drawing_no: "20-PAB-PID-001",
-      unit: "Unit 2",
-      kks_3: "PAB",
-      title: "Circulating Water Pump & Discharge — Bơm nước tuần hoàn & tuyến đẩy",
-      rev: "Rev.04 (As-Built)",
-      major_tags: ["22PAB10AP001", "22PAB10AA201", "22PAB10CP101"],
-      drive_url: ""
-    },
-    {
-      drawing_no: "00-QFB-PID-002",
-      unit: "Common",
-      kks_3: "QFB",
-      title: "Chlorination Dosing & Neutralization — Hệ thống châm Clo & trung hòa NaOH",
-      rev: "Rev.03 (As-Built)",
-      major_tags: ["00QFB12AA001", "00QFB10AP001"],
-      drive_url: ""
-    }
-  ],
-  sops: [
-    {
-      sop_id: "SOP-PAB-01",
-      kks_3: "PAB",
-      category: "Khởi động",
-      title: "Quy trình khởi động Bơm nước tuần hoàn (PAB)",
-      steps: [
-        "Kiểm tra mực nước bể hút PAA đạt mức cho phép và lưới chắn rác đã sạch.",
-        "Kiểm tra hệ thống nước làm mát chèn trục và bôi trơn ổ đỡ bơm.",
-        "Xác nhận van đẩy thủy lực 22PAB10AA201 ở trạng thái đóng, nguồn dầu điều khiển sẵn sàng.",
-        "Kiểm tra liên động bảo vệ trên DCS không có cảnh báo bất thường.",
-        "Phát lệnh khởi động bơm, theo dõi dòng điện, áp suất đẩy và độ rung ổ trục."
-      ],
-      note: "Dừng khẩn cấp nếu áp suất đẩy không lên sau 15 giây hoặc độ rung vượt ngưỡng báo động."
-    },
-    {
-      sop_id: "SOP-QFB-02",
-      kks_3: "QFB",
-      category: "Sự cố",
-      title: "Xử lý rò rỉ khí Clo & kích hoạt tháp trung hòa NaOH",
-      steps: [
-        "Bật quạt hút khẩn cấp và kiểm tra bơm tuần hoàn dung dịch NaOH tháp hấp thụ chạy ngay lập tức.",
-        "Đóng nhanh van cô lập đầu bình Clo (từ xa trên DCS hoặc tại chỗ có đồ bảo hộ mặt nạ khí độc).",
-        "Theo dõi nồng độ Clo tại cảm biến khu vực và mức dung dịch bồn NaOH.",
-        "Báo ngay Trưởng ca và cô lập khu vực bị ảnh hưởng theo hướng gió."
-      ],
-      note: "Tuyệt đối không vào khu vực nghi rò rỉ Clo nếu không mang thiết bị thở độc lập (SCBA)."
-    }
-  ],
-  images: [
-    {
-      img_id: "IMG-PAB-01",
-      kks_3: "PAB",
-      tag: "22PAB10AA201",
-      location: "Trạm bơm tuần hoàn — Cao độ +0.0m, dãy B",
-      title: "Cụm van đẩy thủy lực bơm tuần hoàn 2A",
-      drive_url: "",
-      note: "Kiểm tra áp suất bình tích áp dầu thủy lực trước khi thao tác đóng/mở."
-    },
-    {
-      img_id: "IMG-QFB-01",
-      kks_3: "QFB",
-      tag: "00QFB12AA001",
-      location: "Nhà Clo — Khu vực giàn bình số 1",
-      title: "Van cô lập tuyến cấp Clo lỏng",
-      drive_url: "",
-      note: "Chú ý hiện tượng đóng tuyết đầu ra khi bình gần cạn hoặc van bị passing."
-    }
-  ]
-};
-
-/* =========================================================================
-   STATE & REFERENCE TABLES
-========================================================================= */
-let appData = structuredClone(DEFAULT_DATA);
-let activeView = "symbols";
+let appData = { symbols: [], kksSystems: [], pids: [], sops: [], images: [] };
+let isLoadingInitial = false;
+let activeView = "lookup";
 let activeSymbolCategory = "All";
 let onlyPinnedPids = false;
 let pinnedPids = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PINNED_PIDS) || "[]"));
 
+/* =========================================================================
+   QUY CHUẨN GIẢI MÃ TĨNH (MỤC 18–19 NMNĐ QUẢNG TRẠCH I)
+========================================================================= */
 const searchAliases = {
   "ap suat": ["pressure", "vacuum", "pi", "pt", "pit", "ps", "pa", "pg"],
   "chenh ap": ["pressure difference", "differential", "pdi", "pdt", "pdit", "pdisa"],
@@ -1331,7 +984,7 @@ const searchAliases = {
   "bao dong": ["alarm"],
   "cong tac": ["switch"],
   "bo truyen": ["transmitter"],
-  "clo": ["qfb", "chlorin"],
+  "clo": ["qfb", "paq", "chlorin"],
   "say dien": ["heat tracing", "electric heat"],
   "xa khi": ["vent", "aav", "air trap"],
   "bay": ["trap", "resin trap", "drain trap"]
@@ -1467,11 +1120,36 @@ const componentKeys = {
   CY: { en: "Vibration & Expansion Instrument", vi: "Thiết bị đo rung & độ giãn nở" }
 };
 
-const pipeClassRating = { A: "CL.4500 (ASME B16.34)", B: "CL.2500 (ASME B16.5)", C: "CL.1500 (ASME B16.5)", D: "CL.900 (ASME B16.5)", E: "CL.600 (ASME B16.5)", F: "CL.400 (ASME B16.5)", G: "CL.300 (ASME B16.5)", H: "CL.150 (ASME B16.5 / AWWA)", J: "CL.125 (ASME B16.1)", M: "Manufacturer's Rating" };
-const pipeSuffixMap = { G: "Ống mạ kẽm (Galvanized)", S: "Vật liệu ASME ngoài lò hơi (BEP)", U: "Ống đi ngầm (Underground)" };
-const plantCodeG = { "0": "Dùng chung toàn nhà máy (TM1 & TM2)", "1": "Tổ máy 1 (Unit 1)", "2": "Tổ máy 2 (Unit 2)" };
-const islandCodeF0 = { "0": "Khu dùng chung (Xử lý nước, Clo, PCCC, Khí nén, Lò hơi phụ...)", "1": "Boiler Island (Lò hơi, ESP, Khói gió, SCR, SWFGD, Tro xỉ)", "2": "Turbine / Generator Island (Tua-bin, Tuần hoàn, Nước cấp, CPP)", "3": "Yard Island (Cấp than, Thải xỉ ướt, Dầu DO/FO)", "4": "Electrical Equipment (Thiết bị điện)", "5": "Instrumentation & Control Equipment (Đo lường & Điều khiển)", "6": "Ship Unloader (Cẩu bốc dỡ than)", "7": "Coal Jetty (Cầu cảng than)" };
-const pipeMaterial = { A: "Alloy Steel (Cr-Mo)", B: "Carbon Steel", C: "Stainless Steel", D: "HDPE", E: "PVC / CPVC / UPVC", F: "GRE / GRP / FRP", G: "Ductile Iron", H: "Cast Iron" };
+const pipeClassRating = {
+  A: "CL.4500 (ASME B16.34)", B: "CL.2500 (ASME B16.5)", C: "CL.1500 (ASME B16.5)",
+  D: "CL.900 (ASME B16.5)", E: "CL.600 (ASME B16.5)", F: "CL.400 (ASME B16.5)",
+  G: "CL.300 (ASME B16.5)", H: "CL.150 (ASME B16.5 / AWWA)", J: "CL.125 (ASME B16.1)",
+  M: "Manufacturer's Rating"
+};
+const pipeMaterial = {
+  A: "Alloy Steel (Cr-Mo)", B: "Carbon Steel", C: "Stainless Steel",
+  D: "HDPE", E: "PVC / CPVC / UPVC", F: "GRE / GRP / FRP", G: "Ductile Iron", H: "Cast Iron"
+};
+const pipeSuffixMap = {
+  G: "Ống mạ kẽm (Galvanized)",
+  S: "Vật liệu ASME ngoài lò hơi (BEP)",
+  U: "Ống đi ngầm (Underground)"
+};
+const plantCodeG = {
+  "0": "Dùng chung toàn nhà máy (TM1 & TM2)",
+  "1": "Tổ máy 1 (Unit 1)",
+  "2": "Tổ máy 2 (Unit 2)"
+};
+const islandCodeF0 = {
+  "0": "Khu dùng chung (Xử lý nước, Clo, PCCC, Khí nén, Lò hơi phụ...)",
+  "1": "Boiler Island (Lò hơi, ESP, Khói gió, SCR, SWFGD, Tro xỉ)",
+  "2": "Turbine / Generator Island (Tua-bin, Tuần hoàn, Nước cấp, CPP)",
+  "3": "Yard Island (Cấp than, Thải xỉ ướt, Dầu DO/FO)",
+  "4": "Electrical Equipment (Thiết bị điện)",
+  "5": "Instrumentation & Control Equipment (Đo lường & Điều khiển)",
+  "6": "Ship Unloader (Cẩu bốc dỡ than)",
+  "7": "Coal Jetty (Cầu cảng than)"
+};
 
 /* =========================================================================
    UTILITIES
@@ -1523,7 +1201,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
 function extractDriveId(url) {
@@ -1547,22 +1225,8 @@ function toDriveImageUrl(url, width = 800) {
 }
 
 function placeholderSvg(label) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"><rect width="600" height="360" fill="#e2e8f0"/><text x="300" y="175" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#475569">📷 ${label}</text><text x="300" y="210" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Chưa gắn link ảnh Google Drive</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"><rect width="600" height="360" fill="#e2e8f0"/><text x="300" y="175" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#475569">📷 ${label}</text><text x="300" y="210" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Chưa gắn link ảnh</text></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
-/* =========================================================================
-   GOOGLE SHEETS SYNC + LOCALSTORAGE CACHE
-========================================================================= */
-function getApiUrl() {
-  return (localStorage.getItem(STORAGE_KEYS.API_URL) || DEFAULT_API_URL || "").trim();
-}
-
-function setSyncStatus(state, label, timeText) {
-  const dot = document.getElementById("syncDot");
-  dot.className = "sync-dot" + (state === "ok" ? " ok" : state === "err" ? " err" : "");
-  document.getElementById("syncLabel").textContent = label;
-  document.getElementById("syncTime").textContent = timeText;
 }
 
 function formatTime(iso) {
@@ -1573,13 +1237,30 @@ function formatTime(iso) {
   } catch { return iso; }
 }
 
-function mergeWithDefaults(remote) {
+function getKksLabel(kks3) {
+  const found = appData.kksSystems.find(s => (s.kks_3 || "").toUpperCase() === (kks3 || "").toUpperCase());
+  return found && found.vietnamese ? `${kks3} — ${found.vietnamese}` : kks3;
+}
+
+/* =========================================================================
+   ĐỒNG BỘ DỮ LIỆU + LOCALSTORAGE CACHE
+========================================================================= */
+function setSyncStatus(state, label, timeText) {
+  const dot = document.getElementById("syncDot");
+  dot.className = "sync-dot" + (state === "ok" ? " ok" : state === "err" ? " err" : "");
+  document.getElementById("syncLabel").textContent = label;
+  document.getElementById("syncTime").textContent = timeText;
+  const mobileHint = document.getElementById("mobileSyncHint");
+  if (mobileHint) mobileHint.textContent = timeText;
+}
+
+function normalizeRemoteData(remote) {
   return {
-    symbols: Array.isArray(remote.symbols) && remote.symbols.length ? remote.symbols : DEFAULT_DATA.symbols,
-    kksSystems: Array.isArray(remote.kksSystems) && remote.kksSystems.length ? remote.kksSystems : DEFAULT_DATA.kksSystems,
-    pids: Array.isArray(remote.pids) && remote.pids.length ? remote.pids : DEFAULT_DATA.pids,
-    sops: Array.isArray(remote.sops) && remote.sops.length ? remote.sops : DEFAULT_DATA.sops,
-    images: Array.isArray(remote.images) && remote.images.length ? remote.images : DEFAULT_DATA.images
+    symbols: Array.isArray(remote?.symbols) ? remote.symbols : [],
+    kksSystems: Array.isArray(remote?.kksSystems) ? remote.kksSystems : [],
+    pids: Array.isArray(remote?.pids) ? remote.pids : [],
+    sops: Array.isArray(remote?.sops) ? remote.sops : [],
+    images: Array.isArray(remote?.images) ? remote.images : []
   };
 }
 
@@ -1588,40 +1269,37 @@ function loadCachedData() {
   const syncIso = localStorage.getItem(STORAGE_KEYS.SYNC_TIME);
   if (cachedStr) {
     try {
-      appData = mergeWithDefaults(JSON.parse(cachedStr));
+      appData = normalizeRemoteData(JSON.parse(cachedStr));
       setSyncStatus("ok", "Đã lưu bộ nhớ đệm", syncIso ? "Cập nhật: " + formatTime(syncIso) : "Sẵn sàng offline");
       return true;
     } catch {}
   }
-  appData = structuredClone(DEFAULT_DATA);
-  setSyncStatus("warn", "Dữ liệu mặc định", getApiUrl() ? "Đang đồng bộ..." : "Bấm ⚙️ để dán link API");
+  appData = { symbols: [], kksSystems: [], pids: [], sops: [], images: [] };
+  isLoadingInitial = true;
+  setSyncStatus("warn", "Đang tải dữ liệu...", "Đang kết nối máy chủ dữ liệu");
   return false;
 }
 
-async function syncFromSheets(forceRefresh = false, silent = false) {
-  const url = getApiUrl();
-  if (!url) {
-    if (!silent) openSettingsModal();
-    return;
-  }
-
+async function syncData(forceRefresh = false, silent = false) {
   const btn = document.getElementById("syncBtn");
   btn.classList.add("spinning");
   if (!silent) showToast("Đang đồng bộ dữ liệu...");
 
   try {
-    const sep = url.includes("?") ? "&" : "?";
-    const fetchUrl = forceRefresh ? `${url}${sep}refresh=1&t=${Date.now()}` : url;
+    const sep = API_URL.includes("?") ? "&" : "?";
+    const fetchUrl = forceRefresh ? `${API_URL}${sep}refresh=1&t=${Date.now()}` : API_URL;
     const res = await fetch(fetchUrl, { method: "GET" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const json = await res.json();
+
     if (json.appVersion && json.appVersion !== APP_VERSION) {
       document.getElementById("updateBar").classList.add("show");
     }
 
-    appData = mergeWithDefaults(json);
+    appData = normalizeRemoteData(json);
+    isLoadingInitial = false;
     const nowIso = new Date().toISOString();
-    localStorage.setItem(STORAGE_KEYS.DATA_CACHE, JSON.stringify(json));
+    localStorage.setItem(STORAGE_KEYS.DATA_CACHE, JSON.stringify(appData));
     localStorage.setItem(STORAGE_KEYS.SYNC_TIME, nowIso);
 
     setSyncStatus("ok", "Đã đồng bộ dữ liệu", "Cập nhật: " + formatTime(nowIso));
@@ -1629,16 +1307,28 @@ async function syncFromSheets(forceRefresh = false, silent = false) {
     if (!silent) showToast("✅ Đồng bộ dữ liệu thành công!");
   } catch (err) {
     console.error("Sync error:", err);
-    setSyncStatus("err", "Lỗi đồng bộ (dùng cache)", "Kiểm tra mạng hoặc quyền Web App");
-    if (!silent) showToast("⚠️ Không kết nối được API, đang hiển thị dữ liệu cache.");
+    isLoadingInitial = false;
+    setSyncStatus("err", "Lỗi đồng bộ (dùng cache)", "Kiểm tra kết nối mạng");
+    refreshAllViews();
+    if (!silent) showToast("⚠️ Không kết nối được nguồn dữ liệu, đang dùng bản lưu trên máy.");
   } finally {
     btn.classList.remove("spinning");
   }
 }
 
 /* =========================================================================
-   NAVIGATION & THEME
+   NAVIGATION & THEME & SINGLE SEARCH BAR
 ========================================================================= */
+const globalSearchEl = document.getElementById("globalSearch");
+const clearGlobalBtn = document.getElementById("clearGlobalSearch");
+
+const searchPlaceholders = {
+  lookup: "Tra Symbol, giải mã KKS / Instrument (VD: PIT, 22PAB10AP001)...",
+  pids: "Tìm số bản vẽ, tên hệ thống, mã tag P&ID...",
+  sops: "Tìm quy trình vận hành, xử lý sự cố (SOP)...",
+  images: "Tìm ảnh hiện trường theo Tag, vị trí, thiết bị..."
+};
+
 function switchView(viewName) {
   activeView = viewName;
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -1648,6 +1338,8 @@ function switchView(viewName) {
   document.querySelectorAll("[data-view]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.view === viewName);
   });
+  globalSearchEl.placeholder = searchPlaceholders[viewName] || searchPlaceholders.lookup;
+  applySearchToActiveView();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1665,113 +1357,70 @@ document.getElementById("themeBtn").addEventListener("click", () => {
   applyTheme(cur === "dark" ? "light" : "dark");
 });
 
-/* =========================================================================
-   MODULE 1: SYMBOLS & INSTRUMENT LIVE DECODER
-========================================================================= */
-function renderSymbolCategories() {
-  const types = ["All", ...new Set(appData.symbols.map(s => s.type).filter(Boolean))];
-  const bar = document.getElementById("symbolCategoryPills");
-  bar.innerHTML = types.map(t => `
-    <button class="pill ${t === activeSymbolCategory ? "active" : ""}" onclick="selectSymbolCategory('${esc(t)}')">
-      ${t === "All" ? "Tất cả" : esc(t)}
-    </button>
-  `).join("");
+function fillSearch(val, targetView = "lookup") {
+  globalSearchEl.value = val;
+  clearGlobalBtn.classList.toggle("show", val.length > 0);
+  if (activeView !== targetView) switchView(targetView);
+  else applySearchToActiveView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function selectSymbolCategory(cat) {
-  activeSymbolCategory = cat;
-  renderSymbolCategories();
-  renderSymbols();
+function fillKks(val) {
+  fillSearch(val, "lookup");
 }
 
-function renderSymbols() {
-  const rawQ = document.getElementById("symbolFilterInput").value;
-  const terms = expandTerms(rawQ);
+function getQuery() {
+  return globalSearchEl.value.trim();
+}
 
-  const list = appData.symbols.filter(item => {
-    if (activeSymbolCategory !== "All" && item.type !== activeSymbolCategory) return false;
-    if (!terms.length) return true;
-    const hay = norm(`${item.code} ${item.english} ${item.vietnamese} ${item.type} ${item.function} ${item.note || ""}`);
-    return terms.some(t => hay.includes(t));
-  });
-
-  document.getElementById("symbolCount").textContent = `Hiển thị ${list.length} / ${appData.symbols.length} ký hiệu`;
-  const grid = document.getElementById("symbolGrid");
-  if (!list.length) {
-    grid.innerHTML = `<div class="empty-state">Không tìm thấy ký hiệu phù hợp.</div>`;
+function updateQuickJumpBar() {
+  const bar = document.getElementById("quickJumpBar");
+  const raw = getQuery();
+  if (!raw || activeView === "lookup") {
+    bar.classList.remove("show");
+    bar.innerHTML = "";
     return;
   }
-
-  grid.innerHTML = list.map(item => `
-    <article class="card">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-        <div class="card-code">${highlight(item.code, rawQ)}</div>
-        <span class="badge">${esc(item.type)}</span>
-      </div>
-      <div class="card-en">${highlight(item.english, rawQ)}</div>
-      <div class="card-vi">${highlight(item.vietnamese, rawQ)}</div>
-      <div class="card-desc">${highlight(item.function, rawQ)}</div>
-      ${item.note ? `<div class="card-note">💡 ${esc(item.note)}</div>` : ""}
-    </article>
-  `).join("");
+  const compact = raw.toUpperCase().replace(/[\s\/-]+/g, "");
+  const isFullKks = /^\d{1,2}[A-Z]{3}\d{2}[A-Z]{2}\d{3}/.test(compact);
+  if (isFullKks) {
+    bar.innerHTML = `
+      <span>🏷️ Phát hiện mã KKS: <code>${esc(compact)}</code></span>
+      <button class="btn btn-sm btn-primary" type="button" onclick="fillKks('${esc(raw)}')">Giải mã ngay</button>
+    `;
+    bar.classList.add("show");
+  } else {
+    bar.classList.remove("show");
+    bar.innerHTML = "";
+  }
 }
 
-function decodeInstrumentLive() {
-  const raw = document.getElementById("instDecodeInput").value.toUpperCase().replace(/\s+/g, "").trim();
-  const out = document.getElementById("instDecodeOutput");
-  if (!raw) { out.innerHTML = ""; return; }
+function applySearchToActiveView() {
+  const raw = getQuery();
+  clearGlobalBtn.classList.toggle("show", raw.length > 0);
+  updateQuickJumpBar();
 
-  let base = raw, limit = "";
-  for (const sym of ["++", "--", "+-", "+", "-", "/"]) {
-    if (base.endsWith(sym)) {
-      limit = sym;
-      base = base.slice(0, -sym.length);
-      break;
-    }
+  if (activeView === "lookup") {
+    renderLiveDecoder();
+    renderSymbols();
+  } else if (activeView === "pids") {
+    renderPids();
+  } else if (activeView === "sops") {
+    renderSops();
+  } else if (activeView === "images") {
+    renderImages();
   }
-
-  const parts = [];
-  const f = base.charAt(0);
-  parts.push({ letter: f, en: firstLetters[f]?.en || "Unknown", vi: firstLetters[f]?.vi || "Chưa xác định" });
-  for (let i = 1; i < base.length; i++) {
-    const ch = base.charAt(i);
-    parts.push({ letter: ch, en: succeedingLetters[ch]?.en || "Project Specific", vi: succeedingLetters[ch]?.vi || "Ký hiệu riêng" });
-  }
-  if (limit && limitSymbols[limit]) {
-    parts.push({ letter: limit, en: limitSymbols[limit].en, vi: limitSymbols[limit].vi });
-  }
-
-  const exact = appData.symbols.find(s => (s.code || "").toUpperCase() === raw);
-  const baseExact = appData.symbols.find(s => (s.code || "").toUpperCase() === base);
-
-  let enSum = parts.map(p => p.en).join(" ");
-  let viSum = parts.map(p => p.vi).join(" – ");
-  if (exact) {
-    enSum = exact.english;
-    viSum = exact.vietnamese;
-  } else if (baseExact) {
-    enSum = baseExact.english + (limit ? " " + limitSymbols[limit].en : "");
-    viSum = baseExact.vietnamese + (limit ? " (" + limitSymbols[limit].vi.toLowerCase() + ")" : "");
-  }
-
-  out.innerHTML = `
-    <div class="decode-parts">
-      ${parts.map(p => `
-        <div class="decode-part">
-          <span class="decode-letter">${esc(p.letter)}</span><strong>${esc(p.en)}</strong>
-          <div style="color:var(--text-muted); margin-top:2px;">${esc(p.vi)}</div>
-        </div>
-      `).join("")}
-    </div>
-    <div class="decode-summary">
-      <strong>${esc(raw)}</strong>: ${esc(enSum)}<br/>
-      <span style="color:var(--text-muted);">Tiếng Việt:</span> <strong>${esc(viSum)}</strong>
-    </div>
-  `;
 }
+
+globalSearchEl.addEventListener("input", applySearchToActiveView);
+clearGlobalBtn.addEventListener("click", () => {
+  globalSearchEl.value = "";
+  applySearchToActiveView();
+  globalSearchEl.focus();
+});
 
 /* =========================================================================
-   MODULE 2: KKS / TAG DECODER + CROSS-LINKING
+   MODULE 1: TRA CỨU THÔNG MINH (GIẢI MÃ KKS + INSTRUMENT + THƯ VIỆN SYMBOL)
 ========================================================================= */
 function getInstrumentRange(n) {
   if (n >= 1 && n <= 99) return { en: "Sensing Element", vi: "Phần tử cảm biến" };
@@ -1826,13 +1475,6 @@ function describeUnitPrefix(unit) {
   return plantCodeG[unit] || ("Tổ máy / Phân khu " + unit);
 }
 
-function fillKks(val) {
-  switchView("kks");
-  const inp = document.getElementById("kksInput");
-  inp.value = val;
-  decodeKksLive();
-}
-
 function buildCrossLinksHtml(kks3, fullTag) {
   const relPids = appData.pids.filter(p => (p.kks_3 || "").toUpperCase() === kks3 || (p.major_tags || []).some(t => t.toUpperCase() === fullTag));
   const relSops = appData.sops.filter(s => (s.kks_3 || "").toUpperCase() === kks3);
@@ -1852,10 +1494,9 @@ function buildCrossLinksHtml(kks3, fullTag) {
   `;
 }
 
-function decodeKksLive() {
-  const raw = document.getElementById("kksInput").value.toUpperCase().replace(/[\s\/-]+/g, "").trim();
-  const out = document.getElementById("kksOutput");
-  if (!raw) { out.innerHTML = ""; return; }
+function tryDecodeKks(rawInput) {
+  const raw = rawInput.toUpperCase().replace(/[\s\/-]+/g, "").trim();
+  if (!raw) return "";
 
   // 1. Piping ID: 12LBA50BR001BA01(S/G/U)DN100IH50
   const pipeM = raw.match(/^(\d{1,2})([A-Z]{3})(\d{2})(BR(\d{3}))([A-Z]{2}\d{2}[GSU]?)(DN\d+)(I[HP]\d+)?$/);
@@ -1869,21 +1510,26 @@ function decodeKksLive() {
     const matSuffix = matClass.length === 5 ? (pipeSuffixMap[matClass.charAt(4)] || matClass.charAt(4)) : "";
     const insText = ins ? (ins.startsWith("IH") ? `Bảo ôn giữ nhiệt ${ins.slice(2)} mm` : `Bảo ôn chống bỏng ${ins.slice(2)} mm`) : "Không có";
 
-    out.innerHTML = `
-      <div class="decode-parts">
-        <div class="decode-part"><span class="decode-letter">${unit}</span><strong>Tổ máy &amp; Đảo (G + F0)</strong><div>${esc(describeUnitPrefix(unit))}</div></div>
-        <div class="decode-part"><span class="decode-letter">${kks3}${sysNum}</span><strong>${esc(sysInfo ? sysInfo.english : (main?.en || "System"))}</strong><div>${esc(sysInfo ? sysInfo.vietnamese : (main?.vi || "Mã hệ thống"))}</div></div>
-        <div class="decode-part"><span class="decode-letter">${pipeCode}</span><strong>${esc(pipeRange.en)}</strong><div>${esc(pipeRange.vi)}</div></div>
-        <div class="decode-part"><span class="decode-letter">${matClass}</span><strong>Material Class</strong><div>${esc(rating)} • ${esc(mat)}${matSuffix ? " • " + esc(matSuffix) : ""}</div></div>
-        <div class="decode-part"><span class="decode-letter">${dn}</span><strong>Đường kính danh nghĩa</strong><div>${dn.replace("DN", "")} mm</div></div>
-        ${ins ? `<div class="decode-part"><span class="decode-letter">${ins}</span><strong>Bảo ôn</strong><div>${esc(insText)}</div></div>` : ""}
+    return `
+      <div class="decode-panel">
+        <div class="decode-panel-head">
+          <span class="badge">🏷️ Giải mã Đường ống KKS</span>
+          <strong style="font-family:ui-monospace,monospace;">${esc(rawInput.toUpperCase())}</strong>
+        </div>
+        <div class="decode-parts">
+          <div class="decode-part"><span class="decode-letter">${unit}</span><strong>Tổ máy &amp; Đảo (G + F0)</strong><div>${esc(describeUnitPrefix(unit))}</div></div>
+          <div class="decode-part"><span class="decode-letter">${kks3}${sysNum}</span><strong>${esc(sysInfo ? sysInfo.english : (main?.en || "System"))}</strong><div>${esc(sysInfo ? sysInfo.vietnamese : (main?.vi || "Mã hệ thống"))}</div></div>
+          <div class="decode-part"><span class="decode-letter">${pipeCode}</span><strong>${esc(pipeRange.en)}</strong><div>${esc(pipeRange.vi)}</div></div>
+          <div class="decode-part"><span class="decode-letter">${matClass}</span><strong>Material Class</strong><div>${esc(rating)} • ${esc(mat)}${matSuffix ? " • " + esc(matSuffix) : ""}</div></div>
+          <div class="decode-part"><span class="decode-letter">${dn}</span><strong>Đường kính danh nghĩa</strong><div>${dn.replace("DN", "")} mm</div></div>
+          ${ins ? `<div class="decode-part"><span class="decode-letter">${ins}</span><strong>Bảo ôn</strong><div>${esc(insText)}</div></div>` : ""}
+        </div>
+        ${buildCrossLinksHtml(kks3, raw)}
       </div>
-      ${buildCrossLinksHtml(kks3, raw)}
     `;
-    return;
   }
 
-  // 2. Standard KKS (hỗ trợ 1 hoặc 2 chữ số tổ máy, hoặc không có số tổ máy)
+  // 2. Standard KKS Tag: 22PAB10AP001 / 00QFB12AA001 / PAB10AP001
   const stdM = raw.match(/^(\d{0,2})([A-Z]{3})(\d{2})([A-Z]{2})(\d{3})(.*)$/);
   if (stdM) {
     const [, unit, kks3, sysNum, comp, serialStr, suffix] = stdM;
@@ -1905,50 +1551,198 @@ function decodeKksLive() {
       serialInfo = getPipeRange(serial);
     }
 
-    out.innerHTML = `
-      <div style="margin-top:14px;"><span class="badge">${tagType}</span></div>
-      <div class="decode-parts">
-        ${unit ? `<div class="decode-part"><span class="decode-letter">${unit}</span><strong>Tổ máy &amp; Đảo (G + F0)</strong><div>${esc(describeUnitPrefix(unit))}</div></div>` : ""}
-        <div class="decode-part">
-          <span class="decode-letter">${kks3}${sysNum}</span>
-          <strong>${esc(sysInfo ? sysInfo.english : (main?.en || "System Code"))}</strong>
-          <div>${esc(sysInfo ? sysInfo.vietnamese : (main ? main.vi + " (chưa có mã 3 chữ cái " + kks3 + " trong dữ liệu)" : "Chưa có trong bảng KKS"))}</div>
+    return `
+      <div class="decode-panel">
+        <div class="decode-panel-head">
+          <span class="badge">🏷️ Giải mã KKS • ${tagType}</span>
+          <strong style="font-family:ui-monospace,monospace;">${esc(raw)}</strong>
         </div>
-        <div class="decode-part">
-          <span class="decode-letter">${comp}</span>
-          <strong>${esc(compInfo?.en || "Component")}</strong>
-          <div>${esc(compInfo?.vi || "Mã thành phần")}</div>
+        <div class="decode-parts">
+          ${unit ? `<div class="decode-part"><span class="decode-letter">${unit}</span><strong>Tổ máy &amp; Đảo (G + F0)</strong><div>${esc(describeUnitPrefix(unit))}</div></div>` : ""}
+          <div class="decode-part">
+            <span class="decode-letter">${kks3}${sysNum}</span>
+            <strong>${esc(sysInfo ? sysInfo.english : (main?.en || "System Code"))}</strong>
+            <div>${esc(sysInfo ? sysInfo.vietnamese : (main ? main.vi + " (chưa có mã " + kks3 + " trong dữ liệu)" : "Chưa có trong bảng KKS"))}</div>
+          </div>
+          <div class="decode-part">
+            <span class="decode-letter">${comp}</span>
+            <strong>${esc(compInfo?.en || "Component")}</strong>
+            <div>${esc(compInfo?.vi || "Mã thành phần")}</div>
+          </div>
+          <div class="decode-part">
+            <span class="decode-letter">${serialStr}</span>
+            <strong>${esc(serialInfo.en)}</strong>
+            <div>${esc(serialInfo.vi)}</div>
+          </div>
+          ${suffix ? `<div class="decode-part"><span class="decode-letter">${esc(suffix)}</span><strong>Hậu tố</strong><div>Mã bổ sung</div></div>` : ""}
         </div>
-        <div class="decode-part">
-          <span class="decode-letter">${serialStr}</span>
-          <strong>${esc(serialInfo.en)}</strong>
-          <div>${esc(serialInfo.vi)}</div>
+        <div class="decode-summary">
+          <strong>Tóm tắt:</strong> ${esc(compInfo?.vi || comp)} (${esc(serialInfo.vi)}) thuộc <strong>${esc(sysInfo ? sysInfo.vietnamese : (main?.vi || kks3))}</strong>.
         </div>
-        ${suffix ? `<div class="decode-part"><span class="decode-letter">${esc(suffix)}</span><strong>Hậu tố</strong><div>Mã bổ sung</div></div>` : ""}
+        ${buildCrossLinksHtml(kks3, raw)}
       </div>
-      <div class="decode-summary">
-        <strong>Tóm tắt:</strong> ${esc(compInfo?.vi || comp)} (${esc(serialInfo.vi)}) thuộc <strong>${esc(sysInfo ? sysInfo.vietnamese : (main?.vi || kks3))}</strong>.
-      </div>
-      ${buildCrossLinksHtml(kks3, raw)}
     `;
-    return;
   }
 
-  // 3. Tra nhanh mã hệ thống 3 chữ cái (VD: gõ mỗi "PAB" hoặc "QFB")
+  // 3. Tra nhanh đúng mã hệ thống 3 chữ cái có trong dữ liệu (VD: PAB, QFB, PAQ)
   const sysOnly = appData.kksSystems.find(s => (s.kks_3 || "").toUpperCase() === raw);
   if (sysOnly) {
-    out.innerHTML = `
-      <div class="decode-summary">
-        <strong>${esc(sysOnly.kks_3)}</strong> — ${esc(sysOnly.english)}<br/>
-        <strong>${esc(sysOnly.vietnamese)}</strong>
-        ${sysOnly.description ? `<div style="margin-top:4px; color:var(--text-muted);">${esc(sysOnly.description)}</div>` : ""}
+    return `
+      <div class="decode-panel">
+        <div class="decode-panel-head">
+          <span class="badge">🏷️ Hệ thống KKS</span>
+          <strong style="font-family:ui-monospace,monospace;">${esc(sysOnly.kks_3)}</strong>
+        </div>
+        <div class="decode-summary" style="margin-top:0;">
+          <strong>${esc(sysOnly.kks_3)}</strong> — ${esc(sysOnly.english)}<br/>
+          <strong>${esc(sysOnly.vietnamese)}</strong>
+          ${sysOnly.description ? `<div style="margin-top:4px; color:var(--text-muted);">${esc(sysOnly.description)}</div>` : ""}
+        </div>
+        ${buildCrossLinksHtml(sysOnly.kks_3.toUpperCase(), raw)}
       </div>
-      ${buildCrossLinksHtml(sysOnly.kks_3.toUpperCase(), raw)}
     `;
+  }
+
+  return "";
+}
+
+function tryDecodeInstrument(rawInput) {
+  // Chỉ kích hoạt giải mã Instrument khi gõ mã không dấu, không khoảng trắng, 2-8 ký tự chữ + hậu tố (+, -, /)
+  if (/\s/.test(rawInput)) return "";
+  const raw = rawInput.toUpperCase().trim();
+  if (!/^[A-Z]{2,7}(\+\+|--|\+-|\+|-|\/)?$/.test(raw)) return "";
+
+  let base = raw, limit = "";
+  for (const sym of ["++", "--", "+-", "+", "-", "/"]) {
+    if (base.endsWith(sym)) {
+      limit = sym;
+      base = base.slice(0, -sym.length);
+      break;
+    }
+  }
+
+  const f = base.charAt(0);
+  if (!firstLetters[f]) return "";
+
+  // Kiểm tra các chữ cái sau phải nằm trong bảng chữ cái M&C (tránh kích hoạt nhầm khi gõ từ tiếng Việt như "BOM", "VAN", "MUC")
+  const exact = appData.symbols.find(s => (s.code || "").toUpperCase() === raw);
+  const baseExact = appData.symbols.find(s => (s.code || "").toUpperCase() === base);
+  const allValidSucc = [...base.slice(1)].every(ch => Boolean(succeedingLetters[ch]));
+  if (!exact && !baseExact && !allValidSucc) return "";
+
+  const parts = [{ letter: f, en: firstLetters[f].en, vi: firstLetters[f].vi }];
+  for (let i = 1; i < base.length; i++) {
+    const ch = base.charAt(i);
+    parts.push({ letter: ch, en: succeedingLetters[ch]?.en || "Project Specific", vi: succeedingLetters[ch]?.vi || "Ký hiệu riêng" });
+  }
+  if (limit && limitSymbols[limit]) {
+    parts.push({ letter: limit, en: limitSymbols[limit].en, vi: limitSymbols[limit].vi });
+  }
+
+  let enSum = parts.map(p => p.en).join(" ");
+  let viSum = parts.map(p => p.vi).join(" – ");
+  if (exact) {
+    enSum = exact.english;
+    viSum = exact.vietnamese;
+  } else if (baseExact) {
+    enSum = baseExact.english + (limit ? " " + limitSymbols[limit].en : "");
+    viSum = baseExact.vietnamese + (limit ? " (" + limitSymbols[limit].vi.toLowerCase() + ")" : "");
+  }
+
+  return `
+    <div class="decode-panel">
+      <div class="decode-panel-head">
+        <span class="badge">⚙️ Giải mã nhanh Instrument</span>
+        <strong style="font-family:ui-monospace,monospace;">${esc(raw)}</strong>
+      </div>
+      <div class="decode-parts">
+        ${parts.map(p => `
+          <div class="decode-part">
+            <span class="decode-letter">${esc(p.letter)}</span><strong>${esc(p.en)}</strong>
+            <div style="color:var(--text-muted); margin-top:2px;">${esc(p.vi)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="decode-summary">
+        <strong>${esc(raw)}</strong>: ${esc(enSum)}<br/>
+        <span style="color:var(--text-muted);">Tiếng Việt:</span> <strong>${esc(viSum)}</strong>
+      </div>
+    </div>
+  `;
+}
+
+function renderLiveDecoder() {
+  const raw = getQuery();
+  const out = document.getElementById("liveDecodeOutput");
+  if (!raw) {
+    out.innerHTML = "";
+    return;
+  }
+  const kksHtml = tryDecodeKks(raw);
+  if (kksHtml) {
+    out.innerHTML = kksHtml;
+    return;
+  }
+  out.innerHTML = tryDecodeInstrument(raw);
+}
+
+function renderSymbolCategories() {
+  const types = ["All", ...new Set(appData.symbols.map(s => s.type).filter(Boolean))];
+  if (!types.includes(activeSymbolCategory)) activeSymbolCategory = "All";
+  const bar = document.getElementById("symbolCategoryPills");
+  bar.innerHTML = types.map(t => `
+    <button class="pill ${t === activeSymbolCategory ? "active" : ""}" onclick="selectSymbolCategory('${esc(t)}')">
+      ${t === "All" ? "Tất cả" : esc(t)}
+    </button>
+  `).join("");
+}
+
+function selectSymbolCategory(cat) {
+  activeSymbolCategory = cat;
+  renderSymbolCategories();
+  renderSymbols();
+}
+
+function renderSymbols() {
+  const rawQ = getQuery();
+  const terms = expandTerms(rawQ);
+  const grid = document.getElementById("symbolGrid");
+
+  if (isLoadingInitial && !appData.symbols.length) {
+    document.getElementById("symbolCount").textContent = "Đang tải dữ liệu lần đầu...";
+    grid.innerHTML = `<div class="empty-state">🔄 Đang tải danh sách Symbol từ nguồn dữ liệu...</div>`;
     return;
   }
 
-  out.innerHTML = `<div class="card-note" style="margin-top:14px;">Chưa nhận dạng được cấu trúc <strong>${esc(raw)}</strong>. Hãy nhập đủ mã KKS (VD: <code>22PAB10AP001</code>) hoặc mã hệ thống 3 chữ cái (VD: <code>PAB</code>).</div>`;
+  const list = appData.symbols.filter(item => {
+    if (activeSymbolCategory !== "All" && item.type !== activeSymbolCategory) return false;
+    if (!terms.length) return true;
+    const hay = norm(`${item.code} ${item.english} ${item.vietnamese} ${item.type} ${item.function} ${item.note || ""}`);
+    return terms.some(t => hay.includes(t));
+  });
+
+  document.getElementById("symbolCount").textContent = `Hiển thị ${list.length} / ${appData.symbols.length} ký hiệu`;
+  if (!appData.symbols.length) {
+    grid.innerHTML = `<div class="empty-state">Chưa có dữ liệu Symbol. Hãy kiểm tra nguồn dữ liệu rồi bấm nút <strong>🔄 Đồng bộ</strong>.</div>`;
+    return;
+  }
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state">Không tìm thấy ký hiệu nào khớp với "<strong>${esc(rawQ)}</strong>".</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(item => `
+    <article class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div class="card-code">${highlight(item.code, rawQ)}</div>
+        <span class="badge">${esc(item.type)}</span>
+      </div>
+      <div class="card-en">${highlight(item.english, rawQ)}</div>
+      <div class="card-vi">${highlight(item.vietnamese, rawQ)}</div>
+      <div class="card-desc">${highlight(item.function, rawQ)}</div>
+      ${item.note ? `<div class="card-note">💡 ${esc(item.note)}</div>` : ""}
+    </article>
+  `).join("");
 }
 
 function renderKksReference() {
@@ -1965,8 +1759,10 @@ function renderKksReference() {
       ${Object.entries(kksMainGroups).map(([k, v]) => `<div><strong>${k}</strong> – ${esc(v.vi)}</div>`).join("")}
     </div>
     <div class="ref-card">
-      <h4>Hệ thống KKS nhà máy</h4>
-      ${appData.kksSystems.map(s => `<div><strong style="cursor:pointer;color:var(--primary);" onclick="fillKks('${esc(s.kks_3)}')">${esc(s.kks_3)}</strong> – ${esc(s.vietnamese)}</div>`).join("")}
+      <h4>Hệ thống KKS nhà máy (${appData.kksSystems.length})</h4>
+      ${appData.kksSystems.length
+        ? appData.kksSystems.map(s => `<div><strong style="cursor:pointer;color:var(--primary);" onclick="fillKks('${esc(s.kks_3)}')">${esc(s.kks_3)}</strong> – ${esc(s.vietnamese)}</div>`).join("")
+        : `<div style="color:var(--text-muted);">Chưa có dữ liệu hệ thống KKS.</div>`}
     </div>
     <div class="ref-card">
       <h4>Dải số Instrument (C*)</h4>
@@ -2016,32 +1812,33 @@ function renderKksReference() {
 }
 
 /* =========================================================================
-   MODULE 3: P&ID DRAWINGS
+   BỘ LỌC TỐI ƯU RIÊNG TỪNG TAB (CHỈ HIỆN HỆ THỐNG CÓ DỮ LIỆU TRONG TAB ĐÓ)
 ========================================================================= */
 function populateFilters() {
-  const units = [...new Set(appData.pids.map(p => p.unit).filter(Boolean))];
-  const kksSet = [...new Set([
-    ...appData.kksSystems.map(s => s.kks_3),
-    ...appData.pids.map(p => p.kks_3),
-    ...appData.sops.map(s => s.kks_3),
-    ...appData.images.map(i => i.kks_3)
-  ].filter(Boolean))].sort();
-  const sopCats = [...new Set(appData.sops.map(s => s.category).filter(Boolean))];
-
-  const fillSelect = (id, defaultLabel, items) => {
+  const fillSelect = (id, defaultLabel, items, labelFn) => {
     const sel = document.getElementById(id);
     const prev = sel.value;
-    sel.innerHTML = `<option value="ALL">${defaultLabel}</option>` + items.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+    sel.innerHTML = `<option value="ALL">${defaultLabel}</option>` +
+      items.map(x => `<option value="${esc(x)}">${esc(labelFn ? labelFn(x) : x)}</option>`).join("");
     if (items.includes(prev)) sel.value = prev;
   };
 
-  fillSelect("pidUnitFilter", "Tất cả tổ máy", units);
-  fillSelect("pidKksFilter", "Tất cả hệ thống KKS", kksSet);
+  const pidUnits = [...new Set(appData.pids.map(p => p.unit).filter(Boolean))].sort();
+  const pidKks = [...new Set(appData.pids.map(p => p.kks_3).filter(Boolean))].sort();
+  const sopCats = [...new Set(appData.sops.map(s => s.category).filter(Boolean))].sort();
+  const sopKks = [...new Set(appData.sops.map(s => s.kks_3).filter(Boolean))].sort();
+  const imgKks = [...new Set(appData.images.map(i => i.kks_3).filter(Boolean))].sort();
+
+  fillSelect("pidUnitFilter", "Tất cả tổ máy", pidUnits);
+  fillSelect("pidKksFilter", "Tất cả hệ thống", pidKks, getKksLabel);
   fillSelect("sopCatFilter", "Tất cả phân loại", sopCats);
-  fillSelect("sopKksFilter", "Tất cả hệ thống KKS", kksSet);
-  fillSelect("imgKksFilter", "Tất cả hệ thống KKS", kksSet);
+  fillSelect("sopKksFilter", "Tất cả hệ thống", sopKks, getKksLabel);
+  fillSelect("imgKksFilter", "Tất cả hệ thống", imgKks, getKksLabel);
 }
 
+/* =========================================================================
+   MODULE 2: P&ID DRAWINGS
+========================================================================= */
 function togglePinPid(drawingNo) {
   if (pinnedPids.has(drawingNo)) pinnedPids.delete(drawingNo);
   else pinnedPids.add(drawingNo);
@@ -2051,9 +1848,10 @@ function togglePinPid(drawingNo) {
 }
 
 function renderPids() {
-  const q = norm(document.getElementById("pidSearchInput").value);
+  const q = norm(getQuery());
   const unit = document.getElementById("pidUnitFilter").value;
   const kks = document.getElementById("pidKksFilter").value;
+  const grid = document.getElementById("pidGrid");
 
   const list = appData.pids.filter(p => {
     if (onlyPinnedPids && !pinnedPids.has(p.drawing_no)) return false;
@@ -2065,7 +1863,10 @@ function renderPids() {
   });
 
   document.getElementById("pidCount").textContent = `Hiển thị ${list.length} / ${appData.pids.length} bản vẽ P&ID`;
-  const grid = document.getElementById("pidGrid");
+  if (!appData.pids.length) {
+    grid.innerHTML = `<div class="empty-state">${isLoadingInitial ? "🔄 Đang tải danh sách P&amp;ID..." : "Chưa có dữ liệu bản vẽ P&amp;ID."}</div>`;
+    return;
+  }
   if (!list.length) {
     grid.innerHTML = `<div class="empty-state">Không có bản vẽ P&amp;ID phù hợp.</div>`;
     return;
@@ -2100,7 +1901,7 @@ function openPidModal(drawingNo) {
     ? `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <div><strong>${esc(p.title)}</strong> <span class="badge badge-ok">${esc(p.rev || "")}</span></div>
-        <a class="btn btn-sm btn-primary" href="${esc(p.drive_url)}" target="_blank" rel="noopener">↗ Mở toàn màn hình trên Drive</a>
+        <a class="btn btn-sm btn-primary" href="${esc(p.drive_url)}" target="_blank" rel="noopener">↗ Mở toàn màn hình</a>
       </div>
       <iframe class="pdf-frame" src="${esc(previewUrl)}" allow="autoplay"></iframe>
     `
@@ -2108,19 +1909,20 @@ function openPidModal(drawingNo) {
       <div class="empty-state">
         <div style="font-size:32px; margin-bottom:8px;">📐</div>
         <strong>${esc(p.drawing_no)}</strong> — ${esc(p.title)}<br/><br/>
-        Bản vẽ này chưa có link Google Drive trong cột <code>drive_url</code> của tab <code>PID_Drawings</code>.
+        Bản vẽ này chưa có đường dẫn file trong dữ liệu.
       </div>
     `;
-  openModal(`P&ID: ${p.drawing_no}`, bodyHtml, false);
+  openModal(`P&ID: ${p.drawing_no}`, bodyHtml);
 }
 
 /* =========================================================================
-   MODULE 4: SOP PROCEDURES & INTERACTIVE CHECKLIST
+   MODULE 3: SOP PROCEDURES & CHECKLIST
 ========================================================================= */
 function renderSops() {
-  const q = norm(document.getElementById("sopSearchInput").value);
+  const q = norm(getQuery());
   const cat = document.getElementById("sopCatFilter").value;
   const kks = document.getElementById("sopKksFilter").value;
+  const grid = document.getElementById("sopGrid");
 
   const list = appData.sops.filter(s => {
     if (cat !== "ALL" && s.category !== cat) return false;
@@ -2130,7 +1932,11 @@ function renderSops() {
     return hay.includes(q);
   });
 
-  const grid = document.getElementById("sopGrid");
+  document.getElementById("sopCount").textContent = `Hiển thị ${list.length} / ${appData.sops.length} quy trình`;
+  if (!appData.sops.length) {
+    grid.innerHTML = `<div class="empty-state">${isLoadingInitial ? "🔄 Đang tải danh sách SOP..." : "Chưa có dữ liệu quy trình SOP."}</div>`;
+    return;
+  }
   if (!list.length) {
     grid.innerHTML = `<div class="empty-state">Không tìm thấy quy trình phù hợp.</div>`;
     return;
@@ -2144,7 +1950,7 @@ function renderSops() {
           <span class="badge">${esc(s.kks_3)} • ${esc(s.sop_id)}</span>
           <span class="badge ${isEmergency ? "badge-danger" : "badge-warn"}">${esc(s.category || "Vận hành")}</span>
         </div>
-        <div class="card-en" style="margin-top:10px; font-size:16px;">${esc(s.title)}</div>
+        <div class="card-en" style="margin-top:10px; font-size:15.5px;">${esc(s.title)}</div>
         <div class="card-vi">${(s.steps || []).length} bước kiểm tra</div>
         ${s.note ? `<div class="card-note">⚠️ ${esc(s.note)}</div>` : ""}
         <div class="card-footer">
@@ -2177,7 +1983,7 @@ function openSopModal(sopId) {
     </div>
     ${s.note ? `<div class="card-note" style="margin-top:14px;">⚠️ <strong>Lưu ý an toàn:</strong> ${esc(s.note)}</div>` : ""}
   `;
-  openModal(`SOP: ${s.sop_id}`, html, false);
+  openModal(`SOP: ${s.sop_id}`, html);
 }
 
 function updateSopProgress() {
@@ -2202,11 +2008,12 @@ function resetSopChecklist() {
 }
 
 /* =========================================================================
-   MODULE 5: FIELD IMAGES
+   MODULE 4: FIELD IMAGES
 ========================================================================= */
 function renderImages() {
-  const q = norm(document.getElementById("imgSearchInput").value);
+  const q = norm(getQuery());
   const kks = document.getElementById("imgKksFilter").value;
+  const grid = document.getElementById("imgGrid");
 
   const list = appData.images.filter(im => {
     if (kks !== "ALL" && im.kks_3 !== kks) return false;
@@ -2215,7 +2022,11 @@ function renderImages() {
     return hay.includes(q);
   });
 
-  const grid = document.getElementById("imgGrid");
+  document.getElementById("imgCount").textContent = `Hiển thị ${list.length} / ${appData.images.length} hình ảnh`;
+  if (!appData.images.length) {
+    grid.innerHTML = `<div class="empty-state">${isLoadingInitial ? "🔄 Đang tải hình ảnh hiện trường..." : "Chưa có dữ liệu hình ảnh hiện trường."}</div>`;
+    return;
+  }
   if (!list.length) {
     grid.innerHTML = `<div class="empty-state">Không tìm thấy hình ảnh hiện trường phù hợp.</div>`;
     return;
@@ -2248,111 +2059,18 @@ function openImageModal(imgId) {
       <strong>${esc(im.title)}</strong>
       <div style="color:var(--text-muted); margin-top:4px;">📍 Vị trí: ${esc(im.location || "Chưa rõ")} • Hệ thống: <strong>${esc(im.kks_3)}</strong> ${im.tag ? "• Tag: <code>" + esc(im.tag) + "</code>" : ""}</div>
       ${im.note ? `<div class="card-note">💡 ${esc(im.note)}</div>` : ""}
-      ${im.drive_url ? `<div style="margin-top:12px;"><a class="btn btn-sm btn-primary" href="${esc(im.drive_url)}" target="_blank" rel="noopener">↗ Mở ảnh gốc trên Drive</a></div>` : ""}
+      ${im.drive_url ? `<div style="margin-top:12px;"><a class="btn btn-sm btn-primary" href="${esc(im.drive_url)}" target="_blank" rel="noopener">↗ Mở ảnh gốc</a></div>` : ""}
     </div>
   `;
-  openModal(im.tag ? `Ảnh hiện trường: ${im.tag}` : im.title, html, false);
+  openModal(im.tag ? `Ảnh hiện trường: ${im.tag}` : im.title, html);
 }
 
 /* =========================================================================
-   UNIVERSAL SEARCH DROPDOWN
+   MODAL & REFRESH ALL & BOOT
 ========================================================================= */
-const globalSearchEl = document.getElementById("globalSearch");
-const clearGlobalBtn = document.getElementById("clearGlobalSearch");
-const searchDropdown = document.getElementById("searchDropdown");
-
-function runUniversalSearch() {
-  const raw = globalSearchEl.value.trim();
-  clearGlobalBtn.classList.toggle("show", raw.length > 0);
-  if (!raw) {
-    searchDropdown.classList.remove("open");
-    return;
-  }
-
-  const terms = expandTerms(raw);
-  const nRaw = norm(raw);
-  const matchAny = (txt) => {
-    const h = norm(txt);
-    return terms.some(t => h.includes(t));
-  };
-
-  const syms = appData.symbols.filter(s => matchAny(`${s.code} ${s.english} ${s.vietnamese}`)).slice(0, 4);
-  const kksSys = appData.kksSystems.filter(k => matchAny(`${k.kks_3} ${k.english} ${k.vietnamese}`)).slice(0, 4);
-  const pids = appData.pids.filter(p => matchAny(`${p.drawing_no} ${p.kks_3} ${p.title} ${(p.major_tags || []).join(" ")}`)).slice(0, 4);
-  const sops = appData.sops.filter(s => matchAny(`${s.sop_id} ${s.kks_3} ${s.title}`)).slice(0, 4);
-  const imgs = appData.images.filter(i => matchAny(`${i.tag} ${i.kks_3} ${i.location} ${i.title}`)).slice(0, 4);
-
-  let html = "";
-  const upper = raw.toUpperCase().replace(/[\s\/-]+/g, "");
-  if (/^\d{1,2}[A-Z]{3}\d{2}[A-Z]{2}\d{3}/.test(upper)) {
-    html += `<div class="sd-group-title">Giải mã KKS tức thì</div>
-      <div class="sd-item" onclick="closeSearchDropdown(); fillKks('${esc(raw)}')">
-        <div class="sd-item-main"><div class="sd-item-title">🏷️ Giải mã ${esc(upper)}</div><div class="sd-item-sub">Mở bộ giải mã KKS &amp; xem tài liệu liên quan</div></div>
-      </div>`;
-  }
-
-  if (pids.length) {
-    html += `<div class="sd-group-title">Bản vẽ P&amp;ID</div>` + pids.map(p => `
-      <div class="sd-item" onclick="closeSearchDropdown(); openPidModal('${esc(p.drawing_no)}')">
-        <div class="sd-item-main"><div class="sd-item-title">📐 ${esc(p.drawing_no)}</div><div class="sd-item-sub">${esc(p.title)}</div></div>
-        <span class="badge">${esc(p.kks_3)}</span>
-      </div>`).join("");
-  }
-  if (sops.length) {
-    html += `<div class="sd-group-title">Quy trình SOP</div>` + sops.map(s => `
-      <div class="sd-item" onclick="closeSearchDropdown(); openSopModal('${esc(s.sop_id)}')">
-        <div class="sd-item-main"><div class="sd-item-title">📋 ${esc(s.title)}</div><div class="sd-item-sub">${esc(s.sop_id)} • ${esc(s.category)}</div></div>
-        <span class="badge">${esc(s.kks_3)}</span>
-      </div>`).join("");
-  }
-  if (imgs.length) {
-    html += `<div class="sd-group-title">Hình ảnh hiện trường</div>` + imgs.map(i => `
-      <div class="sd-item" onclick="closeSearchDropdown(); openImageModal('${esc(i.img_id)}')">
-        <div class="sd-item-main"><div class="sd-item-title">📷 ${esc(i.title)}</div><div class="sd-item-sub">${esc(i.tag)} • ${esc(i.location)}</div></div>
-      </div>`).join("");
-  }
-  if (kksSys.length) {
-    html += `<div class="sd-group-title">Hệ thống KKS</div>` + kksSys.map(k => `
-      <div class="sd-item" onclick="closeSearchDropdown(); fillKks('${esc(k.kks_3)}')">
-        <div class="sd-item-main"><div class="sd-item-title">🏷️ ${esc(k.kks_3)} — ${esc(k.vietnamese)}</div><div class="sd-item-sub">${esc(k.english)}</div></div>
-      </div>`).join("");
-  }
-  if (syms.length) {
-    html += `<div class="sd-group-title">Symbol &amp; Instrument</div>` + syms.map(s => `
-      <div class="sd-item" onclick="closeSearchDropdown(); switchView('symbols'); document.getElementById('symbolFilterInput').value='${esc(s.code)}'; renderSymbols();">
-        <div class="sd-item-main"><div class="sd-item-title">📘 ${esc(s.code)} — ${esc(s.vietnamese)}</div><div class="sd-item-sub">${esc(s.english)}</div></div>
-      </div>`).join("");
-  }
-
-  if (!html) {
-    html = `<div style="padding:14px; text-align:center; color:var(--text-muted); font-size:13px;">Không tìm thấy kết quả cho "<strong>${esc(raw)}</strong>".</div>`;
-  }
-  searchDropdown.innerHTML = html;
-  searchDropdown.classList.add("open");
-}
-
-function closeSearchDropdown() {
-  searchDropdown.classList.remove("open");
-}
-
-globalSearchEl.addEventListener("input", runUniversalSearch);
-globalSearchEl.addEventListener("focus", () => { if (globalSearchEl.value.trim()) runUniversalSearch(); });
-clearGlobalBtn.addEventListener("click", () => {
-  globalSearchEl.value = "";
-  clearGlobalBtn.classList.remove("show");
-  closeSearchDropdown();
-});
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".universal-search")) closeSearchDropdown();
-});
-
-/* =========================================================================
-   MODAL & SETTINGS
-========================================================================= */
-function openModal(title, bodyHtml, isSmall = false) {
+function openModal(title, bodyHtml) {
   document.getElementById("modalTitle").textContent = title;
   document.getElementById("modalBody").innerHTML = bodyHtml;
-  document.getElementById("modalBox").classList.toggle("modal-sm", isSmall);
   document.getElementById("modalBackdrop").classList.add("open");
 }
 
@@ -2364,51 +2082,8 @@ document.getElementById("modalBackdrop").addEventListener("click", (e) => {
   if (e.target.id === "modalBackdrop") closeModal();
 });
 
-function openSettingsModal() {
-  const curUrl = getApiUrl();
-  const html = `
-    <p style="margin-top:0; font-size:13.5px; color:var(--text-muted);">
-      Dán đường dẫn API (kết thúc bằng <code>/exec</code>) vào ô bên dưới để kết nối nguồn dữ liệu của nhà máy.
-    </p>
-    <label style="display:block; font-weight:700; font-size:13px; margin-bottom:6px;">Đường dẫn API dữ liệu:</label>
-    <input id="apiUrlInput" class="text-input" style="width:100%; font-size:13px;" value="${esc(curUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
-      <button class="btn btn-primary" type="button" onclick="saveApiUrl()">💾 Lưu &amp; Đồng bộ ngay</button>
-      <button class="btn" type="button" onclick="clearLocalCache()">🗑️ Xóa bộ nhớ đệm</button>
-    </div>
-    <div class="card-note" style="margin-top:16px;">
-      💡 <strong>Mẹo cho nhóm dùng chung:</strong> Khi đẩy lên GitHub Pages, bạn nên dán cố định link API vào biến <code>DEFAULT_API_URL</code> trong file <code>index.html</code> để mọi người mở web lên là có dữ liệu ngay, không cần cài tay.
-    </div>
-  `;
-  openModal("⚙️ Cài đặt kết nối dữ liệu", html, true);
-}
-
-function saveApiUrl() {
-  const val = document.getElementById("apiUrlInput").value.trim();
-  localStorage.setItem(STORAGE_KEYS.API_URL, val);
-  closeModal();
-  if (val) syncFromSheets(true, false);
-  else {
-    setSyncStatus("warn", "Dữ liệu mặc định", "Chưa kết nối nguồn dữ liệu");
-    showToast("Đã xóa link API.");
-  }
-}
-
-function clearLocalCache() {
-  localStorage.removeItem(STORAGE_KEYS.DATA_CACHE);
-  localStorage.removeItem(STORAGE_KEYS.SYNC_TIME);
-  appData = structuredClone(DEFAULT_DATA);
-  refreshAllViews();
-  setSyncStatus("warn", "Đã xóa cache", "Bấm Đồng bộ để tải lại dữ liệu");
-  showToast("Đã xóa bộ nhớ đệm cục bộ.");
-}
-
-/* =========================================================================
-   REFRESH ALL & INIT
-========================================================================= */
 function updateBadges() {
-  document.getElementById("badge-symbols").textContent = appData.symbols.length;
-  document.getElementById("badge-kks").textContent = appData.kksSystems.length;
+  document.getElementById("badge-lookup").textContent = appData.symbols.length;
   document.getElementById("badge-pids").textContent = appData.pids.length;
   document.getElementById("badge-sops").textContent = appData.sops.length;
   document.getElementById("badge-images").textContent = appData.images.length;
@@ -2418,24 +2093,16 @@ function refreshAllViews() {
   updateBadges();
   populateFilters();
   renderSymbolCategories();
-  renderSymbols();
   renderKksReference();
+  renderLiveDecoder();
+  renderSymbols();
   renderPids();
   renderSops();
   renderImages();
 }
 
 // Event bindings
-document.getElementById("syncBtn").addEventListener("click", () => syncFromSheets(true, false));
-document.getElementById("settingsBtn").addEventListener("click", openSettingsModal);
-document.getElementById("instDecodeInput").addEventListener("input", decodeInstrumentLive);
-document.getElementById("symbolFilterInput").addEventListener("input", renderSymbols);
-document.getElementById("kksInput").addEventListener("input", decodeKksLive);
-document.getElementById("kksClearBtn").addEventListener("click", () => {
-  document.getElementById("kksInput").value = "";
-  decodeKksLive();
-});
-document.getElementById("pidSearchInput").addEventListener("input", renderPids);
+document.getElementById("syncBtn").addEventListener("click", () => syncData(true, false));
 document.getElementById("pidUnitFilter").addEventListener("change", renderPids);
 document.getElementById("pidKksFilter").addEventListener("change", renderPids);
 document.getElementById("pidPinnedToggle").addEventListener("click", (e) => {
@@ -2443,10 +2110,8 @@ document.getElementById("pidPinnedToggle").addEventListener("click", (e) => {
   e.currentTarget.classList.toggle("btn-pinned", onlyPinnedPids);
   renderPids();
 });
-document.getElementById("sopSearchInput").addEventListener("input", renderSops);
 document.getElementById("sopCatFilter").addEventListener("change", renderSops);
 document.getElementById("sopKksFilter").addEventListener("change", renderSops);
-document.getElementById("imgSearchInput").addEventListener("input", renderImages);
 document.getElementById("imgKksFilter").addEventListener("change", renderImages);
 
 // Boot
@@ -2454,16 +2119,12 @@ applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "light");
 const hasCache = loadCachedData();
 refreshAllViews();
 
-// Tự động đồng bộ nền nếu đã có API URL và cache cũ hơn 15 phút
-if (getApiUrl()) {
-  const lastSync = localStorage.getItem(STORAGE_KEYS.SYNC_TIME);
-  const ageMin = lastSync ? (Date.now() - new Date(lastSync).getTime()) / 60000 : 999;
-  if (!hasCache || ageMin > 15) {
-    syncFromSheets(false, true);
-  }
+// Tự động đồng bộ khi lần đầu mở hoặc cache cũ hơn 15 phút
+const lastSync = localStorage.getItem(STORAGE_KEYS.SYNC_TIME);
+const ageMin = lastSync ? (Date.now() - new Date(lastSync).getTime()) / 60000 : 999;
+if (!hasCache || ageMin > 15) {
+  syncData(false, hasCache);
 }
-
-// Không dùng Service Worker — quản lý cache dữ liệu qua localStorage + kiểm tra APP_VERSION
 </script>
 </body>
 </html>

@@ -846,13 +846,13 @@
         <div class="section-header">
           <div>
             <h1>Quy trình vận hành &amp; Xử lý sự cố (SOP)</h1>
-            <p>Chọn quy trình để mở chế độ Checklist kiểm tra từng bước ngoài hiện trường.</p>
+            <p>Lọc theo phân loại hoặc quy trình đã ghim. Bấm Xem quy trình để mở tài liệu.</p>
           </div>
         </div>
 
         <div class="filter-bar">
           <select id="sopCatFilter" class="select-input"><option value="ALL">Tất cả phân loại</option></select>
-          <select id="sopKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống</option></select>
+          <button id="sopPinnedToggle" class="btn" type="button">⭐ Đã ghim</button>
         </div>
 
         <div class="count-line"><span id="sopCount"></span></div>
@@ -911,6 +911,7 @@ const STORAGE_KEYS = {
   DATA_CACHE: "plant_portal_data_cache_v3",
   SYNC_TIME: "plant_portal_sync_time_v3",
   PINNED_PIDS: "plant_portal_pinned_pids_v1",
+  PINNED_SOPS: "plant_portal_pinned_sops_v1",
   THEME: "plant_portal_theme_v1"
 };
 
@@ -922,6 +923,8 @@ let isLoadingInitial = false;
 let activeView = "lookup";
 let onlyPinnedPids = false;
 let pinnedPids = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PINNED_PIDS) || "[]"));
+let onlyPinnedSops = false;
+let pinnedSops = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PINNED_SOPS) || "[]"));
 
 /* =========================================================================
    QUY CHUẨN GIẢI MÃ TĨNH (MỤC 18–19 NMNĐ QUẢNG TRẠCH I)
@@ -1640,12 +1643,10 @@ function populateFilters() {
 
   const pidKks = [...new Set(appData.pids.map(p => p.kks_3).filter(Boolean))].sort();
   const sopCats = [...new Set(appData.sops.map(s => s.category).filter(Boolean))].sort();
-  const sopKks = [...new Set(appData.sops.map(s => s.kks_3).filter(Boolean))].sort();
   const imgKks = [...new Set(appData.images.map(i => i.kks_3).filter(Boolean))].sort();
 
   fillSelect("pidKksFilter", "Tất cả hệ thống", pidKks, getKksLabel);
   fillSelect("sopCatFilter", "Tất cả phân loại", sopCats);
-  fillSelect("sopKksFilter", "Tất cả hệ thống", sopKks, getKksLabel);
   fillSelect("imgKksFilter", "Tất cả hệ thống", imgKks, getKksLabel);
 }
 
@@ -1730,15 +1731,22 @@ function openPidModal(drawingNo) {
 /* =========================================================================
    MODULE 3: SOP PROCEDURES & CHECKLIST
 ========================================================================= */
+function togglePinSop(sopId) {
+  if (pinnedSops.has(sopId)) pinnedSops.delete(sopId);
+  else pinnedSops.add(sopId);
+  localStorage.setItem(STORAGE_KEYS.PINNED_SOPS, JSON.stringify([...pinnedSops]));
+  renderSops();
+  showToast(pinnedSops.has(sopId) ? `⭐ Đã ghim quy trình ${sopId}` : `Đã bỏ ghim ${sopId}`);
+}
+
 function renderSops() {
   const q = norm(getQuery());
   const cat = document.getElementById("sopCatFilter").value;
-  const kks = document.getElementById("sopKksFilter").value;
   const grid = document.getElementById("sopGrid");
 
   const list = appData.sops.filter(s => {
+    if (onlyPinnedSops && !pinnedSops.has(s.sop_id)) return false;
     if (cat !== "ALL" && s.category !== cat) return false;
-    if (kks !== "ALL" && s.kks_3 !== kks) return false;
     if (!q) return true;
     const hay = norm(`${s.sop_id} ${s.kks_3} ${s.category} ${s.title} ${(s.steps || []).join(" ")} ${s.note || ""}`);
     return hay.includes(q);
@@ -1768,6 +1776,7 @@ function renderSops() {
         <div class="card-footer">
           ${s.drive_url ? `<button class="btn btn-sm btn-primary" onclick="openSopFileModal('${esc(s.sop_id)}')">📄 Xem quy trình</button>` : ""}
           ${(s.steps || []).length ? `<button class="btn btn-sm ${s.drive_url ? "" : "btn-primary"}" onclick="openSopModal('${esc(s.sop_id)}')">📋 Mở Checklist</button>` : ""}
+          <button class="btn btn-sm ${pinnedSops.has(s.sop_id) ? "btn-pinned" : ""}" onclick="togglePinSop('${esc(s.sop_id)}')">${pinnedSops.has(s.sop_id) ? "⭐ Đã ghim" : "☆ Ghim"}</button>
         </div>
       </article>
     `;
@@ -1936,7 +1945,11 @@ document.getElementById("pidPinnedToggle").addEventListener("click", (e) => {
   renderPids();
 });
 document.getElementById("sopCatFilter").addEventListener("change", renderSops);
-document.getElementById("sopKksFilter").addEventListener("change", renderSops);
+document.getElementById("sopPinnedToggle").addEventListener("click", (e) => {
+  onlyPinnedSops = !onlyPinnedSops;
+  e.currentTarget.classList.toggle("btn-pinned", onlyPinnedSops);
+  renderSops();
+});
 document.getElementById("imgKksFilter").addEventListener("change", renderImages);
 
 // Boot

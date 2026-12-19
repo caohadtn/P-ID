@@ -269,7 +269,7 @@
       margin: 0 auto;
     }
 
-    .update-bar, .quick-jump-bar {
+    .quick-jump-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -284,13 +284,12 @@
       font-size: 13.5px;
       font-weight: 700;
     }
-    [data-theme="dark"] .update-bar,
     [data-theme="dark"] .quick-jump-bar {
       background: rgba(59, 130, 246, 0.16);
       border-color: rgba(59, 130, 246, 0.35);
       color: #93c5fd;
     }
-    .update-bar.show, .quick-jump-bar.show { display: flex; }
+    .quick-jump-bar.show { display: flex; }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -793,11 +792,6 @@
 
     <!-- ================= MAIN CONTENT ================= -->
     <main class="main-content">
-      <div id="updateBar" class="update-bar">
-        <span>Đã có phiên bản web mới. Bấm Tải lại để cập nhật.</span>
-        <button class="btn btn-sm btn-primary" type="button" onclick="location.reload()">Tải lại</button>
-      </div>
-
       <div id="quickJumpBar" class="quick-jump-bar"></div>
 
       <!-- VIEW 1: TRA CỨU (SYMBOL + GIẢI MÃ INSTRUMENT + KKS) -->
@@ -834,12 +828,11 @@
         <div class="section-header">
           <div>
             <h1>Kho sơ đồ P&amp;ID</h1>
-            <p>Lọc theo tổ máy, hệ thống KKS hoặc bản vẽ đã ghim. Bấm vào Tag thiết bị để giải mã KKS ngay.</p>
+            <p>Lọc theo hệ thống KKS hoặc bản vẽ đã ghim. Bấm vào Tag thiết bị để giải mã KKS ngay.</p>
           </div>
         </div>
 
         <div class="filter-bar">
-          <select id="pidUnitFilter" class="select-input"><option value="ALL">Tất cả tổ máy</option></select>
           <select id="pidKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống</option></select>
           <button id="pidPinnedToggle" class="btn" type="button">⭐ Đã ghim</button>
         </div>
@@ -912,7 +905,6 @@
 /* =========================================================================
    CẤU HÌNH PHIÊN BẢN & KẾT NỐI DỮ LIỆU
 ========================================================================= */
-const APP_VERSION = "2026.12.19.2";
 const API_URL = "https://script.google.com/macros/s/AKfycbwZaDXAWWLQj9WnjE2UnYB_8OaHXOn15gJkFefwVok534DhH-KNenxI-A-z47I4BzFj/exec";
 
 const STORAGE_KEYS = {
@@ -1199,10 +1191,6 @@ async function syncData(forceRefresh = false, silent = false) {
     const res = await fetch(fetchUrl, { method: "GET" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const json = await res.json();
-
-    if (json.appVersion && json.appVersion !== APP_VERSION) {
-      document.getElementById("updateBar").classList.add("show");
-    }
 
     appData = normalizeRemoteData(json);
     isLoadingInitial = false;
@@ -1650,13 +1638,11 @@ function populateFilters() {
     if (items.includes(prev)) sel.value = prev;
   };
 
-  const pidUnits = [...new Set(appData.pids.map(p => p.unit).filter(Boolean))].sort();
   const pidKks = [...new Set(appData.pids.map(p => p.kks_3).filter(Boolean))].sort();
   const sopCats = [...new Set(appData.sops.map(s => s.category).filter(Boolean))].sort();
   const sopKks = [...new Set(appData.sops.map(s => s.kks_3).filter(Boolean))].sort();
   const imgKks = [...new Set(appData.images.map(i => i.kks_3).filter(Boolean))].sort();
 
-  fillSelect("pidUnitFilter", "Tất cả tổ máy", pidUnits);
   fillSelect("pidKksFilter", "Tất cả hệ thống", pidKks, getKksLabel);
   fillSelect("sopCatFilter", "Tất cả phân loại", sopCats);
   fillSelect("sopKksFilter", "Tất cả hệ thống", sopKks, getKksLabel);
@@ -1676,13 +1662,11 @@ function togglePinPid(drawingNo) {
 
 function renderPids() {
   const q = norm(getQuery());
-  const unit = document.getElementById("pidUnitFilter").value;
   const kks = document.getElementById("pidKksFilter").value;
   const grid = document.getElementById("pidGrid");
 
   const list = appData.pids.filter(p => {
     if (onlyPinnedPids && !pinnedPids.has(p.drawing_no)) return false;
-    if (unit !== "ALL" && p.unit !== unit) return false;
     if (kks !== "ALL" && p.kks_3 !== kks) return false;
     if (!q) return true;
     const hay = norm(`${p.drawing_no} ${p.unit} ${p.kks_3} ${p.title} ${(p.major_tags || []).join(" ")}`);
@@ -1705,7 +1689,7 @@ function renderPids() {
     return `
       <article class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <span class="badge">${esc(p.unit || "Plant")} • ${esc(p.kks_3)}</span>
+          <span class="badge">${esc(p.kks_3 || "P&ID")}</span>
           <span class="badge badge-ok">${esc(p.rev || "As-Built")}</span>
         </div>
         <div class="card-code" style="font-size:19px; margin-top:10px;">${esc(p.drawing_no)}</div>
@@ -1929,7 +1913,6 @@ function refreshAllViews() {
 
 // Event bindings
 document.getElementById("syncBtn").addEventListener("click", () => syncData(true, false));
-document.getElementById("pidUnitFilter").addEventListener("change", renderPids);
 document.getElementById("pidKksFilter").addEventListener("change", renderPids);
 document.getElementById("pidPinnedToggle").addEventListener("click", (e) => {
   onlyPinnedPids = !onlyPinnedPids;

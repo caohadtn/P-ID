@@ -1669,7 +1669,7 @@ function renderPids() {
     if (onlyPinnedPids && !pinnedPids.has(p.drawing_no)) return false;
     if (kks !== "ALL" && p.kks_3 !== kks) return false;
     if (!q) return true;
-    const hay = norm(`${p.drawing_no} ${p.unit} ${p.kks_3} ${p.title} ${(p.major_tags || []).join(" ")}`);
+    const hay = norm(`${p.drawing_no} ${p.unit} ${p.kks_3} ${p.title} ${p.vietnamese || ""} ${(p.major_tags || []).join(" ")}`);
     return hay.includes(q);
   });
 
@@ -1692,8 +1692,9 @@ function renderPids() {
           <span class="badge">${esc(p.kks_3 || "P&ID")}</span>
           <span class="badge badge-ok">${esc(p.rev || "As-Built")}</span>
         </div>
-        <div class="card-code" style="font-size:19px; margin-top:10px;">${esc(p.drawing_no)}</div>
-        <div class="card-en" style="font-weight:600;">${esc(p.title)}</div>
+        <div class="card-code" style="font-size:19px; margin-top:10px;">${highlight(p.drawing_no, getQuery())}</div>
+        <div class="card-en">${highlight(p.title, getQuery())}</div>
+        ${p.vietnamese ? `<div class="card-vi">${highlight(p.vietnamese, getQuery())}</div>` : ""}
         ${tags.length ? `<div style="margin-top:10px;">${tags.map(t => `<span class="tag-chip" onclick="fillKks('${esc(t)}')">${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="card-footer">
           <button class="btn btn-sm btn-primary" onclick="openPidModal('${esc(p.drawing_no)}')">📐 Xem bản vẽ</button>
@@ -1761,15 +1762,30 @@ function renderSops() {
           <span class="badge">${esc(s.kks_3)} • ${esc(s.sop_id)}</span>
           <span class="badge ${isEmergency ? "badge-danger" : "badge-warn"}">${esc(s.category || "Vận hành")}</span>
         </div>
-        <div class="card-en" style="margin-top:10px; font-size:15.5px;">${esc(s.title)}</div>
-        <div class="card-vi">${(s.steps || []).length} bước kiểm tra</div>
+        <div class="card-en" style="margin-top:10px; font-size:15.5px;">${highlight(s.title, getQuery())}</div>
+        ${(s.steps || []).length ? `<div class="card-vi">${s.steps.length} bước kiểm tra</div>` : ""}
         ${s.note ? `<div class="card-note">⚠️ ${esc(s.note)}</div>` : ""}
         <div class="card-footer">
-          <button class="btn btn-sm btn-primary" onclick="openSopModal('${esc(s.sop_id)}')">📋 Mở Checklist</button>
+          ${s.drive_url ? `<button class="btn btn-sm btn-primary" onclick="openSopFileModal('${esc(s.sop_id)}')">📄 Xem quy trình</button>` : ""}
+          ${(s.steps || []).length ? `<button class="btn btn-sm ${s.drive_url ? "" : "btn-primary"}" onclick="openSopModal('${esc(s.sop_id)}')">📋 Mở Checklist</button>` : ""}
         </div>
       </article>
     `;
   }).join("");
+}
+
+function openSopFileModal(sopId) {
+  const s = appData.sops.find(x => x.sop_id === sopId);
+  if (!s || !s.drive_url) return;
+  const previewUrl = toDrivePreviewUrl(s.drive_url);
+  const bodyHtml = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <div><strong>${esc(s.title)}</strong> <span class="badge badge-warn">${esc(s.category || "")}</span></div>
+      <a class="btn btn-sm btn-primary" href="${esc(s.drive_url)}" target="_blank" rel="noopener">↗ Mở toàn màn hình</a>
+    </div>
+    <iframe class="pdf-frame" src="${esc(previewUrl)}" allow="autoplay"></iframe>
+  `;
+  openModal(`SOP: ${s.sop_id}`, bodyHtml);
 }
 
 function openSopModal(sopId) {

@@ -937,6 +937,9 @@
       <button id="themeBtn" class="icon-btn" type="button" title="Chế độ Sáng / Tối">
         🌙
       </button>
+      <button id="pinsBtn" class="icon-btn" type="button" title="Đã ghim">
+  ⭐ <span class="btn-label" id="pinsCount">0</span>
+      </button>
     </div>
   </header>
 
@@ -1010,7 +1013,6 @@
 
         <div class="filter-bar">
           <select id="pidKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống</option></select>
-          <button id="pidPinnedToggle" class="btn" type="button">⭐ Đã ghim</button>
         </div>
 
         <div class="count-line"><span id="pidCount"></span></div>
@@ -1028,7 +1030,6 @@
 
         <div class="filter-bar">
           <select id="sopCatFilter" class="select-input"><option value="ALL">Tất cả phân loại</option></select>
-          <button id="sopPinnedToggle" class="btn" type="button">⭐ Đã ghim</button>
         </div>
 
         <div class="count-line"><span id="sopCount"></span></div>
@@ -1051,6 +1052,15 @@
         <div class="count-line"><span id="imgCount"></span></div>
         <div id="imgGrid" class="grid"></div>
       </section>
+      <section id="view-pins" class="view">
+      <div class="section-header">
+    <div>
+      <h1>Mục đã ghim</h1>
+      <p>Tổng hợp P&amp;ID và SOP đã ghim để mở nhanh ngoài hiện trường.</p>
+    </div>
+  </div>
+  <div id="pinsContent"></div>
+</section>
     </main>
   </div>
 

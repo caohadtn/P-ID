@@ -621,7 +621,7 @@
       border-radius: 10px;
       background: #fff;
     }
-        .modal-backdrop.is-fullscreen { padding: 0; }
+    .modal-backdrop.is-fullscreen { padding: 0; }
     .modal-backdrop.is-fullscreen .modal {
       max-width: 100vw;
       max-height: 100dvh;
@@ -1761,7 +1761,7 @@ function openPidModal(drawingNo) {
     ? `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <div><strong>${esc(p.title)}</strong> <span class="badge badge-ok">${esc(p.rev || "")}</span></div>
-          <button class="btn btn-sm btn-primary" type="button" onclick="toggleModalFullscreen(this)">⛶ Toàn màn hình</button>
+        <button class="btn btn-sm btn-primary" type="button" onclick="toggleModalFullscreen(this)">⛶ Toàn màn hình</button>
       </div>
       <iframe class="pdf-frame" src="${esc(previewUrl)}" allow="autoplay"></iframe>
     `
@@ -1814,7 +1814,8 @@ function renderSops() {
   }
 
   grid.innerHTML = list.map(s => {
-        const isPinned = pinnedSops.has(s.sop_id);
+    const isEmergency = norm(s.category).includes("su co") || norm(s.category).includes("khan");
+    const isPinned = pinnedSops.has(s.sop_id);
     return `
       <article class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -1843,7 +1844,7 @@ function openSopFileModal(sopId) {
   const bodyHtml = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
       <div><strong>${esc(s.title)}</strong> <span class="badge badge-warn">${esc(s.category || "")}</span></div>
-      <a class="btn btn-sm btn-primary" href="${esc(s.drive_url)}" target="_blank" rel="noopener">↗ Mở toàn màn hình</a>
+      <button class="btn btn-sm btn-primary" type="button" onclick="toggleModalFullscreen(this)">⛶ Toàn màn hình</button>
     </div>
     <iframe class="pdf-frame" src="${esc(previewUrl)}" allow="autoplay"></iframe>
   `;
@@ -1858,7 +1859,7 @@ function openSopModal(sopId) {
   const html = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <div><span class="badge">${esc(s.kks_3)}</span> <strong>${esc(s.title)}</strong></div>
-      <button class="btn btn-sm btn-primary" type="button" onclick="toggleModalFullscreen(this)">⛶ Toàn màn hình</button>
+      <button class="btn btn-sm" type="button" onclick="resetSopChecklist()">↺ Làm mới tích</button>
     </div>
     <div id="sopProgressText" style="font-size:13px; color:var(--text-muted); margin-top:10px;">Hoàn thành: 0 / ${steps.length} bước</div>
     <div class="progress-wrap"><div id="sopProgressBar" class="progress-bar"></div></div>

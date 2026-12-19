@@ -649,6 +649,72 @@
       z-index: 15;
       pointer-events: auto;
     }
+    .pdfjs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 13px;
+    }
+    .pdfjs-bar input {
+      width: 58px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+    }
+    .pdfjs-bar button {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pdfjs-pages {
+      flex: 1;
+      overflow: auto;
+      background: #334155;
+      padding: 10px 6px;
+      text-align: center;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pdfjs-page-wrap {
+      position: relative;
+      display: inline-block;
+      margin: 0 auto 10px;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .pdfjs-page-wrap canvas {
+      display: block;
+    }
+    .pdfjs-link-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .pdfjs-link-layer a {
+      position: absolute;
+      display: block;
+      cursor: pointer;
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 2px;
+    }
+    .pdfjs-link-layer a:active {
+      background: rgba(59, 130, 246, 0.28);
+    }
+    .modal-backdrop.is-fullscreen .pdfjs-bar {
+      padding-left: 108px;
+    }
     .fs-exit-btn {
       display: none;
       position: fixed;
@@ -856,6 +922,7 @@
       .toast { bottom: calc(var(--bottom-nav-h) + 12px); right: 12px; left: 12px; text-align: center; }
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
 
@@ -1926,21 +1993,160 @@ function renderSops() {
   }).join("");
 }
 
+let activePdfDoc = null;
+let activePdfScale = 1.15;
+
 function openSopFileModal(sopId) {
   const s = appData.sops.find(x => x.sop_id === sopId);
   if (!s || !s.drive_url) return;
-  const previewUrl = toDrivePreviewUrl(s.drive_url);
   const bodyHtml = `
     <div class="pdf-toolbar">
       <div><strong>${esc(s.title)}</strong> <span class="badge badge-warn">${esc(s.category || "")}</span></div>
       <button class="btn btn-sm btn-primary" type="button" onclick="toggleModalFullscreen()">⛶ Toàn màn hình</button>
     </div>
-    <div class="pdf-frame-wrap">
-      <div class="drive-popout-shield" aria-hidden="true"></div>
-      <iframe class="pdf-frame" src="${esc(previewUrl)}" allow="autoplay"></iframe>
+    <div id="sopPdfWrap" class="pdf-frame-wrap" style="display:flex; flex-direction:column;">
+      <div class="empty-state" style="margin:auto; background:transparent; border:none; color:#e2e8f0;">
+        🔄 Đang tải quy trình PDF...
+      </div>
     </div>
   `;
   openModal(`SOP: ${s.sop_id}`, bodyHtml);
+  loadSopWithPdfJs(s.drive_url);
+}
+
+function fallbackSopToDrive(driveUrl) {
+  const wrap = document.getElementById("sopPdfWrap");
+  if (!wrap) return;
+  const previewUrl = toDrivePreviewUrl(driveUrl);
+  wrap.innerHTML = `
+    <div class="drive-popout-shield" aria-hidden="true"></div>
+    <iframe class="pdf-frame" src="${esc(previewUrl)}" allow="autoplay"></iframe>
+  `;
+}
+
+async function loadSopWithPdfJs(driveUrl) {
+  const fileId = extractDriveId(driveUrl);
+  if (!fileId || typeof pdfjsLib === "undefined") {
+    fallbackSopToDrive(driveUrl);
+    return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  try {
+    const sep = API_URL.includes("?") ? "&" : "?";
+    const res = await fetch(`${API_URL}${sep}action=pdf&id=${encodeURIComponent(fileId)}`);
+    const json = await res.json();
+    if (!json.ok || !json.base64) {
+      fallbackSopToDrive(driveUrl);
+      return;
+    }
+
+    const bin = atob(json.base64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+    activePdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
+    activePdfScale = window.innerWidth < 600 ? 1.0 : 1.25;
+
+    const wrap = document.getElementById("sopPdfWrap");
+    if (!wrap) return;
+    wrap.innerHTML = `
+      <div class="pdfjs-bar">
+        <span>Trang</span>
+        <input id="pdfPageInput" type="number" min="1" max="${activePdfDoc.numPages}" value="1" onkeydown="if(event.key==='Enter') jumpPdfPage()" />
+        <span>/ ${activePdfDoc.numPages}</span>
+        <button type="button" onclick="jumpPdfPage()">Đi tới</button>
+        <div style="margin-left:auto; display:flex; gap:4px;">
+          <button type="button" onclick="changePdfZoom(-0.2)">−</button>
+          <button type="button" onclick="changePdfZoom(0.2)">+</button>
+        </div>
+      </div>
+      <div id="pdfjsPages" class="pdfjs-pages"></div>
+    `;
+    await renderAllPdfPages();
+  } catch (err) {
+    console.error("PDF.js error:", err);
+    fallbackSopToDrive(driveUrl);
+  }
+}
+
+async function renderAllPdfPages() {
+  const container = document.getElementById("pdfjsPages");
+  if (!container || !activePdfDoc) return;
+  container.innerHTML = "";
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const maxW = Math.max(container.clientWidth - 16, 280);
+
+  for (let num = 1; num <= activePdfDoc.numPages; num++) {
+    const page = await activePdfDoc.getPage(num);
+    const baseVp = page.getViewport({ scale: 1 });
+    const fitScale = (maxW / baseVp.width) * activePdfScale;
+    const viewport = page.getViewport({ scale: fitScale });
+
+    const pageWrap = document.createElement("div");
+    pageWrap.className = "pdfjs-page-wrap";
+    pageWrap.id = "pdf-page-" + num;
+    pageWrap.style.width = viewport.width + "px";
+    pageWrap.style.height = viewport.height + "px";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(viewport.width * dpr);
+    canvas.height = Math.floor(viewport.height * dpr);
+    canvas.style.width = viewport.width + "px";
+    canvas.style.height = viewport.height + "px";
+    pageWrap.appendChild(canvas);
+
+    const linkLayer = document.createElement("div");
+    linkLayer.className = "pdfjs-link-layer";
+    pageWrap.appendChild(linkLayer);
+    container.appendChild(pageWrap);
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+
+    const annots = await page.getAnnotations();
+    annots.forEach(a => {
+      if (a.subtype !== "Link" || !a.dest) return;
+      const rect = viewport.convertToViewportRectangle(a.rect);
+      const x1 = Math.min(rect[0], rect[2]);
+      const y1 = Math.min(rect[1], rect[3]);
+      const w = Math.abs(rect[2] - rect[0]);
+      const h = Math.abs(rect[3] - rect[1]);
+      const link = document.createElement("a");
+      link.style.left = x1 + "px";
+      link.style.top = y1 + "px";
+      link.style.width = w + "px";
+      link.style.height = h + "px";
+      link.onclick = async (e) => {
+        e.preventDefault();
+        try {
+          const dest = typeof a.dest === "string" ? await activePdfDoc.getDestination(a.dest) : a.dest;
+          if (dest && dest[0]) {
+            const pageIndex = await activePdfDoc.getPageIndex(dest[0]);
+            jumpPdfPage(pageIndex + 1);
+          }
+        } catch {}
+      };
+      linkLayer.appendChild(link);
+    });
+  }
+}
+
+function jumpPdfPage(pageNum) {
+  const input = document.getElementById("pdfPageInput");
+  const targetNum = pageNum || parseInt(input?.value || "1", 10);
+  if (!activePdfDoc || isNaN(targetNum)) return;
+  const clamped = Math.max(1, Math.min(activePdfDoc.numPages, targetNum));
+  if (input) input.value = clamped;
+  const el = document.getElementById("pdf-page-" + clamped);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function changePdfZoom(delta) {
+  activePdfScale = Math.max(0.6, Math.min(2.5, +(activePdfScale + delta).toFixed(2)));
+  renderAllPdfPages();
 }
 
 function openSopModal(sopId) {
@@ -2058,6 +2264,7 @@ function openModal(title, bodyHtml) {
 
 function closeModal() {
   document.getElementById("modalBackdrop").classList.remove("open", "is-fullscreen");
+  activePdfDoc = null;
 }
 
 function toggleModalFullscreen() {

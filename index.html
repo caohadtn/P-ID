@@ -1764,7 +1764,11 @@ function populateFilters() {
     if (items.includes(prev)) sel.value = prev;
   };
 
-  const pidKks = [...new Set(appData.pids.map(p => p.kks_3).filter(Boolean))].sort();
+  const pidKks = [...new Set(appData.pids.map(p => p.kks_3).filter(Boolean))].sort((a, b) => {
+    const aBottom = /^cw discharge/i.test(a) ? 1 : 0;
+    const bBottom = /^cw discharge/i.test(b) ? 1 : 0;
+    return aBottom - bBottom || a.localeCompare(b, "vi");
+  });
   const sopCats = [...new Set(appData.sops.map(s => s.category).filter(Boolean))].sort();
   const imgKks = [...new Set(appData.images.map(i => i.kks_3).filter(Boolean))].sort();
 

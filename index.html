@@ -649,53 +649,43 @@
       z-index: 15;
       pointer-events: auto;
     }
-    .pdfjs-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 8px 10px;
-      background: #1e293b;
-      color: #f8fafc;
-      font-size: 13px;
-    }
-    .pdfjs-bar input {
-      width: 58px;
-      padding: 4px 6px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-size: 14px;
-      text-align: center;
-    }
-    .pdfjs-bar button {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #334155;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
     .pdfjs-pages {
       flex: 1;
+      width: 100%;
+      height: 100%;
       overflow: auto;
-      background: #334155;
-      padding: 10px 6px;
-      text-align: center;
+      background: #202124;
+      padding: 0;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+    .pdfjs-stage {
+      width: max-content;
+      min-width: 100%;
+      padding: max(8px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+      transform-origin: 0 0;
+      will-change: transform;
     }
     .pdfjs-page-wrap {
       position: relative;
-      display: inline-block;
-      margin: 0 auto 10px;
+      display: block;
+      margin: 0 auto 8px;
       background: #fff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
     .pdfjs-page-wrap canvas {
       display: block;
+    }
+    .pdfjs-page-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 13px;
+      background: #f8fafc;
+      pointer-events: none;
     }
     .pdfjs-link-layer {
       position: absolute;
@@ -706,14 +696,11 @@
       position: absolute;
       display: block;
       cursor: pointer;
-      background: rgba(59, 130, 246, 0.08);
+      background: rgba(59, 130, 246, 0.06);
       border-radius: 2px;
     }
     .pdfjs-link-layer a:active {
       background: rgba(59, 130, 246, 0.28);
-    }
-    .modal-backdrop.is-fullscreen .pdfjs-bar {
-      padding-left: 108px;
     }
     .fs-exit-btn {
       display: none;
@@ -1079,7 +1066,7 @@
 
   <!-- ================= MODAL: PDF / SOP / IMAGE ================= -->
   <div id="modalBackdrop" class="modal-backdrop">
-    <button class="fs-exit-btn" type="button" onclick="toggleModalFullscreen()">✕ Thu nhỏ</button>
+    <button class="fs-exit-btn" type="button" onclick="closeModal()">✕ Đóng</button>
     <div id="modalBox" class="modal">
       <div class="modal-header">
         <h3 id="modalTitle">Chi tiết</h3>
@@ -1909,26 +1896,17 @@ function renderPids() {
 function openPidModal(drawingNo) {
   const p = appData.pids.find(x => x.drawing_no === drawingNo);
   if (!p) return;
-  const previewUrl = toDrivePreviewUrl(p.drive_url);
-  const bodyHtml = p.drive_url
-    ? `
-      <div class="pdf-toolbar">
-        <div><strong>${esc(p.title)}</strong> <span class="badge badge-ok">${esc(p.rev || "")}</span></div>
-        <button class="btn btn-sm btn-primary" type="button" onclick="toggleModalFullscreen()">⛶ Toàn màn hình</button>
-      </div>
-      <div class="pdf-frame-wrap">
-        <div class="drive-popout-shield" aria-hidden="true"></div>
-        <iframe class="pdf-frame" src="${esc(previewUrl)}" allow="autoplay"></iframe>
-      </div>
-    `
-    : `
+  if (!p.drive_url) {
+    openModal(`P&ID: ${p.drawing_no}`, `
       <div class="empty-state">
         <div style="font-size:32px; margin-bottom:8px;">📐</div>
         <strong>${esc(p.drawing_no)}</strong> — ${esc(p.title)}<br/><br/>
         Bản vẽ này chưa có đường dẫn file trong dữ liệu.
       </div>
-    `;
-  openModal(`P&ID: ${p.drawing_no}`, bodyHtml);
+    `);
+    return;
+  }
+  openPdfFullscreenModal(`P&ID: ${p.drawing_no}`, p.drive_url, 4.0);
 }
 
 /* =========================================================================
@@ -1994,28 +1972,50 @@ function renderSops() {
 }
 
 let activePdfDoc = null;
-let activePdfScale = 1.15;
+let activePdfScale = 1.0;
+let activePdfMaxScale = 3.0;
+let activePdfPagesMeta = [];
+let activePdfObserver = null;
+let activePdfRendered = new Set();
+let activePdfRendering = new Set();
+let pdfSessionId = 0;
 
 function openSopFileModal(sopId) {
   const s = appData.sops.find(x => x.sop_id === sopId);
   if (!s || !s.drive_url) return;
+  openPdfFullscreenModal(`SOP: ${s.sop_id}`, s.drive_url, 3.0);
+}
+
+function openPdfFullscreenModal(title, driveUrl, maxScale = 3.0) {
+  cleanupPdfViewer();
   const bodyHtml = `
-    <div class="pdf-toolbar">
-      <div><strong>${esc(s.title)}</strong> <span class="badge badge-warn">${esc(s.category || "")}</span></div>
-      <button class="btn btn-sm btn-primary" type="button" onclick="toggleModalFullscreen()">⛶ Toàn màn hình</button>
-    </div>
-    <div id="sopPdfWrap" class="pdf-frame-wrap" style="display:flex; flex-direction:column;">
+    <div id="pdfViewerWrap" class="pdf-frame-wrap" style="display:flex; flex-direction:column;">
       <div class="empty-state" style="margin:auto; background:transparent; border:none; color:#e2e8f0;">
-        🔄 Đang tải quy trình PDF...
+        🔄 Đang tải tài liệu PDF...
       </div>
     </div>
   `;
-  openModal(`SOP: ${s.sop_id}`, bodyHtml);
-  loadSopWithPdfJs(s.drive_url);
+  openModal(title, bodyHtml, true);
+  loadPdfWithPdfJs(driveUrl, maxScale);
 }
 
-function fallbackSopToDrive(driveUrl) {
-  const wrap = document.getElementById("sopPdfWrap");
+function cleanupPdfViewer() {
+  pdfSessionId++;
+  if (activePdfObserver) {
+    activePdfObserver.disconnect();
+    activePdfObserver = null;
+  }
+  activePdfRendered.clear();
+  activePdfRendering.clear();
+  activePdfPagesMeta = [];
+  if (activePdfDoc) {
+    try { activePdfDoc.destroy(); } catch {}
+    activePdfDoc = null;
+  }
+}
+
+function fallbackPdfToDrive(driveUrl) {
+  const wrap = document.getElementById("pdfViewerWrap");
   if (!wrap) return;
   const previewUrl = toDrivePreviewUrl(driveUrl);
   wrap.innerHTML = `
@@ -2024,10 +2024,11 @@ function fallbackSopToDrive(driveUrl) {
   `;
 }
 
-async function loadSopWithPdfJs(driveUrl) {
+async function loadPdfWithPdfJs(driveUrl, maxScale = 3.0) {
+  const mySession = pdfSessionId;
   const fileId = extractDriveId(driveUrl);
   if (!fileId || typeof pdfjsLib === "undefined") {
-    fallbackSopToDrive(driveUrl);
+    fallbackPdfToDrive(driveUrl);
     return;
   }
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -2035,9 +2036,11 @@ async function loadSopWithPdfJs(driveUrl) {
   try {
     const sep = API_URL.includes("?") ? "&" : "?";
     const res = await fetch(`${API_URL}${sep}action=pdf&id=${encodeURIComponent(fileId)}`);
+    if (mySession !== pdfSessionId) return;
     const json = await res.json();
+    if (mySession !== pdfSessionId) return;
     if (!json.ok || !json.base64) {
-      fallbackSopToDrive(driveUrl);
+      fallbackPdfToDrive(driveUrl);
       return;
     }
 
@@ -2045,68 +2048,143 @@ async function loadSopWithPdfJs(driveUrl) {
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
 
-    activePdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
-    activePdfScale = window.innerWidth < 600 ? 1.0 : 1.25;
+    const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+    if (mySession !== pdfSessionId) {
+      try { doc.destroy(); } catch {}
+      return;
+    }
 
-    const wrap = document.getElementById("sopPdfWrap");
-    if (!wrap) return;
-    wrap.innerHTML = `
-      <div class="pdfjs-bar">
-        <span>Trang</span>
-        <input id="pdfPageInput" type="number" min="1" max="${activePdfDoc.numPages}" value="1" onkeydown="if(event.key==='Enter') jumpPdfPage()" />
-        <span>/ ${activePdfDoc.numPages}</span>
-        <button type="button" onclick="jumpPdfPage()">Đi tới</button>
-        <div style="margin-left:auto; display:flex; gap:4px;">
-          <button type="button" onclick="changePdfZoom(-0.2)">−</button>
-          <button type="button" onclick="changePdfZoom(0.2)">+</button>
-        </div>
-      </div>
-      <div id="pdfjsPages" class="pdfjs-pages"></div>
-    `;
-    await renderAllPdfPages();
+    activePdfDoc = doc;
+    activePdfScale = 1.0;
+    activePdfMaxScale = maxScale;
+    activePdfPagesMeta = [];
+
+    for (let num = 1; num <= doc.numPages; num++) {
+      const page = await doc.getPage(num);
+      if (mySession !== pdfSessionId) return;
+      const vp = page.getViewport({ scale: 1 });
+      activePdfPagesMeta.push({ num, width: vp.width, height: vp.height });
+    }
+
+    const wrap = document.getElementById("pdfViewerWrap");
+    if (!wrap || mySession !== pdfSessionId) return;
+    wrap.innerHTML = `<div id="pdfjsPages" class="pdfjs-pages"><div id="pdfjsStage" class="pdfjs-stage"></div></div>`;
+
+    setupPdfPagesLayout();
+    attachPdfZoomGestures();
   } catch (err) {
     console.error("PDF.js error:", err);
-    fallbackSopToDrive(driveUrl);
+    if (mySession === pdfSessionId) fallbackPdfToDrive(driveUrl);
   }
 }
 
-async function renderAllPdfPages() {
+function getPdfPageDisplaySize(meta, containerWidth, zoomScale) {
+  const baseW = Math.max(containerWidth, 280);
+  const fitScale = (baseW / meta.width) * zoomScale;
+  return {
+    fitScale,
+    width: Math.round(meta.width * fitScale),
+    height: Math.round(meta.height * fitScale)
+  };
+}
+
+function setupPdfPagesLayout() {
   const container = document.getElementById("pdfjsPages");
-  if (!container || !activePdfDoc) return;
-  container.innerHTML = "";
+  const stage = document.getElementById("pdfjsStage");
+  if (!container || !stage || !activePdfDoc) return;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const maxW = Math.max(container.clientWidth - 16, 280);
+  if (activePdfObserver) {
+    activePdfObserver.disconnect();
+    activePdfObserver = null;
+  }
+  activePdfRendered.clear();
+  activePdfRendering.clear();
+  stage.innerHTML = "";
 
-  for (let num = 1; num <= activePdfDoc.numPages; num++) {
-    const page = await activePdfDoc.getPage(num);
-    const baseVp = page.getViewport({ scale: 1 });
-    const fitScale = (maxW / baseVp.width) * activePdfScale;
-    const viewport = page.getViewport({ scale: fitScale });
-
+  const cw = container.clientWidth;
+  activePdfPagesMeta.forEach(meta => {
+    const dim = getPdfPageDisplaySize(meta, cw, activePdfScale);
     const pageWrap = document.createElement("div");
     pageWrap.className = "pdfjs-page-wrap";
-    pageWrap.id = "pdf-page-" + num;
-    pageWrap.style.width = viewport.width + "px";
-    pageWrap.style.height = viewport.height + "px";
+    pageWrap.id = "pdf-page-" + meta.num;
+    pageWrap.dataset.pageNum = String(meta.num);
+    pageWrap.style.width = dim.width + "px";
+    pageWrap.style.height = dim.height + "px";
+    pageWrap.innerHTML = `<div class="pdfjs-page-placeholder">Trang ${meta.num} / ${activePdfDoc.numPages}</div>`;
+    stage.appendChild(pageWrap);
+  });
+
+  activePdfObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const pageNum = parseInt(entry.target.dataset.pageNum, 10);
+      if (entry.isIntersecting) {
+        renderSinglePdfPage(pageNum);
+      }
+    });
+  }, {
+    root: container,
+    rootMargin: "600px 0px"
+  });
+
+  stage.querySelectorAll(".pdfjs-page-wrap").forEach(el => activePdfObserver.observe(el));
+}
+
+function trimDistantPdfCanvases(currentNum) {
+  if (activePdfRendered.size <= 10) return;
+  const sorted = [...activePdfRendered].sort((a, b) => Math.abs(b - currentNum) - Math.abs(a - currentNum));
+  while (activePdfRendered.size > 10 && sorted.length) {
+    const farNum = sorted.shift();
+    if (Math.abs(farNum - currentNum) <= 3) break;
+    const el = document.getElementById("pdf-page-" + farNum);
+    if (el) {
+      el.innerHTML = `<div class="pdfjs-page-placeholder">Trang ${farNum} / ${activePdfDoc ? activePdfDoc.numPages : ""}</div>`;
+    }
+    activePdfRendered.delete(farNum);
+  }
+}
+
+async function renderSinglePdfPage(pageNum) {
+  const mySession = pdfSessionId;
+  const renderScaleAtStart = activePdfScale;
+  if (!activePdfDoc || activePdfRendered.has(pageNum) || activePdfRendering.has(pageNum)) return;
+
+  const container = document.getElementById("pdfjsPages");
+  const pageWrap = document.getElementById("pdf-page-" + pageNum);
+  const meta = activePdfPagesMeta[pageNum - 1];
+  if (!container || !pageWrap || !meta) return;
+
+  activePdfRendering.add(pageNum);
+  try {
+    const page = await activePdfDoc.getPage(pageNum);
+    if (mySession !== pdfSessionId || renderScaleAtStart !== activePdfScale) return;
+
+    const dim = getPdfPageDisplaySize(meta, container.clientWidth, activePdfScale);
+    const viewport = page.getViewport({ scale: dim.fitScale });
+
+    // Giới hạn tổng pixel canvas <= 12MP để tránh trắng trang trên iOS Safari khi zoom sâu
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxPixels = 12000000;
+    if (viewport.width * viewport.height * dpr * dpr > maxPixels) {
+      dpr = Math.max(0.75, Math.sqrt(maxPixels / (viewport.width * viewport.height)));
+    }
 
     const canvas = document.createElement("canvas");
     canvas.width = Math.floor(viewport.width * dpr);
     canvas.height = Math.floor(viewport.height * dpr);
     canvas.style.width = viewport.width + "px";
     canvas.style.height = viewport.height + "px";
-    pageWrap.appendChild(canvas);
-
-    const linkLayer = document.createElement("div");
-    linkLayer.className = "pdfjs-link-layer";
-    pageWrap.appendChild(linkLayer);
-    container.appendChild(pageWrap);
 
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     await page.render({ canvasContext: ctx, viewport }).promise;
+    if (mySession !== pdfSessionId || renderScaleAtStart !== activePdfScale) return;
+
+    const linkLayer = document.createElement("div");
+    linkLayer.className = "pdfjs-link-layer";
 
     const annots = await page.getAnnotations();
+    if (mySession !== pdfSessionId || renderScaleAtStart !== activePdfScale) return;
+
     annots.forEach(a => {
       if (a.subtype !== "Link" || !a.dest) return;
       const rect = viewport.convertToViewportRectangle(a.rect);
@@ -2121,6 +2199,7 @@ async function renderAllPdfPages() {
       link.style.height = h + "px";
       link.onclick = async (e) => {
         e.preventDefault();
+        e.stopPropagation();
         try {
           const dest = typeof a.dest === "string" ? await activePdfDoc.getDestination(a.dest) : a.dest;
           if (dest && dest[0]) {
@@ -2131,22 +2210,128 @@ async function renderAllPdfPages() {
       };
       linkLayer.appendChild(link);
     });
+
+    pageWrap.innerHTML = "";
+    pageWrap.appendChild(canvas);
+    pageWrap.appendChild(linkLayer);
+    activePdfRendered.add(pageNum);
+    trimDistantPdfCanvases(pageNum);
+  } catch (err) {
+    console.error("Render page error:", pageNum, err);
+  } finally {
+    activePdfRendering.delete(pageNum);
   }
 }
 
 function jumpPdfPage(pageNum) {
-  const input = document.getElementById("pdfPageInput");
-  const targetNum = pageNum || parseInt(input?.value || "1", 10);
-  if (!activePdfDoc || isNaN(targetNum)) return;
-  const clamped = Math.max(1, Math.min(activePdfDoc.numPages, targetNum));
-  if (input) input.value = clamped;
+  if (!activePdfDoc || isNaN(pageNum)) return;
+  const clamped = Math.max(1, Math.min(activePdfDoc.numPages, pageNum));
   const el = document.getElementById("pdf-page-" + clamped);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function changePdfZoom(delta) {
-  activePdfScale = Math.max(0.6, Math.min(2.5, +(activePdfScale + delta).toFixed(2)));
-  renderAllPdfPages();
+function applyPdfZoomAtPoint(newScale, clientX, clientY) {
+  const container = document.getElementById("pdfjsPages");
+  if (!container || !activePdfDoc) return;
+
+  const clamped = Math.max(1.0, Math.min(activePdfMaxScale, +newScale.toFixed(2)));
+  if (Math.abs(clamped - activePdfScale) < 0.02) return;
+
+  const rect = container.getBoundingClientRect();
+  const relX = (clientX ?? (rect.left + rect.width / 2)) - rect.left;
+  const relY = (clientY ?? (rect.top + rect.height / 2)) - rect.top;
+  const contentX = container.scrollLeft + relX;
+  const contentY = container.scrollTop + relY;
+  const ratio = clamped / activePdfScale;
+
+  activePdfScale = clamped;
+  setupPdfPagesLayout();
+
+  container.scrollLeft = Math.max(0, contentX * ratio - relX);
+  container.scrollTop = Math.max(0, contentY * ratio - relY);
+}
+
+function attachPdfZoomGestures() {
+  const container = document.getElementById("pdfjsPages");
+  const stage = document.getElementById("pdfjsStage");
+  if (!container || !stage) return;
+
+  let pinching = false;
+  let startDist = 0;
+  let previewRatio = 1;
+  let pinchMidX = 0;
+  let pinchMidY = 0;
+  let lastTapTime = 0;
+  let lastTapX = 0;
+  let lastTapY = 0;
+
+  const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+  container.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      pinching = true;
+      startDist = getTouchDist(e.touches[0], e.touches[1]) || 1;
+      previewRatio = 1;
+      pinchMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      pinchMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      const rect = container.getBoundingClientRect();
+      const ox = container.scrollLeft + (pinchMidX - rect.left);
+      const oy = container.scrollTop + (pinchMidY - rect.top);
+      stage.style.transformOrigin = `${ox}px ${oy}px`;
+    }
+  }, { passive: true });
+
+  container.addEventListener("touchmove", (e) => {
+    if (pinching && e.touches.length === 2) {
+      e.preventDefault();
+      const dist = getTouchDist(e.touches[0], e.touches[1]);
+      const rawRatio = dist / startDist;
+      const minRatio = 1.0 / activePdfScale;
+      const maxRatio = activePdfMaxScale / activePdfScale;
+      previewRatio = Math.max(minRatio, Math.min(maxRatio, rawRatio));
+      stage.style.transform = `scale(${previewRatio})`;
+    }
+  }, { passive: false });
+
+  container.addEventListener("touchend", (e) => {
+    if (pinching && e.touches.length < 2) {
+      pinching = false;
+      stage.style.transform = "";
+      const targetScale = activePdfScale * previewRatio;
+      applyPdfZoomAtPoint(targetScale, pinchMidX, pinchMidY);
+      return;
+    }
+
+    // Chạm đúp 2 lần để phóng to / thu về vừa màn hình (bỏ qua nếu bấm trúng link mục lục)
+    if (e.touches.length === 0 && e.changedTouches.length === 1 && !e.target.closest("a")) {
+      const t = e.changedTouches[0];
+      const now = Date.now();
+      const dist = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY);
+      if (now - lastTapTime < 300 && dist < 35) {
+        lastTapTime = 0;
+        const target = activePdfScale <= 1.15 ? Math.min(2.2, activePdfMaxScale) : 1.0;
+        applyPdfZoomAtPoint(target, t.clientX, t.clientY);
+      } else {
+        lastTapTime = now;
+        lastTapX = t.clientX;
+        lastTapY = t.clientY;
+      }
+    }
+  }, { passive: true });
+
+  // Hỗ trợ double-click và Ctrl + cuộn chuột trên máy tính
+  container.addEventListener("dblclick", (e) => {
+    if (e.target.closest("a")) return;
+    const target = activePdfScale <= 1.15 ? Math.min(2.2, activePdfMaxScale) : 1.0;
+    applyPdfZoomAtPoint(target, e.clientX, e.clientY);
+  });
+
+  container.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    const step = e.deltaY < 0 ? 0.3 : -0.3;
+    applyPdfZoomAtPoint(activePdfScale + step, e.clientX, e.clientY);
+  }, { passive: false });
 }
 
 function openSopModal(sopId) {
@@ -2256,20 +2441,24 @@ function openImageModal(imgId) {
 /* =========================================================================
    MODAL & REFRESH ALL & BOOT
 ========================================================================= */
-function openModal(title, bodyHtml) {
+function openModal(title, bodyHtml, isFullscreen = false) {
   document.getElementById("modalTitle").textContent = title;
   document.getElementById("modalBody").innerHTML = bodyHtml;
-  document.getElementById("modalBackdrop").classList.add("open");
+  const backdrop = document.getElementById("modalBackdrop");
+  backdrop.classList.toggle("is-fullscreen", !!isFullscreen);
+  backdrop.classList.add("open");
 }
 
 function closeModal() {
   document.getElementById("modalBackdrop").classList.remove("open", "is-fullscreen");
-  activePdfDoc = null;
+  cleanupPdfViewer();
 }
 
-function toggleModalFullscreen() {
-  document.getElementById("modalBackdrop").classList.toggle("is-fullscreen");
-}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.getElementById("modalBackdrop").classList.contains("open")) {
+    closeModal();
+  }
+});
 
 document.getElementById("modalBackdrop").addEventListener("click", (e) => {
   if (e.target.id === "modalBackdrop") closeModal();

@@ -369,33 +369,6 @@
       color: #fbbf24;
     }
 
-    .pills-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: thin;
-    }
-    .pill {
-      flex: 0 0 auto;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .pill:hover { border-color: var(--primary); }
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
     .count-line {
       font-size: 12.5px;
       color: var(--text-muted);
@@ -777,7 +750,7 @@
 
     <div class="universal-search">
       <span class="search-icon">🔍</span>
-      <input id="globalSearch" type="text" placeholder="Tra Symbol, giải mã KKS / Instrument, tìm P&amp;ID, SOP, Ảnh..." autocomplete="off" />
+      <input id="globalSearch" type="text" placeholder="Tra Symbol / Instrument, giải mã KKS, tìm P&amp;ID, SOP, Ảnh..." autocomplete="off" />
       <button id="clearGlobalSearch" class="clear-btn" type="button" aria-label="Xóa">×</button>
     </div>
 
@@ -832,7 +805,7 @@
         <div class="section-header">
           <div>
             <h1>Tra cứu Symbol &amp; Giải mã KKS</h1>
-            <p>Gõ vào ô tìm kiếm phía trên để giải mã nhanh Instrument, KKS / đường ống hoặc tìm ký hiệu P&amp;ID.</p>
+            <p>Gõ vào ô tìm kiếm phía trên để tra cứu Symbol / Instrument hoặc giải mã mã KKS &amp; đường ống.</p>
           </div>
         </div>
 
@@ -845,8 +818,6 @@
             <span class="tag-chip" onclick="fillSearch('22PAB10AP001')">22PAB10AP001</span>
             <span class="tag-chip" onclick="fillSearch('00QFB12AA001')">00QFB12AA001</span>
             <span class="tag-chip" onclick="fillSearch('12LBA50/BR001/BA01S/DN100/IH50')">12LBA50/BR001/BA01S/DN100/IH50</span>
-            <span class="tag-chip" onclick="fillSearch('PDISA+-')">PDISA+-</span>
-            <span class="tag-chip" onclick="fillSearch('TICAZ')">TICAZ</span>
           </div>
           <div class="ref-grid" id="kksRefGrid"></div>
         </details>
@@ -941,7 +912,7 @@
 /* =========================================================================
    CẤU HÌNH PHIÊN BẢN & KẾT NỐI DỮ LIỆU
 ========================================================================= */
-const APP_VERSION = "2026.12.19.1";
+const APP_VERSION = "2026.12.19.2";
 const API_URL = "https://script.google.com/macros/s/AKfycbwZaDXAWWLQj9WnjE2UnYB_8OaHXOn15gJkFefwVok534DhH-KNenxI-A-z47I4BzFj/exec";
 
 const STORAGE_KEYS = {
@@ -986,67 +957,6 @@ const searchAliases = {
   "say dien": ["heat tracing", "electric heat"],
   "xa khi": ["vent", "aav", "air trap"],
   "bay": ["trap", "resin trap", "drain trap"]
-};
-
-const firstLetters = {
-  A: { en: "Analysis", vi: "Phân tích" },
-  D: { en: "Density", vi: "Tỷ trọng" },
-  E: { en: "All Electrical Variables", vi: "Đại lượng điện" },
-  F: { en: "Flow Rate", vi: "Lưu lượng" },
-  G: { en: "Position / Length", vi: "Vị trí / Chiều dài" },
-  H: { en: "Hand (Manual)", vi: "Thao tác bằng tay" },
-  I: { en: "Current", vi: "Dòng điện" },
-  K: { en: "Time / Time Programme", vi: "Thời gian" },
-  L: { en: "Level", vi: "Mức" },
-  M: { en: "Moisture / Humidity / Motor", vi: "Độ ẩm / Động cơ" },
-  N: { en: "Optical Variable", vi: "Đại lượng quang học" },
-  P: { en: "Pressure / Vacuum", vi: "Áp suất / Chân không" },
-  Q: { en: "Quality / Analysis", vi: "Chất lượng / Phân tích" },
-  R: { en: "Radiation Variable", vi: "Bức xạ" },
-  S: { en: "Speed / Velocity / Frequency", vi: "Tốc độ / Tần số" },
-  T: { en: "Temperature", vi: "Nhiệt độ" },
-  U: { en: "Multivariable", vi: "Đa biến" },
-  V: { en: "Viscosity", vi: "Độ nhớt" },
-  W: { en: "Weight / Force / Mass", vi: "Khối lượng / Lực" },
-  X: { en: "Unclassified / X-axis", vi: "Đại lượng khác / Trục X" },
-  Y: { en: "Vibration / Expansion / Shaft Pos.", vi: "Rung / Giãn nở / Vị trí trục" },
-  Z: { en: "Z-axis / Position", vi: "Trục Z / Hành trình" }
-};
-
-const succeedingLetters = {
-  A: { en: "Alarm Limit Value", vi: "Báo động (Alarm)" },
-  B: { en: "Display of State (e.g. Motor Running)", vi: "Hiển thị trạng thái (VD: Động cơ chạy)" },
-  C: { en: "Controlling / Closed Loop", vi: "Điều khiển vòng kín" },
-  D: { en: "Difference", vi: "Chênh lệch" },
-  E: { en: "Sensing Element", vi: "Phần tử cảm biến" },
-  F: { en: "Ratio", vi: "Tỷ lệ (Modifier)" },
-  G: { en: "Gauging", vi: "Đồng hồ tại chỗ" },
-  H: { en: "High", vi: "Giới hạn cao (High)" },
-  I: { en: "Indication", vi: "Chỉ thị" },
-  J: { en: "Scan", vi: "Quét (Modifier)" },
-  L: { en: "Low", vi: "Giới hạn thấp (Low)" },
-  N: { en: "Process Computer", vi: "Máy tính quá trình" },
-  O: { en: "Restriction Orifice / Optical Signal", vi: "Lỗ tiết lưu / Tín hiệu quang" },
-  P: { en: "Test-Point Connection", vi: "Điểm đo thử" },
-  Q: { en: "Integrating / Summating", vi: "Tích phân / Tổng hóa" },
-  R: { en: "Registration / Self-Regulating", vi: "Ghi nhận / Tự điều chỉnh" },
-  S: { en: "Switching / Safety / Open Loop", vi: "Đóng cắt / An toàn" },
-  T: { en: "Transmitting", vi: "Truyền tín hiệu" },
-  U: { en: "Multifunction Unit", vi: "Đơn vị đa chức năng" },
-  V: { en: "Valve / Damper / Actuating Element", vi: "Van / Damper / Cơ cấu chấp hành" },
-  W: { en: "Well (Thermowell)", vi: "Ống bảo vệ nhiệt (Thermowell)" },
-  X: { en: "Unclassified Processing Function", vi: "Chức năng xử lý khác" },
-  Y: { en: "Computing Relay / Arithmetic", vi: "Rơ-le tính toán" },
-  Z: { en: "Emergency / Safety Acting / Trip", vi: "Bảo vệ khẩn cấp / Trip" }
-};
-
-const limitSymbols = {
-  "++": { en: "High High", vi: "Rất cao" },
-  "--": { en: "Low Low", vi: "Rất thấp" },
-  "+-": { en: "High / Low", vi: "Cao và thấp" },
-  "+": { en: "Max / Upper Limit", vi: "Giới hạn cao" },
-  "/": { en: "Intermediate Value", vi: "Giá trị trung gian" },
-  "-": { en: "Min / Lower Limit", vi: "Giới hạn thấp" }
 };
 
 const kksMainGroups = {
@@ -1321,7 +1231,7 @@ const globalSearchEl = document.getElementById("globalSearch");
 const clearGlobalBtn = document.getElementById("clearGlobalSearch");
 
 const searchPlaceholders = {
-  lookup: "Tra Symbol, giải mã KKS / Instrument (VD: PIT, 22PAB10AP001)...",
+  lookup: "Tra Symbol / Instrument hoặc giải mã KKS (VD: NRV, PIT, 22PAB10AP001)...",
   pids: "Tìm số bản vẽ, tên hệ thống, mã tag P&ID...",
   sops: "Tìm quy trình vận hành, xử lý sự cố (SOP)...",
   images: "Tìm ảnh hiện trường theo Tag, vị trí, thiết bị..."
@@ -1604,98 +1514,10 @@ function tryDecodeKks(rawInput) {
   return "";
 }
 
-const INSTRUMENT_TYPES = new Set([
-  "pressure", "temperature", "level", "flow",
-  "analysis", "vibration", "speed", "electrical", "position / status"
-]);
-
-function isInstrumentSymbol(sym) {
-  return Boolean(sym && INSTRUMENT_TYPES.has(norm(sym.type)));
-}
-
-function tryDecodeInstrument(rawInput) {
-  // Chỉ kích hoạt giải mã Instrument khi gõ mã không dấu, không khoảng trắng, 2-8 ký tự chữ + hậu tố (+, -, /)
-  if (/\s/.test(rawInput)) return "";
-  const raw = rawInput.toUpperCase().trim();
-  if (!/^[A-Z]{2,7}(\+\+|--|\+-|\+|-|\/)?$/.test(raw)) return "";
-
-  let base = raw, limit = "";
-  for (const sym of ["++", "--", "+-", "+", "-", "/"]) {
-    if (base.endsWith(sym)) {
-      limit = sym;
-      base = base.slice(0, -sym.length);
-      break;
-    }
-  }
-
-  // Nếu mã đã có trong thư viện nhưng KHÔNG thuộc nhóm đo lường (VD: NRV, MOV, PSV, FCV, AAV, FO, FC...) -> không tách chữ cái
-  const exact = appData.symbols.find(s => (s.code || "").toUpperCase() === raw);
-  if (exact && !isInstrumentSymbol(exact)) return "";
-
-  const baseExact = appData.symbols.find(s => (s.code || "").toUpperCase() === base);
-  if (baseExact && !isInstrumentSymbol(baseExact)) return "";
-
-  const f = base.charAt(0);
-  if (!firstLetters[f]) return "";
-
-  // Kiểm tra các chữ cái sau phải nằm trong bảng chữ cái M&C (tránh kích hoạt nhầm khi gõ từ tiếng Việt như "BOM", "VAN", "MUC")
-  const allValidSucc = [...base.slice(1)].every(ch => Boolean(succeedingLetters[ch]));
-  if (!exact && !baseExact && !allValidSucc) return "";
-
-  const parts = [{ letter: f, en: firstLetters[f].en, vi: firstLetters[f].vi }];
-  for (let i = 1; i < base.length; i++) {
-    const ch = base.charAt(i);
-    parts.push({ letter: ch, en: succeedingLetters[ch]?.en || "Project Specific", vi: succeedingLetters[ch]?.vi || "Ký hiệu riêng" });
-  }
-  if (limit && limitSymbols[limit]) {
-    parts.push({ letter: limit, en: limitSymbols[limit].en, vi: limitSymbols[limit].vi });
-  }
-
-  let enSum = parts.map(p => p.en).join(" ");
-  let viSum = parts.map(p => p.vi).join(" – ");
-  if (exact) {
-    enSum = exact.english;
-    viSum = exact.vietnamese;
-  } else if (baseExact) {
-    enSum = baseExact.english + (limit ? " " + limitSymbols[limit].en : "");
-    viSum = baseExact.vietnamese + (limit ? " (" + limitSymbols[limit].vi.toLowerCase() + ")" : "");
-  }
-
-  return `
-    <div class="decode-panel">
-      <div class="decode-panel-head">
-        <span class="badge">⚙️ Giải mã nhanh Instrument</span>
-        <strong style="font-family:ui-monospace,monospace;">${esc(raw)}</strong>
-      </div>
-      <div class="decode-parts">
-        ${parts.map(p => `
-          <div class="decode-part">
-            <span class="decode-letter">${esc(p.letter)}</span><strong>${esc(p.en)}</strong>
-            <div style="color:var(--text-muted); margin-top:2px;">${esc(p.vi)}</div>
-          </div>
-        `).join("")}
-      </div>
-      <div class="decode-summary">
-        <strong>${esc(raw)}</strong>: ${esc(enSum)}<br/>
-        <span style="color:var(--text-muted);">Tiếng Việt:</span> <strong>${esc(viSum)}</strong>
-      </div>
-    </div>
-  `;
-}
-
 function renderLiveDecoder() {
   const raw = getQuery();
   const out = document.getElementById("liveDecodeOutput");
-  if (!raw) {
-    out.innerHTML = "";
-    return;
-  }
-  const kksHtml = tryDecodeKks(raw);
-  if (kksHtml) {
-    out.innerHTML = kksHtml;
-    return;
-  }
-  out.innerHTML = tryDecodeInstrument(raw);
+  out.innerHTML = raw ? tryDecodeKks(raw) : "";
 }
 
 function renderSymbols() {

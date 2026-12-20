@@ -2610,11 +2610,10 @@ function openUploadImageModal(appendImgId = "") {
   const html = `
     <div class="form-group">
       <label for="upPin">🔑 Mã PIN quản trị *</label>
-      <input id="upPin" class="form-input" type="password" inputmode="numeric" value="${esc(savedPin)}" placeholder="Nhập mã PIN (mặc định trong Code.gs)" />
+      <input id="upPin" class="form-input" type="password" inputmode="numeric" value="${esc(savedPin)}" placeholder="Nhập mã PIN" />
     </div>
     ${metaFieldsHtml}
     <div class="form-group">
-      <label>📷 Chọn hoặc chụp ảnh (tự nén nhẹ để up nhanh bằng 4G)</label>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" type="button" onclick="document.getElementById('upCameraInput').click()">📷 Chụp ảnh mới</button>
         <button class="btn" type="button" onclick="document.getElementById('upGalleryInput').click()">🖼️ Chọn từ thư viện (nhiều ảnh)</button>

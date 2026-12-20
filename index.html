@@ -2400,6 +2400,12 @@ function resetSopChecklist() {
 /* =========================================================================
    MODULE 4: FIELD IMAGES
 ========================================================================= */
+function parseImageUrls(rawUrl) {
+  return String(rawUrl || "")
+    .split(/[\r\n,]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
 function renderImages() {
   const q = norm(getQuery());
   const kks = document.getElementById("imgKksFilter").value;
@@ -2423,12 +2429,16 @@ function renderImages() {
   }
 
   grid.innerHTML = list.map(im => {
-    const thumb = toDriveImageUrl(im.drive_url, 700) || placeholderSvg(im.tag || im.kks_3);
+    const urls = parseImageUrls(im.drive_url);
+    const thumb = toDriveImageUrl(urls[0], 700) || placeholderSvg(im.tag || im.kks_3);
     return `
       <article class="card">
         <img class="img-card-thumb" src="${esc(thumb)}" alt="${esc(im.title)}" loading="lazy" onclick="openImageModal('${esc(im.img_id)}')" onerror="this.src='${placeholderSvg(im.tag || "Ảnh lỗi")}'" />
-        <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
-          <span class="badge">${esc(im.kks_3)}</span>
+        <div style="display:flex; justify-content:space-between; gap:6px; align-items:center; flex-wrap:wrap;">
+          <div>
+            <span class="badge">${esc(im.kks_3)}</span>
+            ${urls.length > 1 ? `<span class="badge badge-ok">📷 ${urls.length} ảnh</span>` : ""}
+          </div>
           ${im.tag ? `<span class="tag-chip" onclick="fillKks('${esc(im.tag)}')">${esc(im.tag)}</span>` : ""}
         </div>
         <div class="card-en">${esc(im.title)}</div>
@@ -2442,14 +2452,20 @@ function renderImages() {
 function openImageModal(imgId) {
   const im = appData.images.find(x => x.img_id === imgId);
   if (!im) return;
-  const fullSrc = toDriveImageUrl(im.drive_url, 1600) || placeholderSvg(im.tag || im.kks_3);
+  const urls = parseImageUrls(im.drive_url);
+  const imgsHtml = urls.length
+    ? urls.map((u, idx) => `
+        <img src="${esc(toDriveImageUrl(u, 1600))}" alt="${esc(im.title)} (${idx + 1})"
+          style="width:100%; max-height:70vh; object-fit:contain; border-radius:10px; background:var(--surface-alt); margin-bottom:10px;" />
+      `).join("")
+    : `<img src="${placeholderSvg(im.tag || im.kks_3)}" alt="${esc(im.title)}" style="width:100%; max-height:66vh; object-fit:contain; border-radius:10px; background:var(--surface-alt);" />`;
+
   const html = `
-    <img src="${esc(fullSrc)}" alt="${esc(im.title)}" style="width:100%; max-height:66vh; object-fit:contain; border-radius:10px; background:var(--surface-alt);" />
-    <div style="margin-top:14px;">
+    ${imgsHtml}
+    <div style="margin-top:6px;">
       <strong>${esc(im.title)}</strong>
       <div style="color:var(--text-muted); margin-top:4px;">📍 Vị trí: ${esc(im.location || "Chưa rõ")} • Hệ thống: <strong>${esc(im.kks_3)}</strong> ${im.tag ? "• Tag: <code>" + esc(im.tag) + "</code>" : ""}</div>
       ${im.note ? `<div class="card-note">💡 ${esc(im.note)}</div>` : ""}
-      ${im.drive_url ? `<div style="margin-top:12px;"><a class="btn btn-sm btn-primary" href="${esc(im.drive_url)}" target="_blank" rel="noopener">↗ Mở ảnh gốc</a></div>` : ""}
     </div>
   `;
   openModal(im.tag ? `Ảnh hiện trường: ${im.tag}` : im.title, html);

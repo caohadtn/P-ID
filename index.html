@@ -2616,7 +2616,7 @@ function openUploadImageModal(appendImgId = "") {
     <div class="form-group">
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" type="button" onclick="document.getElementById('upCameraInput').click()">📷 Chụp ảnh mới</button>
-        <button class="btn" type="button" onclick="document.getElementById('upGalleryInput').click()">🖼️ Chọn từ thư viện (nhiều ảnh)</button>
+        <button class="btn" type="button" onclick="document.getElementById('upGalleryInput').click()">🖼️ Chọn từ thư viện</button>
       </div>
       <input id="upCameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />
       <input id="upGalleryInput" type="file" accept="image/*" multiple style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />

@@ -106,6 +106,7 @@
 
     .universal-search {
       flex: 1;
+      min-width: 0;
       max-width: 640px;
       margin: 0 auto;
       position: relative;
@@ -900,13 +901,91 @@
       .topbar { padding: 0 12px; gap: 8px; }
       .brand span { display: none; }
       .icon-btn .btn-label { display: none; }
-      .icon-btn { padding: 0 10px; }
+      .topbar-actions { gap: 5px; }
+      .icon-btn { padding: 0 8px; }
       .sidebar { display: none; }
       .bottom-nav { display: block; }
       .main-content {
         padding: 14px 12px calc(var(--bottom-nav-h) + 24px);
       }
       .toast { bottom: calc(var(--bottom-nav-h) + 12px); right: 12px; left: 12px; text-align: center; }
+    }
+
+    /* ================= ADMIN UPLOAD FORM ================= */
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .upload-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .upload-preview-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      aspect-ratio: 1 / 1;
+    }
+    .upload-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .upload-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .upload-size-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
     }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1047,6 +1126,7 @@
 
         <div class="filter-bar">
           <select id="imgKksFilter" class="select-input"><option value="ALL">Tất cả hệ thống</option></select>
+          <button id="openUploadBtn" class="btn btn-primary" type="button" onclick="openUploadImageModal()">➕ Thêm ảnh</button>
         </div>
 
         <div class="count-line"><span id="imgCount"></span></div>
@@ -1101,7 +1181,8 @@ const STORAGE_KEYS = {
   SYNC_TIME: "plant_portal_sync_time_v3",
   PINNED_PIDS: "plant_portal_pinned_pids_v1",
   PINNED_SOPS: "plant_portal_pinned_sops_v1",
-  THEME: "plant_portal_theme_v1"
+  THEME: "plant_portal_theme_v1",
+  ADMIN_PIN: "plant_portal_admin_pin_v1"
 };
 
 /* =========================================================================
@@ -2398,7 +2479,7 @@ function resetSopChecklist() {
 }
 
 /* =========================================================================
-   MODULE 4: FIELD IMAGES
+   MODULE 4: FIELD IMAGES (HỖ TRỢ NHIỀU ẢNH + UP ẢNH TRỰC TIẾP TỪ HIỆN TRƯỜNG)
 ========================================================================= */
 function parseImageUrls(rawUrl) {
   return String(rawUrl || "")
@@ -2406,6 +2487,7 @@ function parseImageUrls(rawUrl) {
     .map(s => s.trim())
     .filter(Boolean);
 }
+
 function renderImages() {
   const q = norm(getQuery());
   const kks = document.getElementById("imgKksFilter").value;
@@ -2420,7 +2502,7 @@ function renderImages() {
 
   document.getElementById("imgCount").textContent = `Hiển thị ${list.length} / ${appData.images.length} hình ảnh`;
   if (!appData.images.length) {
-    grid.innerHTML = `<div class="empty-state">${isLoadingInitial ? "🔄 Đang tải hình ảnh hiện trường..." : "Chưa có dữ liệu hình ảnh hiện trường."}</div>`;
+    grid.innerHTML = `<div class="empty-state">${isLoadingInitial ? "🔄 Đang tải hình ảnh hiện trường..." : "Chưa có dữ liệu hình ảnh hiện trường. Bấm <strong>➕ Thêm ảnh</strong> để chụp và lưu ngay."}</div>`;
     return;
   }
   if (!list.length) {
@@ -2466,9 +2548,258 @@ function openImageModal(imgId) {
       <strong>${esc(im.title)}</strong>
       <div style="color:var(--text-muted); margin-top:4px;">📍 Vị trí: ${esc(im.location || "Chưa rõ")} • Hệ thống: <strong>${esc(im.kks_3)}</strong> ${im.tag ? "• Tag: <code>" + esc(im.tag) + "</code>" : ""}</div>
       ${im.note ? `<div class="card-note">💡 ${esc(im.note)}</div>` : ""}
+      <div style="margin-top:12px;">
+        <button class="btn btn-sm" type="button" onclick="openUploadImageModal('${esc(im.img_id)}')">➕ Bổ sung ảnh cho thiết bị này</button>
+      </div>
     </div>
   `;
   openModal(im.tag ? `Ảnh hiện trường: ${im.tag}` : im.title, html);
+}
+
+/* =========================================================================
+   QUẢN TRỊ: CHỤP & TẢI ẢNH HIỆN TRƯỜNG TRỰC TIẾP LÊN DRIVE + SHEETS
+========================================================================= */
+let pendingUploadImages = [];
+let activeAppendImgId = "";
+
+function openUploadImageModal(appendImgId = "") {
+  pendingUploadImages = [];
+  activeAppendImgId = appendImgId || "";
+  const existing = activeAppendImgId ? appData.images.find(x => x.img_id === activeAppendImgId) : null;
+  const savedPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || "";
+
+  const kksSuggestions = [...new Set([
+    ...appData.kksSystems.map(s => s.kks_3),
+    ...appData.images.map(i => i.kks_3)
+  ].filter(Boolean))].sort();
+
+  const metaFieldsHtml = existing
+    ? `
+      <div class="card-note" style="margin-top:0; margin-bottom:12px;">
+        📌 Đang bổ sung ảnh cho: <strong>${esc(existing.title)}</strong> (${esc(existing.img_id)} • ${esc(existing.kks_3)}${existing.tag ? " • " + esc(existing.tag) : ""})
+      </div>
+    `
+    : `
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="upTag">Mã Tag KKS (nếu có)</label>
+          <input id="upTag" class="form-input" type="text" placeholder="VD: 22PAA12GH001" oninput="autoFillKksFromTag(this.value)" />
+        </div>
+        <div class="form-group">
+          <label for="upKks3">Hệ thống (kks_3) *</label>
+          <input id="upKks3" class="form-input" type="text" list="kks3SuggestList" placeholder="VD: PAA, PAB, QFB" />
+          <datalist id="kks3SuggestList">
+            ${kksSuggestions.map(k => `<option value="${esc(k)}"></option>`).join("")}
+          </datalist>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="upTitle">Tên thiết bị / Tiêu đề *</label>
+        <input id="upTitle" class="form-input" type="text" placeholder="VD: Lưới quay rác 2B — Tủ nút nhấn cục bộ" />
+      </div>
+      <div class="form-group">
+        <label for="upLocation">Vị trí ngoài hiện trường</label>
+        <input id="upLocation" class="form-input" type="text" placeholder="VD: Trạm bơm tuần hoàn TM2, cao độ +0.0m" />
+      </div>
+      <div class="form-group">
+        <label for="upNote">Ghi chú vận hành / cô lập</label>
+        <textarea id="upNote" class="form-textarea" rows="2" placeholder="VD: Có khóa LOC-REM, nút E-Stop và Emergency Reset..."></textarea>
+      </div>
+    `;
+
+  const html = `
+    <div class="form-group">
+      <label for="upPin">🔑 Mã PIN quản trị *</label>
+      <input id="upPin" class="form-input" type="password" inputmode="numeric" value="${esc(savedPin)}" placeholder="Nhập mã PIN (mặc định trong Code.gs)" />
+    </div>
+    ${metaFieldsHtml}
+    <div class="form-group">
+      <label>📷 Chọn hoặc chụp ảnh (tự nén nhẹ để up nhanh bằng 4G)</label>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" type="button" onclick="document.getElementById('upCameraInput').click()">📷 Chụp ảnh mới</button>
+        <button class="btn" type="button" onclick="document.getElementById('upGalleryInput').click()">🖼️ Chọn từ thư viện (nhiều ảnh)</button>
+      </div>
+      <input id="upCameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />
+      <input id="upGalleryInput" type="file" accept="image/*" multiple style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />
+      <div id="upPreviewGrid" class="upload-preview-grid"></div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button class="btn" type="button" onclick="closeModal()">Hủy</button>
+      <button id="upSubmitBtn" class="btn btn-primary" type="button" onclick="submitUploadImages()">⬆️ Tải ảnh lên</button>
+    </div>
+  `;
+
+  openModal(existing ? `➕ Bổ sung ảnh: ${existing.img_id}` : "➕ Thêm ảnh thiết bị hiện trường", html);
+}
+
+function autoFillKksFromTag(tagVal) {
+  const kksInput = document.getElementById("upKks3");
+  if (!kksInput || kksInput.value.trim()) return;
+  const clean = String(tagVal || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const m = clean.match(/^\d{0,2}([A-Z]{3})/);
+  if (m) kksInput.value = m[1];
+}
+
+function compressImageFile(file, maxSide = 1600, quality = 0.80) {
+  return new Promise((resolve, reject) => {
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        URL.revokeObjectURL(objUrl);
+        const base64 = dataUrl.split(",")[1] || "";
+        resolve({
+          name: file.name,
+          mimeType: "image/jpeg",
+          dataUrl,
+          base64,
+          sizeKb: Math.max(1, Math.round((base64.length * 3) / 4 / 1024))
+        });
+      } catch (err) {
+        URL.revokeObjectURL(objUrl);
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        const base64 = dataUrl.split(",")[1] || "";
+        resolve({
+          name: file.name,
+          mimeType: file.type || "image/jpeg",
+          dataUrl,
+          base64,
+          sizeKb: Math.max(1, Math.round((base64.length * 3) / 4 / 1024))
+        });
+      };
+      reader.onerror = () => reject(new Error("Không đọc được file ảnh"));
+      reader.readAsDataURL(file);
+    };
+    img.src = objUrl;
+  });
+}
+
+async function handleUploadFiles(fileList) {
+  const files = [...(fileList || [])];
+  if (!files.length) return;
+  showToast(`Đang nén ${files.length} ảnh...`);
+  for (const f of files) {
+    try {
+      const item = await compressImageFile(f);
+      pendingUploadImages.push(item);
+    } catch (err) {
+      console.error("Compress error:", err);
+      showToast("⚠️ Không xử lý được ảnh: " + f.name);
+    }
+  }
+  renderUploadPreviews();
+}
+
+function removePendingUpload(idx) {
+  pendingUploadImages.splice(idx, 1);
+  renderUploadPreviews();
+}
+
+function renderUploadPreviews() {
+  const grid = document.getElementById("upPreviewGrid");
+  if (!grid) return;
+  grid.innerHTML = pendingUploadImages.map((im, idx) => `
+    <div class="upload-preview-item">
+      <img src="${im.dataUrl}" alt="preview" />
+      <button class="upload-remove-btn" type="button" onclick="removePendingUpload(${idx})" title="Xóa ảnh này">×</button>
+      <span class="upload-size-badge">${im.sizeKb} KB</span>
+    </div>
+  `).join("");
+}
+
+async function submitUploadImages() {
+  const pin = (document.getElementById("upPin")?.value || "").trim();
+  if (!pin) {
+    showToast("⚠️ Vui lòng nhập mã PIN quản trị.");
+    return;
+  }
+  if (!pendingUploadImages.length) {
+    showToast("⚠️ Vui lòng chụp hoặc chọn ít nhất 1 ảnh.");
+    return;
+  }
+
+  let payload = {
+    action: "upload_image",
+    pin,
+    append_img_id: activeAppendImgId,
+    images: pendingUploadImages.map(im => ({
+      name: im.name,
+      mimeType: im.mimeType,
+      base64: im.base64
+    }))
+  };
+
+  if (!activeAppendImgId) {
+    const kks3 = (document.getElementById("upKks3")?.value || "").trim().toUpperCase();
+    const tag = (document.getElementById("upTag")?.value || "").trim().toUpperCase();
+    const title = (document.getElementById("upTitle")?.value || "").trim();
+    const location = (document.getElementById("upLocation")?.value || "").trim();
+    const note = (document.getElementById("upNote")?.value || "").trim();
+
+    if (!title && !tag) {
+      showToast("⚠️ Vui lòng nhập Tên thiết bị hoặc Mã Tag KKS.");
+      return;
+    }
+    payload.kks_3 = kks3 || "CHUNG";
+    payload.tag = tag;
+    payload.title = title || tag;
+    payload.location = location;
+    payload.note = note;
+  }
+
+  const btn = document.getElementById("upSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = `⏳ Đang tải lên ${pendingUploadImages.length} ảnh...`;
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (!json.ok) {
+      throw new Error(json.error || "Tải lên thất bại");
+    }
+
+    localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, pin);
+    const uploadedCount = json.count || pendingUploadImages.length;
+    const savedId = json.img_id || "";
+    closeModal();
+    showToast(`✅ Đã lưu ${uploadedCount} ảnh (${savedId})! Đang đồng bộ...`);
+    await syncData(true, true);
+    if (activeView !== "images") switchView("images");
+    showToast(`✅ Hoàn tất! Đã cập nhật ${savedId} lên ứng dụng.`);
+  } catch (err) {
+    console.error("Upload error:", err);
+    showToast("❌ " + (err.message || "Lỗi kết nối khi tải ảnh."));
+    btn.disabled = false;
+    btn.textContent = "⬆️ Tải ảnh lên";
+  }
 }
 
 /* =========================================================================

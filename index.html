@@ -938,7 +938,7 @@
         🌙
       </button>
       <button id="pinsBtn" class="icon-btn" type="button" title="Đã ghim">
-  ⭐ <span class="btn-label" id="pinsCount">0</span>
+        ⭐ <span class="btn-label" id="pinsCount">0</span>
       </button>
     </div>
   </header>
@@ -1052,15 +1052,17 @@
         <div class="count-line"><span id="imgCount"></span></div>
         <div id="imgGrid" class="grid"></div>
       </section>
+
+      <!-- VIEW 5: PINNED ITEMS -->
       <section id="view-pins" class="view">
-      <div class="section-header">
-    <div>
-      <h1>Mục đã ghim</h1>
-      <p>Tổng hợp P&amp;ID và SOP đã ghim để mở nhanh ngoài hiện trường.</p>
-    </div>
-  </div>
-  <div id="pinsContent"></div>
-</section>
+        <div class="section-header">
+          <div>
+            <h1>Mục đã ghim</h1>
+            <p>Tổng hợp P&amp;ID và SOP đã ghim để mở nhanh ngoài hiện trường.</p>
+          </div>
+        </div>
+        <div id="pinsContent"></div>
+      </section>
     </main>
   </div>
 
@@ -1108,9 +1110,7 @@ const STORAGE_KEYS = {
 let appData = { symbols: [], kksSystems: [], pids: [], sops: [], images: [] };
 let isLoadingInitial = false;
 let activeView = "lookup";
-let onlyPinnedPids = false;
 let pinnedPids = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PINNED_PIDS) || "[]"));
-let onlyPinnedSops = false;
 let pinnedSops = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PINNED_SOPS) || "[]"));
 
 /* =========================================================================
@@ -1412,7 +1412,8 @@ const searchPlaceholders = {
   lookup: "Tra Symbol / Instrument hoặc giải mã KKS (VD: NRV, PIT, 22PAB10AP001)...",
   pids: "Tìm số bản vẽ, tên hệ thống, mã tag P&ID...",
   sops: "Tìm quy trình vận hành, xử lý sự cố (SOP)...",
-  images: "Tìm ảnh hiện trường theo Tag, vị trí, thiết bị..."
+  images: "Tìm ảnh hiện trường theo Tag, vị trí, thiết bị...",
+  pins: "Tìm trong các mục P&ID, SOP đã ghim..."
 };
 
 function switchView(viewName) {
@@ -1424,6 +1425,8 @@ function switchView(viewName) {
   document.querySelectorAll("[data-view]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.view === viewName);
   });
+  const pinsBtn = document.getElementById("pinsBtn");
+  if (pinsBtn) pinsBtn.classList.toggle("btn-pinned", viewName === "pins");
   globalSearchEl.placeholder = searchPlaceholders[viewName] || searchPlaceholders.lookup;
   applySearchToActiveView();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1495,6 +1498,8 @@ function applySearchToActiveView() {
     renderSops();
   } else if (activeView === "images") {
     renderImages();
+  } else if (activeView === "pins") {
+    renderPinsView();
   }
 }
 
@@ -1853,6 +1858,8 @@ function togglePinPid(drawingNo) {
   }
   localStorage.setItem(STORAGE_KEYS.PINNED_PIDS, JSON.stringify([...pinnedPids]));
   renderPids();
+  updateBadges();
+  if (activeView === "pins") renderPinsView();
   showToast(pinnedPids.has(drawingNo) ? `⭐ Đã ghim bản vẽ ${drawingNo}` : `Đã bỏ ghim ${drawingNo}`);
 }
 
@@ -1862,7 +1869,6 @@ function renderPids() {
   const grid = document.getElementById("pidGrid");
 
   const list = appData.pids.filter(p => {
-    if (onlyPinnedPids && !pinnedPids.has(p.drawing_no)) return false;
     if (kks !== "ALL" && p.kks_3 !== kks) return false;
     if (!q) return true;
     const hay = norm(`${p.drawing_no} ${p.unit} ${p.kks_3} ${p.title} ${p.vietnamese || ""} ${(p.major_tags || []).join(" ")}`);
@@ -1931,6 +1937,8 @@ function togglePinSop(sopId) {
   }
   localStorage.setItem(STORAGE_KEYS.PINNED_SOPS, JSON.stringify([...pinnedSops]));
   renderSops();
+  updateBadges();
+  if (activeView === "pins") renderPinsView();
   showToast(pinnedSops.has(sopId) ? `⭐ Đã ghim quy trình ${sopId}` : `Đã bỏ ghim ${sopId}`);
 }
 
@@ -1940,7 +1948,6 @@ function renderSops() {
   const grid = document.getElementById("sopGrid");
 
   const list = appData.sops.filter(s => {
-    if (onlyPinnedSops && !pinnedSops.has(s.sop_id)) return false;
     if (cat !== "ALL" && s.category !== cat) return false;
     if (!q) return true;
     const hay = norm(`${s.sop_id} ${s.kks_3} ${s.category} ${s.title} ${(s.steps || []).join(" ")} ${s.note || ""}`);
@@ -2474,11 +2481,93 @@ document.getElementById("modalBackdrop").addEventListener("click", (e) => {
   if (e.target.id === "modalBackdrop") closeModal();
 });
 
+function renderPinsView() {
+  const wrap = document.getElementById("pinsContent");
+  if (!wrap) return;
+  const rawQ = getQuery();
+  const q = norm(rawQ);
+
+  const pidList = appData.pids.filter(p => {
+    if (!pinnedPids.has(p.drawing_no)) return false;
+    if (!q) return true;
+    return norm(`${p.drawing_no} ${p.unit} ${p.kks_3} ${p.title} ${p.vietnamese || ""} ${(p.major_tags || []).join(" ")}`).includes(q);
+  });
+
+  const sopList = appData.sops.filter(s => {
+    if (!pinnedSops.has(s.sop_id)) return false;
+    if (!q) return true;
+    return norm(`${s.sop_id} ${s.kks_3} ${s.category} ${s.title} ${(s.steps || []).join(" ")} ${s.note || ""}`).includes(q);
+  });
+
+  if (!pidList.length && !sopList.length) {
+    wrap.innerHTML = q
+      ? `<div class="empty-state">Không tìm thấy mục đã ghim nào khớp với "<strong>${esc(rawQ)}</strong>".</div>`
+      : `<div class="empty-state">Chưa có mục nào được ghim. Hãy bấm biểu tượng <strong>☆</strong> trên thẻ P&amp;ID hoặc SOP để ghim nhanh.</div>`;
+    return;
+  }
+
+  let html = "";
+
+  if (pidList.length) {
+    html += `<h3 style="margin:0 0 10px;">📐 Bản vẽ P&amp;ID đã ghim (${pidList.length})</h3><div class="grid" style="margin-bottom:20px;">`;
+    html += pidList.map(p => {
+      const tags = Array.isArray(p.major_tags) ? p.major_tags : [];
+      return `
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="badge">${esc(p.kks_3 || "P&ID")}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="badge badge-ok">${esc(p.rev || "As-Built")}</span>
+              <button class="pin-icon-btn pinned" type="button" title="Bỏ ghim" onclick="togglePinPid('${esc(p.drawing_no)}')">⭐</button>
+            </div>
+          </div>
+          <div class="card-code" style="font-size:19px; margin-top:10px;">${highlight(p.drawing_no, rawQ)}</div>
+          <div class="card-en">${highlight(p.title, rawQ)}</div>
+          ${p.vietnamese ? `<div class="card-vi">${highlight(p.vietnamese, rawQ)}</div>` : ""}
+          ${tags.length ? `<div style="margin-top:10px;">${tags.map(t => `<span class="tag-chip" onclick="fillKks('${esc(t)}')">${esc(t)}</span>`).join("")}</div>` : ""}
+          <div class="card-footer">
+            <button class="btn btn-sm btn-primary" onclick="openPidModal('${esc(p.drawing_no)}')">📐 Xem bản vẽ</button>
+          </div>
+        </article>
+      `;
+    }).join("") + `</div>`;
+  }
+
+  if (sopList.length) {
+    html += `<h3 style="margin:0 0 10px;">📋 Quy trình SOP đã ghim (${sopList.length})</h3><div class="grid">`;
+    html += sopList.map(s => {
+      const isEmergency = norm(s.category).includes("su co") || norm(s.category).includes("khan");
+      return `
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="badge">${esc(s.kks_3)} • ${esc(s.sop_id)}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="badge ${isEmergency ? "badge-danger" : "badge-warn"}">${esc(s.category || "Vận hành")}</span>
+              <button class="pin-icon-btn pinned" type="button" title="Bỏ ghim" onclick="togglePinSop('${esc(s.sop_id)}')">⭐</button>
+            </div>
+          </div>
+          <div class="card-en" style="margin-top:10px; font-size:15.5px;">${highlight(s.title, rawQ)}</div>
+          ${(s.steps || []).length ? `<div class="card-vi">${s.steps.length} bước kiểm tra</div>` : ""}
+          ${s.note ? `<div class="card-note">⚠️ ${esc(s.note)}</div>` : ""}
+          <div class="card-footer">
+            ${s.drive_url ? `<button class="btn btn-sm btn-primary" onclick="openSopFileModal('${esc(s.sop_id)}')">📄 Xem quy trình</button>` : ""}
+            ${(s.steps || []).length ? `<button class="btn btn-sm ${s.drive_url ? "" : "btn-primary"}" onclick="openSopModal('${esc(s.sop_id)}')">📋 Mở Checklist</button>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("") + `</div>`;
+  }
+
+  wrap.innerHTML = html;
+}
+
 function updateBadges() {
   document.getElementById("badge-lookup").textContent = appData.symbols.length;
   document.getElementById("badge-pids").textContent = appData.pids.length;
   document.getElementById("badge-sops").textContent = appData.sops.length;
   document.getElementById("badge-images").textContent = appData.images.length;
+  const pinsCountEl = document.getElementById("pinsCount");
+  if (pinsCountEl) pinsCountEl.textContent = pinnedPids.size + pinnedSops.size;
 }
 
 function refreshAllViews() {
@@ -2490,22 +2579,14 @@ function refreshAllViews() {
   renderPids();
   renderSops();
   renderImages();
+  renderPinsView();
 }
 
 // Event bindings
 document.getElementById("syncBtn").addEventListener("click", () => syncData(true, false));
+document.getElementById("pinsBtn").addEventListener("click", () => switchView("pins"));
 document.getElementById("pidKksFilter").addEventListener("change", renderPids);
-document.getElementById("pidPinnedToggle").addEventListener("click", (e) => {
-  onlyPinnedPids = !onlyPinnedPids;
-  e.currentTarget.classList.toggle("btn-pinned", onlyPinnedPids);
-  renderPids();
-});
 document.getElementById("sopCatFilter").addEventListener("change", renderSops);
-document.getElementById("sopPinnedToggle").addEventListener("click", (e) => {
-  onlyPinnedSops = !onlyPinnedSops;
-  e.currentTarget.classList.toggle("btn-pinned", onlyPinnedSops);
-  renderSops();
-});
 document.getElementById("imgKksFilter").addEventListener("change", renderImages);
 
 // Boot

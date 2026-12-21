@@ -2542,8 +2542,14 @@ function openImageModal(imgId) {
   const urls = parseImageUrls(im.drive_url);
   const imgsHtml = urls.length
     ? urls.map((u, idx) => `
-        <img src="${esc(toDriveImageUrl(u, 1600))}" alt="${esc(im.title)} (${idx + 1})"
-          style="width:100%; max-height:70vh; object-fit:contain; border-radius:10px; background:var(--surface-alt); margin-bottom:10px;" />
+        <div style="position:relative; margin-bottom:10px;">
+          <img src="${esc(toDriveImageUrl(u, 1600))}" alt="${esc(im.title)} (${idx + 1})"
+            style="width:100%; max-height:70vh; object-fit:contain; border-radius:10px; background:var(--surface-alt); display:block;" />
+          <button type="button" onclick="deleteFieldImage('${esc(im.img_id)}', 'single', ${idx})"
+            style="position:absolute; top:8px; right:8px; background:rgba(220,38,38,0.88); color:#fff; border:none; border-radius:8px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer;">
+            🗑️ Xóa ảnh này
+          </button>
+        </div>
       `).join("")
     : `<img src="${placeholderSvg(im.tag || im.kks_3)}" alt="${esc(im.title)}" style="width:100%; max-height:66vh; object-fit:contain; border-radius:10px; background:var(--surface-alt);" />`;
 
@@ -2556,10 +2562,68 @@ function openImageModal(imgId) {
       <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-sm" type="button" onclick="openUploadImageModal('${esc(im.img_id)}')">➕ Bổ sung ảnh</button>
         <button class="btn btn-sm" type="button" onclick="openEditImageModal('${esc(im.img_id)}')">✏️ Sửa thông tin</button>
+        <button class="btn btn-sm" type="button" style="color:var(--danger); border-color:var(--danger);" onclick="deleteFieldImage('${esc(im.img_id)}', 'card')">🗑️ Xóa thẻ này</button>
       </div>
     </div>
   `;
   openModal(im.tag ? `Ảnh hiện trường: ${im.tag}` : im.title, html);
+}
+
+async function deleteFieldImage(imgId, mode = "card", imageIndex = -1) {
+  const im = appData.images.find(x => x.img_id === imgId);
+  if (!im) return;
+  const urls = parseImageUrls(im.drive_url);
+  const imageUrl = mode === "single" ? (urls[imageIndex] || "") : "";
+  if (mode === "single" && !imageUrl) return;
+
+  const confirmMsg = mode === "single"
+    ? `Xóa tấm ảnh #${imageIndex + 1} của "${im.title}"?\n(Ảnh sẽ được chuyển vào Thùng rác Google Drive)`
+    : `Xóa toàn bộ thẻ "${im.title}" (${im.img_id}) và chuyển ${urls.length} ảnh vào Thùng rác Drive?`;
+  if (!confirm(confirmMsg)) return;
+
+  let pin = (localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || "").trim();
+  if (!pin) {
+    pin = (prompt("Nhập mã PIN quản trị để xác nhận xóa:") || "").trim();
+  }
+  if (!pin) {
+    showToast("⚠️ Đã hủy vì chưa nhập mã PIN.");
+    return;
+  }
+
+  showToast("⏳ Đang xóa...");
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "delete_image",
+        pin,
+        img_id: imgId,
+        mode,
+        image_url: imageUrl
+      })
+    });
+    const json = await res.json();
+    if (!json.ok) {
+      if (String(json.error || "").includes("PIN")) {
+        localStorage.removeItem(STORAGE_KEYS.ADMIN_PIN);
+      }
+      throw new Error(json.error || "Xóa thất bại");
+    }
+
+    localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, pin);
+    closeModal();
+    showToast("✅ Đã xóa! Đang đồng bộ...");
+    await syncData(true, true);
+    if (mode === "single") {
+      const updated = appData.images.find(x => x.img_id === imgId);
+      if (updated) openImageModal(imgId);
+    }
+    showToast(mode === "single" ? "✅ Đã xóa ảnh thành công!" : `✅ Đã xóa thẻ ${imgId}!`);
+  } catch (err) {
+    console.error("Delete error:", err);
+    showToast("❌ " + (err.message || "Lỗi kết nối khi xóa."));
+  }
 }
 
 /* =========================================================================

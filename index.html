@@ -2623,7 +2623,6 @@ function openUploadImageModal(appendImgId = "") {
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" type="button" onclick="document.getElementById('upCameraInput').click()">📷 Chụp ảnh mới</button>
         <button class="btn" type="button" onclick="document.getElementById('upGalleryInput').click()">🖼️ Chọn từ thư viện</button>
-        ${existing ? "" : `<button class="btn" type="button" onclick="analyzeFirstImageWithAI(true)">✨ AI đọc ảnh</button>`}
       </div>
       <input id="upCameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />
       <input id="upGalleryInput" type="file" accept="image/*" multiple style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />
@@ -2708,45 +2707,41 @@ async function handleUploadFiles(fileList) {
   const files = [...(fileList || [])];
   if (!files.length) return;
   showToast(`Đang nén ${files.length} ảnh...`);
+  const newlyAdded = [];
   for (const f of files) {
     try {
       const item = await compressImageFile(f);
       pendingUploadImages.push(item);
+      newlyAdded.push(item);
     } catch (err) {
       console.error("Compress error:", err);
       showToast("⚠️ Không xử lý được ảnh: " + f.name);
     }
   }
   renderUploadPreviews();
-  analyzeFirstImageWithAI(false);
+  if (newlyAdded.length) {
+    analyzeImageWithAI(newlyAdded[0]);
+  }
 }
 
-async function analyzeFirstImageWithAI(forceOverwrite = false) {
-  if (activeAppendImgId) return;
-  if (!pendingUploadImages.length) {
-    if (forceOverwrite) showToast("⚠️ Hãy chụp hoặc chọn ít nhất 1 ảnh trước.");
-    return;
-  }
+async function analyzeImageWithAI(imgItem) {
+  if (activeAppendImgId || !imgItem) return;
   const pin = (document.getElementById("upPin")?.value || "").trim();
-  if (!pin) {
-    if (forceOverwrite) showToast("⚠️ Vui lòng nhập mã PIN quản trị trước.");
-    return;
-  }
-  if (!forceOverwrite && document.getElementById("upTitle")?.value.trim() && document.getElementById("upTag")?.value.trim()) {
+  if (!pin) return;
+  if (document.getElementById("upTitle")?.value.trim() && document.getElementById("upTag")?.value.trim()) {
     return;
   }
 
-  showToast("✨ Đang đọc thông tin trên ảnh...");
+  showToast("✨ Đang tự đọc thông tin trên ảnh...");
   try {
-    const first = pendingUploadImages[0];
     const res = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         action: "analyze_image",
         pin,
-        mimeType: first.mimeType,
-        base64: first.base64
+        mimeType: imgItem.mimeType,
+        base64: imgItem.base64
       })
     });
     const json = await res.json();
@@ -2760,7 +2755,7 @@ async function analyzeFirstImageWithAI(forceOverwrite = false) {
     const setField = (id, val) => {
       const el = document.getElementById(id);
       if (!el || !val) return;
-      if (forceOverwrite || !el.value.trim()) el.value = val;
+      if (!el.value.trim()) el.value = val;
     };
     setField("upTag", d.tag);
     setField("upKks3", d.kks_3);
@@ -2770,7 +2765,6 @@ async function analyzeFirstImageWithAI(forceOverwrite = false) {
     showToast("✅ Đã tự điền thông tin từ ảnh!");
   } catch (err) {
     console.error("AI analyze error:", err);
-    if (forceOverwrite) showToast("❌ Lỗi kết nối khi gọi AI đọc ảnh.");
   }
 }
 

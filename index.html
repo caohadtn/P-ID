@@ -1650,7 +1650,12 @@ function describeUnitPrefix(unit) {
 function buildCrossLinksHtml(kks3, fullTag) {
   const relPids = appData.pids.filter(p => (p.kks_3 || "").toUpperCase() === kks3 || (p.major_tags || []).some(t => t.toUpperCase() === fullTag));
   const relSops = appData.sops.filter(s => (s.kks_3 || "").toUpperCase() === kks3);
-  const relImgs = appData.images.filter(i => (i.kks_3 || "").toUpperCase() === kks3 || (i.tag || "").toUpperCase() === fullTag);
+  const exactImgs = (fullTag && fullTag !== kks3)
+    ? appData.images.filter(i => (i.tag || "").toUpperCase() === fullTag)
+    : [];
+  const relImgs = exactImgs.length
+    ? exactImgs
+    : appData.images.filter(i => (i.kks_3 || "").toUpperCase() === kks3 || (i.tag || "").toUpperCase() === fullTag);
 
   if (!relPids.length && !relSops.length && !relImgs.length) return "";
 
@@ -2548,8 +2553,9 @@ function openImageModal(imgId) {
       <strong>${esc(im.title)}</strong>
       <div style="color:var(--text-muted); margin-top:4px;">📍 Vị trí: ${esc(im.location || "Chưa rõ")} • Hệ thống: <strong>${esc(im.kks_3)}</strong> ${im.tag ? "• Tag: <code>" + esc(im.tag) + "</code>" : ""}</div>
       ${im.note ? `<div class="card-note">💡 ${esc(im.note)}</div>` : ""}
-      <div style="margin-top:12px;">
-        <button class="btn btn-sm" type="button" onclick="openUploadImageModal('${esc(im.img_id)}')">➕ Bổ sung ảnh cho thiết bị này</button>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" onclick="openUploadImageModal('${esc(im.img_id)}')">➕ Bổ sung ảnh</button>
+        <button class="btn btn-sm" type="button" onclick="openEditImageModal('${esc(im.img_id)}')">✏️ Sửa thông tin</button>
       </div>
     </div>
   `;
@@ -2617,6 +2623,7 @@ function openUploadImageModal(appendImgId = "") {
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" type="button" onclick="document.getElementById('upCameraInput').click()">📷 Chụp ảnh mới</button>
         <button class="btn" type="button" onclick="document.getElementById('upGalleryInput').click()">🖼️ Chọn từ thư viện</button>
+        ${existing ? "" : `<button class="btn" type="button" onclick="analyzeFirstImageWithAI(true)">✨ AI đọc ảnh</button>`}
       </div>
       <input id="upCameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />
       <input id="upGalleryInput" type="file" accept="image/*" multiple style="display:none" onchange="handleUploadFiles(this.files); this.value='';" />
@@ -2711,6 +2718,60 @@ async function handleUploadFiles(fileList) {
     }
   }
   renderUploadPreviews();
+  analyzeFirstImageWithAI(false);
+}
+
+async function analyzeFirstImageWithAI(forceOverwrite = false) {
+  if (activeAppendImgId) return;
+  if (!pendingUploadImages.length) {
+    if (forceOverwrite) showToast("⚠️ Hãy chụp hoặc chọn ít nhất 1 ảnh trước.");
+    return;
+  }
+  const pin = (document.getElementById("upPin")?.value || "").trim();
+  if (!pin) {
+    if (forceOverwrite) showToast("⚠️ Vui lòng nhập mã PIN quản trị trước.");
+    return;
+  }
+  if (!forceOverwrite && document.getElementById("upTitle")?.value.trim() && document.getElementById("upTag")?.value.trim()) {
+    return;
+  }
+
+  showToast("✨ Đang đọc thông tin trên ảnh...");
+  try {
+    const first = pendingUploadImages[0];
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "analyze_image",
+        pin,
+        mimeType: first.mimeType,
+        base64: first.base64
+      })
+    });
+    const json = await res.json();
+    if (!json.ok || !json.data) {
+      showToast("⚠️ " + (json.error || "Không đọc được thông tin trên ảnh."));
+      return;
+    }
+
+    localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, pin);
+    const d = json.data;
+    const setField = (id, val) => {
+      const el = document.getElementById(id);
+      if (!el || !val) return;
+      if (forceOverwrite || !el.value.trim()) el.value = val;
+    };
+    setField("upTag", d.tag);
+    setField("upKks3", d.kks_3);
+    setField("upTitle", d.title);
+    setField("upLocation", d.location);
+    setField("upNote", d.note);
+    showToast("✅ Đã tự điền thông tin từ ảnh!");
+  } catch (err) {
+    console.error("AI analyze error:", err);
+    if (forceOverwrite) showToast("❌ Lỗi kết nối khi gọi AI đọc ảnh.");
+  }
 }
 
 function removePendingUpload(idx) {
@@ -2798,6 +2859,116 @@ async function submitUploadImages() {
     showToast("❌ " + (err.message || "Lỗi kết nối khi tải ảnh."));
     btn.disabled = false;
     btn.textContent = "⬆️ Tải ảnh lên";
+  }
+}
+
+function openEditImageModal(imgId) {
+  const im = appData.images.find(x => x.img_id === imgId);
+  if (!im) return;
+  const savedPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || "";
+  const kksSuggestions = [...new Set([
+    ...appData.kksSystems.map(s => s.kks_3),
+    ...appData.images.map(i => i.kks_3)
+  ].filter(Boolean))].sort();
+
+  const html = `
+    <div class="form-group">
+      <label for="edPin">🔑 Mã PIN quản trị *</label>
+      <input id="edPin" class="form-input" type="password" inputmode="numeric" value="${esc(savedPin)}" placeholder="Nhập mã PIN" />
+    </div>
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="edTag">Mã Tag KKS</label>
+        <input id="edTag" class="form-input" type="text" value="${esc(im.tag || "")}" placeholder="VD: 22PAA12GH001" oninput="autoFillEditKksFromTag(this.value)" />
+      </div>
+      <div class="form-group">
+        <label for="edKks3">Hệ thống (kks_3) *</label>
+        <input id="edKks3" class="form-input" type="text" list="kks3EditSuggestList" value="${esc(im.kks_3 || "")}" placeholder="VD: PAA, PAB, QFB" />
+        <datalist id="kks3EditSuggestList">
+          ${kksSuggestions.map(k => `<option value="${esc(k)}"></option>`).join("")}
+        </datalist>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="edTitle">Tên thiết bị / Tiêu đề *</label>
+      <input id="edTitle" class="form-input" type="text" value="${esc(im.title || "")}" placeholder="VD: Lưới quay rác 2B — Tủ nút nhấn cục bộ" />
+    </div>
+    <div class="form-group">
+      <label for="edLocation">Vị trí ngoài hiện trường</label>
+      <input id="edLocation" class="form-input" type="text" value="${esc(im.location || "")}" placeholder="VD: Trạm bơm tuần hoàn TM2, cao độ +0.0m" />
+    </div>
+    <div class="form-group">
+      <label for="edNote">Ghi chú vận hành / cô lập</label>
+      <textarea id="edNote" class="form-textarea" rows="3" placeholder="Ghi chú vận hành / cô lập...">${esc(im.note || "")}</textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button class="btn" type="button" onclick="openImageModal('${esc(im.img_id)}')">Quay lại</button>
+      <button id="edSubmitBtn" class="btn btn-primary" type="button" onclick="submitEditImage('${esc(im.img_id)}')">💾 Lưu thay đổi</button>
+    </div>
+  `;
+
+  openModal(`✏️ Sửa thông tin: ${im.img_id}`, html);
+}
+
+function autoFillEditKksFromTag(tagVal) {
+  const kksInput = document.getElementById("edKks3");
+  if (!kksInput || kksInput.value.trim()) return;
+  const clean = String(tagVal || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const m = clean.match(/^\d{0,2}([A-Z]{3})/);
+  if (m) kksInput.value = m[1];
+}
+
+async function submitEditImage(imgId) {
+  const pin = (document.getElementById("edPin")?.value || "").trim();
+  const kks3 = (document.getElementById("edKks3")?.value || "").trim().toUpperCase();
+  const tag = (document.getElementById("edTag")?.value || "").trim().toUpperCase();
+  const title = (document.getElementById("edTitle")?.value || "").trim();
+  const location = (document.getElementById("edLocation")?.value || "").trim();
+  const note = (document.getElementById("edNote")?.value || "").trim();
+
+  if (!pin) {
+    showToast("⚠️ Vui lòng nhập mã PIN quản trị.");
+    return;
+  }
+  if (!title && !tag) {
+    showToast("⚠️ Vui lòng nhập Tên thiết bị hoặc Mã Tag KKS.");
+    return;
+  }
+
+  const btn = document.getElementById("edSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ Đang lưu...";
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "update_image",
+        pin,
+        img_id: imgId,
+        kks_3: kks3 || "CHUNG",
+        tag,
+        title: title || tag,
+        location,
+        note
+      })
+    });
+    const json = await res.json();
+    if (!json.ok) {
+      throw new Error(json.error || "Cập nhật thất bại");
+    }
+
+    localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, pin);
+    closeModal();
+    showToast(`✅ Đã cập nhật ${imgId}! Đang đồng bộ...`);
+    await syncData(true, true);
+    showToast(`✅ Đã lưu thay đổi cho ${imgId}.`);
+  } catch (err) {
+    console.error("Update error:", err);
+    showToast("❌ " + (err.message || "Lỗi kết nối khi lưu thay đổi."));
+    btn.disabled = false;
+    btn.textContent = "💾 Lưu thay đổi";
   }
 }
 
